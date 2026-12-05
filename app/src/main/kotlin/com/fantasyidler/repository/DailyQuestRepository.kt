@@ -10,6 +10,7 @@ import kotlin.random.Random
 sealed class DailyReward {
     data class CoinsReward(val amount: Int = 2000) : DailyReward()
     data class DwarvenItemReward(val itemKey: String) : DailyReward()
+    data class DivineItemReward(val itemKey: String) : DailyReward()
 }
 
 data class DailyQuestWithProgress(
@@ -31,22 +32,25 @@ class DailyQuestRepository @Inject constructor(
          *  piece drops, which resets the streak. Floors at 1, i.e. a guaranteed drop. */
         fun dwarvenDropDenominator(pityClaims: Int): Int =
             (DWARVEN_BASE_DENOMINATOR - 2 * pityClaims.coerceAtLeast(0)).coerceAtLeast(1)
+
+        internal val DWARVEN_DROP_POOL = listOf(
+            "dwarven_sword", "dwarven_scimitar", "dwarven_warhammer",
+            "dwarven_pickaxe", "dwarven_axe", "dwarven_fishing_rod", "dwarven_hoe",
+            "dwarven_helm", "dwarven_platebody", "dwarven_platelegs",
+            "dwarven_shield", "dwarven_boots",
+            "dwarven_hammer", "dwarven_tinderbox", "dwarven_frying_pan", "dwarven_grappling_hook",
+            "dwarven_lockpick",
+        )
     }
 
-    /** Denominator for the quests screen, or null when every piece is owned (nothing can drop). */
-    fun dwarvenDropDenominatorForDisplay(flags: PlayerFlags, ownedItems: Set<String>): Int? {
-        if (dwarvenDropPool.all { it in ownedItems }) return null
+    /** Denominator for the quests screen, or null when every Dwarven and Divine piece is owned
+     *  (nothing can drop). Once Dwarven is complete the same roll drops Divine pieces. */
+    fun dailyDropDenominatorForDisplay(flags: PlayerFlags, ownedItems: Set<String>): Int? {
+        if (dwarvenDropPool.all { it in ownedItems } && WeeklyQuestRepository.DIVINE_DROP_POOL.all { it in ownedItems }) return null
         return dwarvenDropDenominator(flags.dwarvenPityClaims)
     }
 
-    internal val dwarvenDropPool = listOf(
-        "dwarven_sword", "dwarven_scimitar", "dwarven_warhammer",
-        "dwarven_pickaxe", "dwarven_axe", "dwarven_fishing_rod", "dwarven_hoe",
-        "dwarven_helm", "dwarven_platebody", "dwarven_platelegs",
-        "dwarven_shield", "dwarven_boots",
-        "dwarven_hammer", "dwarven_tinderbox", "dwarven_frying_pan", "dwarven_grappling_hook",
-        "dwarven_lockpick",
-    )
+    internal val dwarvenDropPool = DWARVEN_DROP_POOL
 
     /** Returns epoch ms of the next daily reset ([resetHour] local time) after [fromMs]. */
     fun nextResetMs(fromMs: Long = System.currentTimeMillis(), resetHour: Int): Long {
@@ -202,11 +206,15 @@ class DailyQuestRepository @Inject constructor(
         check(progress >= template.amount) { "Quest not complete yet" }
         check(templateId !in flags.dailyQuestClaimed) { "Quest already claimed" }
 
-        val missingPieces = dwarvenDropPool.filter { it !in ownedItems }
+        val missingDwarven = dwarvenDropPool.filter { it !in ownedItems }
+        // Once the Dwarven set is complete the same pity roll drops Divine pieces instead.
+        val dropsDivine = missingDwarven.isEmpty()
+        val missingPieces = if (dropsDivine) WeeklyQuestRepository.DIVINE_DROP_POOL.filter { it !in ownedItems } else missingDwarven
         val dropped = missingPieces.isNotEmpty() &&
             Random.nextInt(dwarvenDropDenominator(flags.dwarvenPityClaims)) == 0
         val reward: DailyReward = if (dropped) {
-            DailyReward.DwarvenItemReward(missingPieces.random())
+            if (dropsDivine) DailyReward.DivineItemReward(missingPieces.random())
+            else DailyReward.DwarvenItemReward(missingPieces.random())
         } else {
             DailyReward.CoinsReward()
         }
@@ -220,6 +228,6 @@ class DailyQuestRepository @Inject constructor(
                 else                    -> flags.dwarvenPityClaims + 1
             },
         )
-        return newFlags to reward
+        return HiddenAchievements.onDailyClaim(flags, newFlags, dropped) to reward
     }
 }

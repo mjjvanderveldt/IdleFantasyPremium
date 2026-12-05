@@ -35,6 +35,8 @@ import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.rememberModalBottomSheetState
+import com.fantasyidler.ui.viewmodel.PetArenaHomeUi
+import com.fantasyidler.ui.viewmodel.SiegeHomeUi
 import com.fantasyidler.data.model.RecentSession
 import com.fantasyidler.util.toTitleCase
 import androidx.compose.material3.Icon
@@ -149,7 +151,7 @@ internal fun HomeSessionCard(
     var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
     var showAbandonConfirm by remember { mutableStateOf(false) }
     val endsAt = session.endsAt
-    LaunchedEffect(endsAt) {
+    StartedEffect(endsAt) {
         while (System.currentTimeMillis() < endsAt) {
             now = System.currentTimeMillis()
             delay(1_000L)
@@ -738,7 +740,7 @@ internal fun WorkerSessionCard(
     var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
     var showDismissConfirm by remember { mutableStateOf(false) }
     val endsAt = session?.endsAt ?: 0L
-    LaunchedEffect(endsAt) {
+    StartedEffect(endsAt) {
         if (endsAt > 0) {
             while (System.currentTimeMillis() < endsAt) {
                 now = System.currentTimeMillis()
@@ -936,6 +938,132 @@ internal fun WorkerSessionCard(
     }
 }
 
+/** Pet Arena battle on Home, styled like [WorkerSessionCard]: countdown while running, Collect when done. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+internal fun PetArenaSessionCard(
+    arena: PetArenaHomeUi,
+    context: Context,
+    showEndTime: Boolean = true,
+    onCollect: () -> Unit,
+    /** Null hides Open Arena: new fights start from the mainland town only. */
+    onOpenArena: (() -> Unit)?,
+    onWatch: () -> Unit = {},
+    onAbandon: () -> Unit = {},
+) {
+    var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
+    var showAbandonConfirm by remember { mutableStateOf(false) }
+    LaunchedEffect(arena.endsAt) {
+        while (System.currentTimeMillis() < arena.endsAt) {
+            now = System.currentTimeMillis()
+            delay(1_000L)
+        }
+        now = System.currentTimeMillis()
+    }
+    val isDone = arena.completed || now >= arena.endsAt
+    val titleColor = if (isDone) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSecondaryContainer
+    val label = when {
+        arena.ultimateId != null -> GameStrings.arenaCreatureName(context, arena.ultimateId)
+        arena.trainerId != null -> GameStrings.arenaTrainerName(context, arena.trainerId)
+        arena.zoneId != null    -> GameStrings.arenaZoneName(context, arena.zoneId)
+        else                    -> stringResource(R.string.pet_arena_title)
+    }
+    Surface(
+        shape    = RoundedCornerShape(16.dp),
+        color    = if (isDone) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.secondaryContainer,
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(Modifier.padding(16.dp)) {
+            Row(
+                modifier              = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment     = Alignment.CenterVertically,
+            ) {
+                Text(
+                    text  = stringResource(R.string.pet_arena_title),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = titleColor,
+                )
+                if (arena.teamEmoji.isNotEmpty()) Text(
+                    text  = arena.teamEmoji.joinToString(" "),
+                    style = MaterialTheme.typography.labelLarge,
+                )
+            }
+            Spacer(Modifier.height(4.dp))
+            Text(
+                text       = "${arena.emoji} $label",
+                style      = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+                color      = titleColor,
+            )
+            val minute = ((now - arena.startedAt) / 60_000L).toInt()
+            val wins = if (isDone) arena.winsByMinute.lastOrNull() ?: 0 else arena.winsByMinute.getOrNull(minute - 1) ?: 0
+            if (!isDone) {
+                Spacer(Modifier.height(8.dp))
+                Text(
+                    text       = remember(now, showEndTime) { arena.endsAt.toCountdown(context, showEndTime) },
+                    style      = MaterialTheme.typography.headlineSmall,
+                    fontWeight = FontWeight.Bold,
+                    color      = MaterialTheme.colorScheme.onSecondaryContainer,
+                )
+            }
+            if (arena.zoneId != null) {
+                Spacer(Modifier.height(2.dp))
+                Text(
+                    text  = stringResource(R.string.pet_arena_wins_so_far, wins),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = titleColor.copy(alpha = 0.7f),
+                )
+            }
+            if (isDone) {
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    text  = stringResource(R.string.pet_arena_finished),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onPrimaryContainer,
+                )
+            }
+            if (arena.queued > 0) {
+                Spacer(Modifier.height(2.dp))
+                Text(
+                    text  = if (arena.banked) stringResource(R.string.pet_arena_queue_paused_short, arena.queued)
+                            else stringResource(R.string.pet_arena_home_queued, arena.queued),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = if (arena.banked) MaterialTheme.colorScheme.error else titleColor.copy(alpha = 0.7f),
+                )
+            }
+            Spacer(Modifier.height(12.dp))
+            HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f))
+            Spacer(Modifier.height(8.dp))
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement   = Arrangement.spacedBy(4.dp),
+            ) {
+                if (isDone) Button(onClick = onCollect) { Text(stringResource(R.string.pet_arena_collect)) }
+                else Button(onClick = onWatch) { Text(stringResource(R.string.pet_battle_watch)) }
+                if (onOpenArena != null) OutlinedButton(onClick = onOpenArena) { Text(stringResource(R.string.pet_arena_open)) }
+                if (!isDone) OutlinedButton(
+                    onClick = { showAbandonConfirm = true },
+                    colors  = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error),
+                ) { Text(stringResource(R.string.btn_abandon)) }
+            }
+        }
+    }
+    if (showAbandonConfirm) AbandonSessionDialog(onConfirm = { showAbandonConfirm = false; onAbandon() }, onDismiss = { showAbandonConfirm = false })
+}
+
+/** The "Abandon Session?" confirmation shared by session cards that can be abandoned. */
+@Composable
+internal fun AbandonSessionDialog(onConfirm: () -> Unit, onDismiss: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title            = { Text(stringResource(R.string.session_abandon_title)) },
+        text             = { Text(stringResource(R.string.session_abandon_body)) },
+        confirmButton    = { TextButton(onClick = onConfirm) { Text(stringResource(R.string.btn_confirm)) } },
+        dismissButton    = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.btn_cancel)) } },
+    )
+}
+
 @Composable
 internal fun SummarySection(title: String) {
     Text(
@@ -1017,7 +1145,9 @@ internal fun RecentSessionsSheet(
             )
         } else {
             sessions.forEachIndexed { index, entry ->
-                val activityDisplay = if (entry.activityKey.isNotEmpty()) {
+                val activityDisplay = if (entry.altarCount > 0) {
+                    stringResource(R.string.recent_activity_altar, GameStrings.itemName(context, entry.activityKey), entry.altarCount)
+                } else if (entry.activityKey.isNotEmpty()) {
                     when (entry.skillName) {
                         "boss"       -> GameStrings.bossName(context, entry.activityKey)
                         "combat"     -> GameStrings.dungeonName(context, entry.activityKey)
@@ -1129,6 +1259,79 @@ internal fun JournalSheet(
             modifier = Modifier.fillMaxWidth(),
         ) {
             Text(stringResource(R.string.btn_save))
+        }
+    }
+}
+
+/** Town siege on Home: the warband's countdown while it marches, Watch while the siege runs, Collect when it's over. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+internal fun SiegeHomeCard(
+    siege: SiegeHomeUi,
+    context: Context,
+    showEndTime: Boolean = true,
+    onCollect: () -> Unit,
+    /** Null hides Prepare: the town can only be reached from the mainland. */
+    onOpen: (() -> Unit)?,
+    onWatch: () -> Unit,
+    onDue: () -> Unit,
+) {
+    var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
+    val due = if (siege.sessionId != null) siege.endsAt else siege.arrivesAt.takeIf { !siege.paused }
+    LaunchedEffect(due, siege.completed) {
+        while (true) {
+            now = System.currentTimeMillis()
+            if (due != null && !siege.completed && now >= due) { onDue(); delay(5_000) } else delay(1_000)
+        }
+    }
+    val running = siege.sessionId != null
+    val isDone = running && (siege.completed || now >= siege.endsAt)
+    val titleColor = if (isDone) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSecondaryContainer
+    Surface(
+        shape    = RoundedCornerShape(16.dp),
+        color    = if (isDone) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.secondaryContainer,
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(Modifier.padding(16.dp)) {
+            Text(stringResource(R.string.siege_title), style = MaterialTheme.typography.labelMedium, color = titleColor)
+            Spacer(Modifier.height(4.dp))
+            Text(
+                text       = "${siege.emoji} ${GameStrings.siegeFactionName(context, siege.factionId)}",
+                style      = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+                color      = titleColor,
+            )
+            if (siege.threat > 0) Text(
+                text  = stringResource(R.string.siege_threat_line, siege.threat) + if (siege.warlord) "   " + stringResource(R.string.siege_home_warlord) else "",
+                style = MaterialTheme.typography.bodySmall,
+                color = titleColor.copy(alpha = 0.7f),
+            )
+            Spacer(Modifier.height(8.dp))
+            when {
+                isDone -> Text(stringResource(R.string.siege_over_title), style = MaterialTheme.typography.bodyMedium, color = titleColor)
+                running -> Text(
+                    text       = remember(now, showEndTime) { siege.endsAt.toCountdown(context, showEndTime) },
+                    style      = MaterialTheme.typography.headlineSmall,
+                    fontWeight = FontWeight.Bold,
+                    color      = titleColor,
+                )
+                siege.paused -> Text(stringResource(R.string.siege_paused_isle), style = MaterialTheme.typography.bodySmall, color = titleColor)
+                else -> Text(
+                    text  = stringResource(R.string.siege_arrives_in, (siege.arrivesAt - now).coerceAtLeast(0L).formatDurationMs(context)),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = titleColor,
+                )
+            }
+            Spacer(Modifier.height(12.dp))
+            HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f))
+            Spacer(Modifier.height(8.dp))
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                when {
+                    isDone  -> Button(onClick = onCollect) { Text(stringResource(R.string.siege_collect)) }
+                    running -> Button(onClick = onWatch) { Text(stringResource(R.string.siege_watch)) }
+                }
+                if (onOpen != null) OutlinedButton(onClick = onOpen) { Text(stringResource(if (running) R.string.siege_open else R.string.siege_prepare)) }
+            }
         }
     }
 }

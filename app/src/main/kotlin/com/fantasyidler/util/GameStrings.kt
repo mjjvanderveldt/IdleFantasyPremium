@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.res.Configuration
 import androidx.appcompat.app.AppCompatDelegate
 import com.fantasyidler.R
+import com.fantasyidler.repository.SeasonalCalendar
 import com.fantasyidler.simulator.PrestigeBoosts
 
 /**
@@ -83,6 +84,33 @@ object GameStrings {
     fun petName(context: Context, key: String): String =
         context.stringByName("pet_${key}_name") ?: key.toTitleCase()
 
+    /** A pet's name for its Pet Arena evolution stage (1 = the base name). */
+    fun petStageName(context: Context, key: String, stage: Int): String =
+        if (stage <= 1) petName(context, key)
+        else context.stringByName("pet_${key}_stage${stage}_name") ?: petName(context, key)
+
+    fun petMoveName(context: Context, key: String): String =
+        context.stringByName("pet_move_${key}") ?: key.toTitleCase()
+
+    fun arenaCreatureName(context: Context, key: String): String =
+        context.stringByName("arena_creature_${key}_name") ?: key.toTitleCase()
+
+    /** Town siege warband ("Goblin Raiders"). */
+    fun siegeFactionName(context: Context, key: String): String =
+        context.stringByName("siege_faction_${key}_name") ?: key.toTitleCase()
+
+    fun siegeWarlordName(context: Context, key: String): String =
+        context.stringByName("siege_warlord_${key}_name") ?: key.toTitleCase()
+
+    fun arenaZoneName(context: Context, key: String): String =
+        context.stringByName("arena_zone_${key}_name") ?: key.toTitleCase()
+
+    fun arenaTrainerName(context: Context, key: String): String =
+        context.stringByName("arena_trainer_${key}_name") ?: key.toTitleCase()
+
+    fun arenaBadgeName(context: Context, key: String): String =
+        context.stringByName("arena_badge_${key}_name") ?: key.toTitleCase()
+
     fun petDesc(context: Context, key: String): String =
         context.stringByName("pet_${key}_desc") ?: ""
 
@@ -141,11 +169,16 @@ object GameStrings {
     fun thievingNpcName(context: Context, key: String): String =
         context.stringByName("thieving_npc_${key}_name") ?: key.toTitleCase()
 
-    fun seasonalEventName(context: Context, id: String, fallback: String): String =
-        context.stringByName("seasonal_event_${id}_name") ?: fallback
+    // Event strings are keyed by series ("gloomharvest"), shared by every yearly run; callers
+    // pass the run id ("gloomharvest_2027") and the year suffix is stripped here.
 
+    fun seasonalEventName(context: Context, id: String, fallback: String): String =
+        context.stringByName("seasonal_event_${SeasonalCalendar.seriesOf(id)}_name") ?: fallback
+
+    /** "Participated in the Gloomharvest 2027": the series string takes the run's year as %1$d. */
     fun seasonalEventBanner(context: Context, id: String, fallback: String): String =
-        context.stringByName("seasonal_event_${id}_banner") ?: fallback
+        context.stringByName("seasonal_event_${SeasonalCalendar.seriesOf(id)}_banner", SeasonalCalendar.yearOf(id) ?: 0)
+            ?: fallback
 
     fun seasonalBountyName(context: Context, id: String, fallback: String): String =
         context.stringByName("seasonal_bounty_${id}_name") ?: fallback
@@ -156,8 +189,12 @@ object GameStrings {
     fun seasonalMinigameName(context: Context, id: String, fallback: String): String =
         context.stringByName("seasonal_minigame_${id}_name") ?: fallback
 
+    /** A minigame's own hint text (args: hits/rounds required, total rounds), or null to use its type's generic hint. */
+    fun seasonalMinigameHint(context: Context, id: String, required: Int, rounds: Int): String? =
+        context.stringByName("seasonal_minigame_${id}_hint", required, rounds)
+
     fun seasonalRewardDesc(context: Context, eventId: String, tokens: Int, fallback: String): String =
-        context.stringByName("seasonal_reward_${eventId}_${tokens}_desc") ?: fallback
+        context.stringByName("seasonal_reward_${SeasonalCalendar.seriesOf(eventId)}_${tokens}_desc") ?: fallback
 
     fun seasonalMarketName(context: Context, id: String, fallback: String): String =
         context.stringByName("seasonal_market_${id}_name") ?: fallback
@@ -248,6 +285,9 @@ object GameStrings {
 
     fun themeName(context: Context, theme: String): String =
         context.stringByName("settings_theme_${theme}") ?: theme.toTitleCase()
+
+    fun genderName(context: Context, gender: String): String =
+        context.stringByName("character_gender_${gender}") ?: gender.toTitleCase()
 
     fun raceName(context: Context, race: String): String =
         context.stringByName("character_race_${race}") ?: race.toTitleCase()

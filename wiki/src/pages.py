@@ -9,7 +9,6 @@ from __future__ import annotations
 import logging
 import re
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
 from logging import log
 from pathlib import Path
 from typing import Callable
@@ -100,6 +99,7 @@ def add_static_pages():
             ("heirlooms", PageInfo("Heirlooms", "Heirlooms.md", gen_heirlooms)),
         ]],
         ["Combat", False, [
+            ("combat_basics", PageInfo("Combat Basics", "CombatBasics.md", gen_combat_basics)),
             ("combat", PageInfo("Combat", "Combat.md", gen_combat_page)),
             ("bosses", PageInfo("Bosses", "Bosses.md", gen_bosses)),
             ("dungeons", PageInfo("Dungeons", "Dungeons.md", gen_dungeons)),
@@ -113,6 +113,7 @@ def add_static_pages():
             ("guilds", PageInfo("Guilds", "Guilds.md", gen_guilds)),
             ("buildings", PageInfo("Buildings", "Buildings.md", gen_buildings)),
             ("carnival", PageInfo("Carnival", "Carnival.md", gen_carnival)),
+            ("sieges", PageInfo("Town Sieges", "Sieges.md", gen_sieges)),
             ("housing", PageInfo("Housing", "Housing.md", gen_housing)),
         ]],
         ["Elder Isle", False, [
@@ -127,6 +128,7 @@ def add_static_pages():
             ("expeditions", PageInfo("Expeditions", "Expeditions.md", gen_expeditions, skill_icon_path("expedition"))),
             ("pets", PageInfo("Pets", "Pets.md", gen_pets)),
             ("quests", PageInfo("Quests", "Quests.md", gen_quests)),
+            ("main_story", PageInfo("Main Story", "MainStory.md", gen_main_story)),
             ("titles", PageInfo("Titles", "Titles.md", gen_titles)),
             ("seasonal_events", PageInfo("Seasonal Events", "SeasonalEvents.md", gen_seasonal_events)),
         ]],
@@ -241,7 +243,6 @@ def add_player_guides():
     PAGE_DIRECTORY.update({f"guide_{k}": PageInfo(t, f"guide_{k}.md", f) for k, (t, f) in guide_to_generator.items()})
     # Add guides to page hierarchy
     PAGE_HIERARCHY.merge([["Guides", True, [f"guide_{x}" for x in guide_to_generator.keys()]]])
-
 
 
 def add_boss_pages():
@@ -1601,7 +1602,7 @@ def gen_bosses() -> str:
                 boss_icon(boss_id, boss.get("emoji", ""), 48),
                 link(boss_id),
                 boss.get("combat_level_required", "—"),
-                boss_desc(boss_id),
+                boss_desc(boss_id) + (f" Unlocked by the {link('main_story')}." if boss.get("requires_story") else ""),
             ]
             for boss_id, boss in sorted(bosses.items(), key=lambda x: x[1].get("combat_level_required", 0))
             if bool(boss.get("raid", False)) == raid
@@ -1647,12 +1648,18 @@ def gen_dungeon(dungeon: dict) -> str:
     ]
     # Create loot rows
     loot_rows = _dungeon_loot_rows(dungeon, enemies)
+    # Rare drops roll on clearing the dungeon itself, not from its enemies (issue #2149)
+    rare_rows = [
+        [item_link(drop["item"]), fmt_pct(drop.get("chance", 0))]
+        for drop in dungeon.get("rare_drops", [])
+    ]
     return get_template("combat/dungeon").format(
         name=dungeon_name(dungeon["name"]),
         recommended_level=dungeon.get("recommended_level", "—"),
         description=dungeon_desc(dungeon["name"]),
         spawn_table=table(["Enemy", "Weight", "Spawn Chance"], spawn_rows) if spawn_rows else "",
         loot_table=table(["Loot", "Dropped By"], loot_rows) if loot_rows else "_No loot._",
+        rare_drops_table=table(["Item", "Chance"], rare_rows) if rare_rows else "_No rare drops._",
         combat_footer=gen_combat_footer(),
     )
 
@@ -2006,6 +2013,8 @@ def gen_buildings() -> str:
     # Add more information such as wiki-specific names and descriptions to the buildings
     buildings = load("buildings.json")
     assert isinstance(buildings, dict)
+    # The siege defenses have their own page (Town Sieges).
+    buildings = {k: v for k, v in buildings.items() if v.get("category") != "defense"}
     additional_info = {
         "inn": "Increases the XP gained by both workers each session.",
         "guild_hall": "Reduces the quantity required for all guild quest targets.",
@@ -2031,6 +2040,71 @@ def gen_buildings() -> str:
     return get_template("town/buildings").format(
         construction_link=link("construction"),
         buildings_tables="\n\n---\n\n".join(sections)
+    )
+
+
+def gen_sieges() -> str:
+    siege = load("siege.json")
+    buildings = load("buildings.json")
+    enemies = load("enemies.json")
+    assert isinstance(siege, dict) and isinstance(buildings, dict) and isinstance(enemies, dict)
+
+    def effect(key: str, tier: int) -> str:
+        match key:
+            case "siege_walls":
+                w = siege["walls"][tier - 1]
+                return STRINGS.get_string("siege_defense_walls", STRINGS.get_string(f"siege_wall_tier_{tier}"), w["hp"], w["repairs_per_break"])
+            case "siege_barracks":
+                b = siege["barracks"][tier]
+                return STRINGS.get_string("siege_defense_barracks", b["slots"]) + f", {b['food_cap']} food per siege"
+            case "siege_archer_tower":
+                t = siege["archer_tower"][tier - 1]
+                return STRINGS.get_string("siege_defense_archer_tower", t["attacks"], t["accuracy_bonus"], t["strength_bonus"]) + f", {t['supply_cap']:,} arrows per siege"
+            case "siege_oil_cauldron":
+                c = siege["oil_cauldron"][tier - 1]
+                return STRINGS.get_string("siege_defense_oil_cauldron", c["logs_per_pour"], 3, round(c["damage_mult"] * 100)) + f", {c['supply_cap']:,} logs per siege"
+            case "siege_spike_pit":
+                return STRINGS.get_string("siege_defense_spike_pit", siege["spike_pit"][tier - 1]["traps"])
+            case "siege_mage_tower":
+                t = siege["mage_tower"][tier - 1]
+                return STRINGS.get_string("siege_defense_mage_tower", t["attacks"], t["accuracy_bonus"]) + f", {t['supply_cap']:,} runes per siege"
+        return ""
+
+    defense_order = ["siege_walls", "siege_barracks", "siege_archer_tower", "siege_oil_cauldron", "siege_spike_pit", "siege_mage_tower"]
+    sections = []
+    for key in defense_order:
+        rows = []
+        if key == "siege_barracks":
+            b = siege["barracks"][0]
+            rows.append([0, "Start", "Free", "None", STRINGS.get_string("siege_defense_barracks_none", b["slots"]) + f", {b['food_cap']} food per siege"])
+        for i, t in enumerate(buildings[key]["tiers"], start=1):
+            rows.append([i, t["construction_level_required"], f"{t['coin_cost']:,}", fmt_materials(t["materials"]), effect(key, i)])
+        sections.append(f"### {town_building_name(key)}\n\n" + table(["Tier", "Construction Level", "Coin Cost", "Materials", "Effect"], rows))
+
+    factions = siege["factions"]
+    faction_rows = []
+    for i, f in enumerate(factions):
+        nxt = factions[i + 1]["threat_min"] - 1 if i + 1 < len(factions) else None
+        threats = f"{f['threat_min']}+" if nxt is None else f"{f['threat_min']} to {nxt}"
+        name = STRINGS.get_string("siege_faction_" + f["id"] + "_name")
+        faction_rows.append([threats, f"{f['emoji']} {name}", ", ".join(enemy_name(e) for e in f["enemies"]),
+                             STRINGS.get_string("siege_warlord_" + f["warlord"] + "_name")])
+
+    supply_tables = "\n\n".join([
+        "### Spike traps\n\n" + table(["Spikes", "Max damage"], [[item_link(k), v] for k, v in siege["spikes"].items()]),
+        "### Oil Cauldron logs\n\n" + table(["Log", "Max burn"], [[item_link(k), v] for k, v in siege["cauldron_logs"].items()]),
+        "### Wall repairs\n\n" + table(["Material", "Wall HP per item (before Construction)"], [[item_link(k), v] for k, v in siege["repairs"].items()]),
+    ])
+    titles = ", ".join(f"{title_name(t)} (threat {n})" for n, t in [(10, "siege_watchman"), (25, "siege_warden"), (50, "siege_bulwark"), (90, "siege_lord_protector")])
+    return get_template("town/sieges").format(
+        construction_link=link("construction"),
+        mercenaries_link=link("mercenaries", "Mercenary Camp"),
+        defense_tables="\n\n".join(sections),
+        faction_table=table(["Threat", "Warband", "Soldiers", "Warlord"], faction_rows),
+        supply_tables=supply_tables,
+        pet_chance=f"1 in {round(1 / siege['warlord_pet_chance'])}",
+        warhound_link=link("pets", "Warhound", "warhound"),
+        titles=titles,
     )
 
 
@@ -2076,11 +2150,14 @@ def gen_carnival() -> str:
     )
 
 
-def _fmt_event_date(ms: int, is_end: bool = False) -> str:
-    # end_ms is the exclusive start of the day after the event ends, so step back
-    # 1ms to display the actual last day (e.g. Sept 1 00:00 -> "August 31, 2026").
-    dt = datetime.fromtimestamp((ms - 1 if is_end else ms) / 1000, tz=timezone.utc)
-    return f"{dt.strftime("%B")} {dt.day}, {dt.year}"
+# Events are yearly templates keyed to a meteorological season (UTC); SeasonalCalendar.kt
+# stamps out each year's run. Values: (start month day, last day of the season).
+_SEASON_WINDOWS = {
+    "spring": ("March 1", "May 31"),
+    "summer": ("June 1", "August 31"),
+    "autumn": ("September 1", "November 30"),
+    "winter": ("December 1", "the end of February"),
+}
 
 
 def gen_seasonal_events() -> str:
@@ -2092,11 +2169,14 @@ def gen_seasonal_events() -> str:
             [f"{tier['tokens']:,}", seasonal_reward_desc(event_id, tier["tokens"])]
             for tier in event["reward_tiers"]
         ]
+        start_date, end_date = _SEASON_WINDOWS[event["season"]]
         sections.append(get_template("miscellaneous/seasonal_event_section").format(
             banner=html_image(icon_path(event["banner_icon"]), "", "text"),
             display_name=seasonal_event_name(event_id),
-            start_date=_fmt_event_date(event["start_ms"]),
-            end_date=_fmt_event_date(event["end_ms"], is_end=True),
+            season=event["season"],
+            start_date=start_date,
+            end_date=end_date,
+            first_year=event.get("first_year", 2026),
             reward_table=table(["Tokens Needed", "Reward"], reward_rows),
         ))
 
@@ -2132,6 +2212,64 @@ def gen_quests() -> str:
         sections.append(f"## {skill_name(skill) if skill != "combat" else "Combat"}\n\n{quest_table}")
 
     return get_template("miscellaneous/quests").format(quest_sections="\n\n".join(sections))
+
+
+# Mirrored from MainStory.CHAPTERS in the app: (dungeon, coins, extra reward, required keepsakes)
+_MAIN_STORY_DUNGEON_CHAPTERS = [
+    ("imp_cavern", 1_000, None, []),
+    ("goblin_cave", 2_000, None, []),
+    ("spider_den", 4_000, None, []),
+    ("bandit_camp", 8_000, "keepsake_obsidian_key", []),
+    ("undead_crypt", 16_000, None, []),
+    ("fortress_ruins", 32_000, None, []),
+    ("orc_stronghold", 50_000, None, []),
+    ("volcanic_depths", 75_000, "keepsake_mountain_heart", []),
+    ("dragon_lair", 100_000, "keepsake_dragon_molt", []),
+    ("infernal_stronghold", 150_000, "keepsake_eye_of_chaos", ["keepsake_mountain_heart", "keepsake_dragon_molt"]),
+    ("ancient_temple", 200_000, None, ["keepsake_obsidian_key", "keepsake_eye_of_chaos"]),
+]
+
+
+def gen_main_story() -> str:
+    rows = [
+        [STRINGS.get_string("story_chapter_prologue"), "None, it plays as soon as you begin", "None"],
+        [
+            f"1: {STRINGS.get_string('story_chapter_landfall')}",
+            f"Complete a mining, fishing or woodcutting session, cook shrimp, smelt a bronze bar, and clear the {link('farm')} without dying",
+            f"1,000 coins and the {title_name('duster')} title",
+        ],
+    ]
+    for number, (dungeon_id, coins, grants, needs) in enumerate(_MAIN_STORY_DUNGEON_CHAPTERS, start=2):
+        objective = f"Clear {link(dungeon_id)} without dying"
+        if needs:
+            objective += " while holding the " + " and ".join(item_name(k) for k in needs)
+        reward = f"{coins:,} coins"
+        if grants:
+            reward += f" and the {item_name(grants)}"
+        if dungeon_id == "ancient_temple":
+            reward += f", and unlocks {link('kurzul')}"
+        rows.append([f"{number}: {dungeon_name(dungeon_id)}", objective, reward])
+    rows.append([
+        f"{len(_MAIN_STORY_DUNGEON_CHAPTERS) + 2}: {STRINGS.get_string('story_chapter_kurzul')}",
+        f"Defeat {link('kurzul')}",
+        f"The {title_name('bane_of_kurzul')} title",
+    ])
+
+    keepsake_rows = [
+        [item_name("keepsake_obsidian_key"), f"Finishing the {link('bandit_camp')} chapter", f"Needed, with the Eye of Chaos, for the {link('ancient_temple')} chapter"],
+        [item_name("keepsake_mountain_heart"), f"Finishing the {link('volcanic_depths')} chapter", f"Used up in the {link('infernal_stronghold')} chapter"],
+        [item_name("keepsake_dragon_molt"), f"Finishing the {link('dragon_lair')} chapter", f"Used up in the {link('infernal_stronghold')} chapter"],
+        [item_name("keepsake_eye_of_chaos"), f"Finishing the {link('infernal_stronghold')} chapter", f"Needed, with the Obsidian Key, for the {link('ancient_temple')} chapter"],
+    ]
+    return get_template("miscellaneous/main_story").format(
+        chapter_table=table(["Chapter", "Objective", "Reward"], rows),
+        keepsake_table=table(["Keepsake", "How you get it", "Used for"], keepsake_rows),
+        kurzul_link=link("kurzul"),
+        titles_link=link("titles"),
+        quests_link=link("quests"),
+        duster=title_name("duster"),
+        bane=title_name("bane_of_kurzul"),
+    )
 
 
 def gen_titles() -> str:
@@ -2172,6 +2310,8 @@ def gen_titles() -> str:
     other_rows = [
         ["Godslayer", "Defeat every boss at least once"],
         ["Patron of the Realm", "Complete the Grand Monument"],
+        [title_name("duster"), f"Finish Landfall in the {link('main_story')}"],
+        [title_name("bane_of_kurzul"), f"Defeat {link('kurzul')} to finish the {link('main_story')}"],
     ]
     other_table = table(["Title", "Requirement"], other_rows)
 
@@ -2182,8 +2322,33 @@ def gen_titles() -> str:
     )
 
 
+def gen_combat_basics() -> str:
+    page = get_template("combat/combat_basics").format(
+        combat_link=link("combat"),
+        dungeons_link=link("dungeons"),
+        bosses_link=link("bosses"),
+        mercenaries_link=link("mercenaries"),
+        smithing_link=link("smithing"),
+        fletching_link=link("fletching"),
+        crafting_link=link("crafting"),
+        runecrafting_link=link("runecrafting"),
+        herblore_link=link("herblore"),
+        cooking_link=link("cooking"),
+        fishing_link=link("fishing"),
+        shop_link=link("shop"),
+        mercantile_link=link("mercantile"),
+        slayer_link=link("slayer"),
+        enemies_link=link("enemies"),
+        pets_link=link("pets"),
+        table_of_contents="{table_of_contents}",
+        combat_footer=gen_combat_footer(),
+    )
+    return page.format(table_of_contents=f"## Table of contents\n\n{gen_table_of_contents(page)}")
+
+
 def gen_combat_page() -> str:
     page = make_latex_safe(get_template("combat/combat"), 2).format(
+        basics_link=link("combat_basics"),
         bosses_link=link("bosses"),
         dungeons_link=link("dungeons"),
         table_of_contents="{table_of_contents}",
@@ -2242,7 +2407,10 @@ def gen_boss(boss: dict) -> str:
         combat_level=boss.get("combat_level_required", "—"),
         hp=f"{hp:,}" if isinstance(hp, int) else hp,
         duration=boss.get("duration_minutes", "—"),
-        description=boss_desc(boss["id"]),
+        description=boss_desc(boss["id"]) + (
+            f"\n\n**Story boss:** only appears once your {link('main_story')} reaches its final chapter, and stays available after you finish it."
+            if boss.get("requires_story") else ""
+        ),
         boss_attack=combat_stats.get("attack_level", 0) + combat_stats.get("attack_bonus", 0),
         defensive_table=table(["Style", "Defence"], defensive_rows),
         boss_link=link("bosses"),

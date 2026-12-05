@@ -2,7 +2,10 @@ package com.fantasyidler.repository
 
 import android.content.Context
 import com.fantasyidler.data.json.BlessingData
+import com.fantasyidler.data.model.MainStory
 import com.fantasyidler.data.json.BoneData
+import com.fantasyidler.data.json.PetArenaData
+import com.fantasyidler.data.json.SiegeData
 import com.fantasyidler.data.json.SlayerTaskData
 import com.fantasyidler.data.json.CropData
 import com.fantasyidler.data.json.BossData
@@ -148,9 +151,14 @@ class GameDataRepository @Inject constructor(
 
     // ------------------------------------------------------------------ seasonal events
 
+    /** Yearly event templates keyed by series; [SeasonalCalendar] stamps out each year's dated run. */
     val seasonalEvents: Map<String, SeasonalEventData> by lazy {
         asset("data/seasonal_events.json")
     }
+
+    /** The dated run for a "<series>_<year>" id, or null if its series is unknown. */
+    fun seasonalEventRun(eventId: String): SeasonalEventData? =
+        SeasonalCalendar.byId(seasonalEvents, eventId)
 
     // ------------------------------------------------------------------ skills
 
@@ -169,6 +177,16 @@ class GameDataRepository @Inject constructor(
 
     val pets: Map<String, PetData> by lazy {
         asset("data/pets.json")
+    }
+
+    val petArena: PetArenaData by lazy {
+        asset("data/pet_arena.json")
+    }
+
+    // ------------------------------------------------------------------ town sieges
+
+    val siege: SiegeData by lazy {
+        asset("data/siege.json")
     }
 
     // ------------------------------------------------------------------ bosses
@@ -335,7 +353,8 @@ class GameDataRepository @Inject constructor(
 
     /** Maps cooked-item key → HP healed per eat (from cooking recipes). */
     val foodHealValues: Map<String, Int> by lazy {
-        cookingRecipes.values.associate { it.cookedItem to it.healingValue }
+        // Pet treats are cooked but heal nothing, so they never count as food.
+        cookingRecipes.values.filter { it.healingValue > 0 }.associate { it.cookedItem to it.healingValue }
     }
 
     // ------------------------------------------------------------------ trade routes (mercantile)
@@ -397,6 +416,8 @@ class GameDataRepository @Inject constructor(
             addAll(marketplace.values.flatMap { it.items.keys })
             // All elder materials
             addAll(itemsJson["elder_materials"].orEmpty())
+            // Main story keepsakes are never junk
+            addAll(MainStory.KEEPSAKES)
         }
     }
 }

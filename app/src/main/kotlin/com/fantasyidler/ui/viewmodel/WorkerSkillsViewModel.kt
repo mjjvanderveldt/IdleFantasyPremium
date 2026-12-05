@@ -212,7 +212,7 @@ class WorkerSkillsViewModel @Inject constructor(
                 xpPerItem          = r.xpPerItem,
                 skillName          = Skills.COOKING,
                 outputHealingValue = r.healingValue,
-                category           = "Food",
+                category           = if (r.healingValue > 0) "Food" else "Pet Treat",
             )
         }.sortedBy { it.levelRequired }
     }
@@ -343,7 +343,7 @@ class WorkerSkillsViewModel @Inject constructor(
                 viewModelScope.launch {
                     val inv: Map<String, Int> = json.decodeFromString(playerRepo.getOrCreatePlayer().inventory)
                     val available = gameData.logs.filter { (key, log) ->
-                        inv.containsKey(key) && log.levelRequired <= fmLevel
+                        inv.containsKey(key) && log.levelRequired <= fmLevel && key !in com.fantasyidler.data.model.ElderContent.LOGS
                     }
                     _uiState.update { it.copy(sheetSkill = SheetState.Firemaking(available)) }
                 }

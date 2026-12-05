@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.fantasyidler.data.model.PlayerFlags
 import com.fantasyidler.repository.PlayerRepository
+import com.fantasyidler.repository.SiegeRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -30,6 +31,7 @@ data class ElderIsleLocationState(
 @HiltViewModel
 class ElderIsleLocationViewModel @Inject constructor(
     private val playerRepo: PlayerRepository,
+    private val siegeRepo: SiegeRepository,
     private val json: Json,
 ) : ViewModel() {
 
@@ -51,7 +53,10 @@ class ElderIsleLocationViewModel @Inject constructor(
     fun returnToMainland() {
         viewModelScope.launch {
             val flags = playerRepo.getFlags()
-            if (flags.onElderIsle) playerRepo.updateFlags(flags.copy(onElderIsle = false))
+            if (flags.onElderIsle) {
+                playerRepo.updateFlags(flags.copy(onElderIsle = false))
+                siegeRepo.tick()
+            }
         }
     }
 

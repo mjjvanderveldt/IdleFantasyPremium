@@ -1,5 +1,7 @@
 package com.fantasyidler.repository
 
+import com.fantasyidler.simulator.ArrowStats
+import com.fantasyidler.simulator.PetBattle
 import com.fantasyidler.util.withAppLocale
 
 import android.content.Context
@@ -538,15 +540,13 @@ class QueuedSessionStarter @Inject constructor(
         val agilityLevel    = if (isElder) 1 else levels[Skills.AGILITY] ?: 1
         val floorReductionMin = if (isElder) 0.0 else boostRepo.sessionFloorReductionMin(flags)
         val chronosMult     = if (isElder) 1.0f else townRepo.playerSessionDurationMultiplier(flags)
+        // Heirloom gear scales with the wielder's level, so isle fights resolve it on isle levels
+        // like the direct start does.
+        val combatEquipMap = if (isElder) HeirloomStats.resolveAll(gameData.equipment, combatLevelsFor(true, levels, flags.elderSkillLevels), flags.heirloomXp) else equipMap
         val effectiveSessionMs = if (isElder)
             SkillSimulator.elderSessionDurationMs(flags.elderSkillLevels[Skills.AGILITY] ?: 1)
         else SkillSimulator.sessionDurationMs(agilityLevel, floorReductionMin, chronosMult)
         val equippedCapeData = equipped[EquipSlot.CAPE]?.let { gameData.equipment[it] }
-        val attackCapeMult   = resolveCapeMultiplier("attack", equippedCapeData, inventory.keys, flags.townBuildingTiers, boostRepo.capeScalingBySkill(flags), gameData.equipment, flags.ironman)
-        val strengthCapeMult = resolveCapeMultiplier("strength", equippedCapeData, inventory.keys, flags.townBuildingTiers, boostRepo.capeScalingBySkill(flags), gameData.equipment, flags.ironman)
-        val defenseCapeMult  = resolveCapeMultiplier("defense", equippedCapeData, inventory.keys, flags.townBuildingTiers, boostRepo.capeScalingBySkill(flags), gameData.equipment, flags.ironman)
-        val rangedCapeMult   = resolveCapeMultiplier("ranged", equippedCapeData, inventory.keys, flags.townBuildingTiers, boostRepo.capeScalingBySkill(flags), gameData.equipment, flags.ironman)
-        val magicCapeMult    = resolveCapeMultiplier("magic", equippedCapeData, inventory.keys, flags.townBuildingTiers, boostRepo.capeScalingBySkill(flags), gameData.equipment, flags.ironman)
         val prayerCapeMult   = resolveCapeMultiplier("prayer", equippedCapeData, inventory.keys, flags.townBuildingTiers, boostRepo.capeScalingBySkill(flags), gameData.equipment, flags.ironman)
         // Recorded on the session so collection can detect a mid-session prestige reset
         // (isSkillSessionStillEligible) instead of gating on an unrelated difficulty formula.
@@ -917,22 +917,21 @@ class QueuedSessionStarter @Inject constructor(
                 val bossWeaponSlot = action.weaponSlot
                     ?: EquipSlot.WEAPON_SLOTS.firstOrNull { bossEquipped[it] != null }
                     ?: EquipSlot.WEAPON
-                val bossWeapon = bossEquipped[bossWeaponSlot]?.let { equipMap[it] }
+                val bossWeapon = bossEquipped[bossWeaponSlot]?.let { combatEquipMap[it] }
                 val combatStyle = when (bossWeapon?.combatStyle) {
                     "ranged"   -> "ranged"
                     "magic"    -> "magic"
                     "strength" -> "strength"
                     else       -> "melee"
                 }
-                val totalAtkBonus    = EquipSlot.ARMOR_SLOTS.sumOf { slot ->
-                    val eq = equipMap[bossEquipped[slot]]
-                    when (combatStyle) { "ranged" -> eq?.rangedAttackBonus ?: 0; "magic" -> eq?.magicAttackBonus ?: 0; else -> eq?.attackBonus ?: 0 }
-                } + when (combatStyle) { "ranged" -> bossWeapon?.rangedAttackBonus ?: bossWeapon?.attackBonus ?: 0; "magic" -> bossWeapon?.magicAttackBonus ?: 0; else -> bossWeapon?.attackBonus ?: 0 }
-                val totalStrBonus    = EquipSlot.ARMOR_SLOTS.sumOf { equipMap[bossEquipped[it]]?.strengthBonus ?: 0 } + (bossWeapon?.strengthBonus ?: 0)
-                val totalDefBonus    = EquipSlot.ARMOR_SLOTS.sumOf { equipMap[bossEquipped[it]]?.defenseBonus  ?: 0 } + (bossWeapon?.defenseBonus  ?: 0)
-                val totalMagicDmgBonus = if (combatStyle == "magic") EquipSlot.ARMOR_SLOTS.sumOf { equipMap[bossEquipped[it]]?.magicDamageBonus ?: 0 } + (bossWeapon?.magicDamageBonus ?: 0) else 0
+                val totalAtkBonus    = (EquipSlot.ARMOR_SLOTS.mapNotNull { combatEquipMap[bossEquipped[it]] } + listOfNotNull(bossWeapon)).sumOf { eq ->
+                    eq.attackBonus + when (combatStyle) { "ranged" -> eq.rangedAttackBonus ?: 0; "magic" -> eq.magicAttackBonus ?: 0; else -> 0 }
+                }
+                val totalStrBonus    = EquipSlot.ARMOR_SLOTS.sumOf { combatEquipMap[bossEquipped[it]]?.strengthBonus ?: 0 } + (bossWeapon?.strengthBonus ?: 0)
+                val totalDefBonus    = EquipSlot.ARMOR_SLOTS.sumOf { combatEquipMap[bossEquipped[it]]?.defenseBonus  ?: 0 } + (bossWeapon?.defenseBonus  ?: 0)
+                val totalMagicDmgBonus = if (combatStyle == "magic") EquipSlot.ARMOR_SLOTS.sumOf { combatEquipMap[bossEquipped[it]]?.magicDamageBonus ?: 0 } + (bossWeapon?.magicDamageBonus ?: 0) else 0
                 val totalRangedStrBonus = if (combatStyle == "ranged") {
-                    EquipSlot.ARMOR_SLOTS.sumOf { equipMap[bossEquipped[it]]?.rangedStrengthBonus ?: 0 } + (bossWeapon?.rangedStrengthBonus ?: 0)
+                    EquipSlot.ARMOR_SLOTS.sumOf { combatEquipMap[bossEquipped[it]]?.rangedStrengthBonus ?: 0 } + (bossWeapon?.rangedStrengthBonus ?: 0)
                 } else 0
                 val equippedFoodKeys  = flags.equippedFood.keys
                 val prevFoodConsumed = sessionRepo.pendingFoodConsumed()
@@ -953,15 +952,15 @@ class QueuedSessionStarter @Inject constructor(
                                 val bossFrames = CombatSimulator.simulateBoss(
                     boss               = boss,
                     bossKey            = bossKey,
-                    playerAttack       = ((bossLevels[Skills.ATTACK]   ?: 1) * attackCapeMult).toInt() + boostRepo.combatStatBonus(Skills.ATTACK, flags, bossLevels[Skills.ATTACK] ?: 1) + (bossPotionBonuses["attack"]   ?: 0),
-                    playerStrength     = ((bossLevels[Skills.STRENGTH] ?: 1) * strengthCapeMult).toInt() + boostRepo.combatStatBonus(Skills.STRENGTH, flags, bossLevels[Skills.STRENGTH] ?: 1) + (bossPotionBonuses["strength"] ?: 0),
-                    playerDefence      = ((bossLevels[Skills.DEFENSE]  ?: 1) * defenseCapeMult).toInt() + totalDefBonus + boostRepo.combatStatBonus(Skills.DEFENSE, flags, bossLevels[Skills.DEFENSE] ?: 1) + (bossPotionBonuses["defense"] ?: 0),
+                    playerAttack       = (bossLevels[Skills.ATTACK]   ?: 1) + boostRepo.combatStatBonus(Skills.ATTACK, flags, bossLevels[Skills.ATTACK] ?: 1) + (bossPotionBonuses["attack"]   ?: 0),
+                    playerStrength     = (bossLevels[Skills.STRENGTH] ?: 1) + boostRepo.combatStatBonus(Skills.STRENGTH, flags, bossLevels[Skills.STRENGTH] ?: 1) + (bossPotionBonuses["strength"] ?: 0),
+                    playerDefence      = (bossLevels[Skills.DEFENSE]  ?: 1) + totalDefBonus + boostRepo.combatStatBonus(Skills.DEFENSE, flags, bossLevels[Skills.DEFENSE] ?: 1) + (bossPotionBonuses["defense"] ?: 0),
                     playerHp           = (bossLevels[Skills.HITPOINTS] ?: 1) + boostRepo.combatStatBonus(Skills.HITPOINTS, flags, bossLevels[Skills.HITPOINTS] ?: 1) + flags.towerHpBonus,
                     weaponAttackBonus  = totalAtkBonus,
                     weaponStrBonus     = totalStrBonus,
                     combatStyle        = combatStyle,
-                    playerRanged       = ((bossLevels[Skills.RANGED] ?: 1) * rangedCapeMult).toInt() + boostRepo.combatStatBonus(Skills.RANGED, flags, bossLevels[Skills.RANGED] ?: 1) + (bossPotionBonuses["ranged"] ?: 0),
-                    playerMagic        = ((bossLevels[Skills.MAGIC]  ?: 1) * magicCapeMult).toInt() + boostRepo.combatStatBonus(Skills.MAGIC, flags, bossLevels[Skills.MAGIC] ?: 1) + (bossPotionBonuses["magic"]  ?: 0),
+                    playerRanged       = (bossLevels[Skills.RANGED] ?: 1) + boostRepo.combatStatBonus(Skills.RANGED, flags, bossLevels[Skills.RANGED] ?: 1) + (bossPotionBonuses["ranged"] ?: 0),
+                    playerMagic        = (bossLevels[Skills.MAGIC]  ?: 1) + boostRepo.combatStatBonus(Skills.MAGIC, flags, bossLevels[Skills.MAGIC] ?: 1) + (bossPotionBonuses["magic"]  ?: 0),
                     rangedGearStrengthBonus = totalRangedStrBonus,
                     spellMaxHit        = (spell?.maxHit ?: 0) + totalMagicDmgBonus,
                     availableArrows    = availableArrows,
@@ -1038,7 +1037,7 @@ class QueuedSessionStarter @Inject constructor(
                     ?: EquipSlot.WEAPON_SLOTS.firstOrNull { combatEquipped[it] != null }
                     ?: EquipSlot.WEAPON
                 val weaponKey  = combatEquipped[activeWeaponSlot]
-                val weapon     = weaponKey?.let { equipMap[it] }
+                val weapon     = weaponKey?.let { combatEquipMap[it] }
                 val combatStyle = when (weapon?.combatStyle) {
                     "ranged"   -> "ranged"
                     "magic"    -> "magic"
@@ -1054,15 +1053,14 @@ class QueuedSessionStarter @Inject constructor(
                 val prevFoodConsumed = sessionRepo.pendingFoodConsumed()
                 val availableFood = FoodReservation.available(inventory, equippedFoodKeys, prevFoodConsumed)
                 val spell = gameData.spells[combatSpellName]
-                val totalAtkBonus = EquipSlot.ARMOR_SLOTS.sumOf { slot ->
-                    val eq = equipMap[combatEquipped[slot]]
-                    when (combatStyle) { "ranged" -> eq?.rangedAttackBonus ?: 0; "magic" -> eq?.magicAttackBonus ?: 0; else -> eq?.attackBonus ?: 0 }
-                } + when (combatStyle) { "ranged" -> weapon?.rangedAttackBonus ?: weapon?.attackBonus ?: 0; "magic" -> weapon?.magicAttackBonus ?: 0; else -> weapon?.attackBonus ?: 0 }
-                val totalStrBonus = EquipSlot.ARMOR_SLOTS.sumOf { equipMap[combatEquipped[it]]?.strengthBonus ?: 0 } + (weapon?.strengthBonus ?: 0)
-                val totalDefBonus = EquipSlot.ARMOR_SLOTS.sumOf { equipMap[combatEquipped[it]]?.defenseBonus  ?: 0 } + (weapon?.defenseBonus  ?: 0)
-                val totalMagicDmgBonus = if (combatStyle == "magic") EquipSlot.ARMOR_SLOTS.sumOf { equipMap[combatEquipped[it]]?.magicDamageBonus ?: 0 } + (weapon?.magicDamageBonus ?: 0) else 0
+                val totalAtkBonus = (EquipSlot.ARMOR_SLOTS.mapNotNull { combatEquipMap[combatEquipped[it]] } + listOfNotNull(weapon)).sumOf { eq ->
+                    eq.attackBonus + when (combatStyle) { "ranged" -> eq.rangedAttackBonus ?: 0; "magic" -> eq.magicAttackBonus ?: 0; else -> 0 }
+                }
+                val totalStrBonus = EquipSlot.ARMOR_SLOTS.sumOf { combatEquipMap[combatEquipped[it]]?.strengthBonus ?: 0 } + (weapon?.strengthBonus ?: 0)
+                val totalDefBonus = EquipSlot.ARMOR_SLOTS.sumOf { combatEquipMap[combatEquipped[it]]?.defenseBonus  ?: 0 } + (weapon?.defenseBonus  ?: 0)
+                val totalMagicDmgBonus = if (combatStyle == "magic") EquipSlot.ARMOR_SLOTS.sumOf { combatEquipMap[combatEquipped[it]]?.magicDamageBonus ?: 0 } + (weapon?.magicDamageBonus ?: 0) else 0
                 val totalRangedStrBonus = if (combatStyle == "ranged") {
-                    EquipSlot.ARMOR_SLOTS.sumOf { equipMap[combatEquipped[it]]?.rangedStrengthBonus ?: 0 } + (weapon?.rangedStrengthBonus ?: 0)
+                    EquipSlot.ARMOR_SLOTS.sumOf { combatEquipMap[combatEquipped[it]]?.rangedStrengthBonus ?: 0 } + (weapon?.rangedStrengthBonus ?: 0)
                 } else 0
                 val staffCoversRune = combatStyle == "magic" && spell != null && (weapon?.infiniteRunes == "all" || weapon?.infiniteRunes == spell.runeType)
                 val queueRuneKey  = if (combatStyle == "magic" && spell != null && !staffCoversRune) spell.runeType else null
@@ -1071,16 +1069,16 @@ class QueuedSessionStarter @Inject constructor(
                                 val result = CombatSimulator.simulateDungeon(
                     dungeon             = dungeon,
                     enemies             = gameData.enemies,
-                    playerAttack        = ((combatLevels[Skills.ATTACK]   ?: 1) * attackCapeMult).toInt() + boostRepo.combatStatBonus(Skills.ATTACK, flags, combatLevels[Skills.ATTACK] ?: 1) + (combatPotBonuses["attack"]   ?: 0),
-                    playerStrength      = ((combatLevels[Skills.STRENGTH] ?: 1) * strengthCapeMult).toInt() + boostRepo.combatStatBonus(Skills.STRENGTH, flags, combatLevels[Skills.STRENGTH] ?: 1) + (combatPotBonuses["strength"] ?: 0),
-                    playerDefence       = ((combatLevels[Skills.DEFENSE]  ?: 1) * defenseCapeMult).toInt() + totalDefBonus + boostRepo.combatStatBonus(Skills.DEFENSE, flags, combatLevels[Skills.DEFENSE] ?: 1) + (combatPotBonuses["defense"] ?: 0),
+                    playerAttack        = (combatLevels[Skills.ATTACK]   ?: 1) + boostRepo.combatStatBonus(Skills.ATTACK, flags, combatLevels[Skills.ATTACK] ?: 1) + (combatPotBonuses["attack"]   ?: 0),
+                    playerStrength      = (combatLevels[Skills.STRENGTH] ?: 1) + boostRepo.combatStatBonus(Skills.STRENGTH, flags, combatLevels[Skills.STRENGTH] ?: 1) + (combatPotBonuses["strength"] ?: 0),
+                    playerDefence       = (combatLevels[Skills.DEFENSE]  ?: 1) + totalDefBonus + boostRepo.combatStatBonus(Skills.DEFENSE, flags, combatLevels[Skills.DEFENSE] ?: 1) + (combatPotBonuses["defense"] ?: 0),
                     playerHp            = (combatLevels[Skills.HITPOINTS] ?: 1) + boostRepo.combatStatBonus(Skills.HITPOINTS, flags, combatLevels[Skills.HITPOINTS] ?: 1) + flags.towerHpBonus,
                     blessingDefBonus    = ChurchRepository.defBonus(flags, prayerCapeMult, gameData.blessings),
                     weaponAttackBonus   = totalAtkBonus,
                     weaponStrengthBonus = totalStrBonus,
                     combatStyle         = combatStyle,
-                    playerRanged        = ((combatLevels[Skills.RANGED] ?: 1) * rangedCapeMult).toInt() + boostRepo.combatStatBonus(Skills.RANGED, flags, combatLevels[Skills.RANGED] ?: 1) + (combatPotBonuses["ranged"] ?: 0),
-                    playerMagic         = ((combatLevels[Skills.MAGIC]  ?: 1) * magicCapeMult).toInt() + boostRepo.combatStatBonus(Skills.MAGIC, flags, combatLevels[Skills.MAGIC] ?: 1) + (combatPotBonuses["magic"]  ?: 0),
+                    playerRanged        = (combatLevels[Skills.RANGED] ?: 1) + boostRepo.combatStatBonus(Skills.RANGED, flags, combatLevels[Skills.RANGED] ?: 1) + (combatPotBonuses["ranged"] ?: 0),
+                    playerMagic         = (combatLevels[Skills.MAGIC]  ?: 1) + boostRepo.combatStatBonus(Skills.MAGIC, flags, combatLevels[Skills.MAGIC] ?: 1) + (combatPotBonuses["magic"]  ?: 0),
                     rangedGearStrengthBonus = totalRangedStrBonus,
                     spellMaxHit         = (spell?.maxHit ?: 0) + totalMagicDmgBonus,
                     agilityLevel        = agilityLevel,
@@ -1134,10 +1132,9 @@ class QueuedSessionStarter @Inject constructor(
                     "strength" -> "strength"
                     else       -> "attack"
                 }
-                val totalAtkBonus = EquipSlot.ARMOR_SLOTS.sumOf { slot ->
-                    val eq = equipMap[equipped[slot]]
-                    when (combatStyle) { "ranged" -> eq?.rangedAttackBonus ?: 0; "magic" -> eq?.magicAttackBonus ?: 0; else -> eq?.attackBonus ?: 0 }
-                } + when (combatStyle) { "ranged" -> weapon?.rangedAttackBonus ?: weapon?.attackBonus ?: 0; "magic" -> weapon?.magicAttackBonus ?: 0; else -> weapon?.attackBonus ?: 0 }
+                val totalAtkBonus = (EquipSlot.ARMOR_SLOTS.mapNotNull { equipMap[equipped[it]] } + listOfNotNull(weapon)).sumOf { eq ->
+                    eq.attackBonus + when (combatStyle) { "ranged" -> eq.rangedAttackBonus ?: 0; "magic" -> eq.magicAttackBonus ?: 0; else -> 0 }
+                }
                 val totalStrBonus     = EquipSlot.ARMOR_SLOTS.sumOf { equipMap[equipped[it]]?.strengthBonus ?: 0 } + (weapon?.strengthBonus ?: 0)
                 val totalDefBonus     = EquipSlot.ARMOR_SLOTS.sumOf { equipMap[equipped[it]]?.defenseBonus  ?: 0 } + (weapon?.defenseBonus  ?: 0)
                 val totalMagicDmgBonus = if (combatStyle == "magic") EquipSlot.ARMOR_SLOTS.sumOf { equipMap[equipped[it]]?.magicDamageBonus ?: 0 } + (weapon?.magicDamageBonus ?: 0) else 0
@@ -1159,16 +1156,16 @@ class QueuedSessionStarter @Inject constructor(
                                 val result = CombatSimulator.simulateDungeon(
                     dungeon             = dungeon,
                     enemies             = scaledTowerEnemies(floor),
-                    playerAttack        = ((levels[Skills.ATTACK]   ?: 1) * attackCapeMult).toInt() + boostRepo.combatStatBonus(Skills.ATTACK, flags, levels[Skills.ATTACK] ?: 1),
-                    playerStrength      = ((levels[Skills.STRENGTH] ?: 1) * strengthCapeMult).toInt() + boostRepo.combatStatBonus(Skills.STRENGTH, flags, levels[Skills.STRENGTH] ?: 1),
-                    playerDefence       = ((levels[Skills.DEFENSE]  ?: 1) * defenseCapeMult).toInt() + totalDefBonus + boostRepo.combatStatBonus(Skills.DEFENSE, flags, levels[Skills.DEFENSE] ?: 1),
+                    playerAttack        = (levels[Skills.ATTACK]   ?: 1) + boostRepo.combatStatBonus(Skills.ATTACK, flags, levels[Skills.ATTACK] ?: 1),
+                    playerStrength      = (levels[Skills.STRENGTH] ?: 1) + boostRepo.combatStatBonus(Skills.STRENGTH, flags, levels[Skills.STRENGTH] ?: 1),
+                    playerDefence       = (levels[Skills.DEFENSE]  ?: 1) + totalDefBonus + boostRepo.combatStatBonus(Skills.DEFENSE, flags, levels[Skills.DEFENSE] ?: 1),
                     playerHp            = (levels[Skills.HITPOINTS] ?: 1) + boostRepo.combatStatBonus(Skills.HITPOINTS, flags, levels[Skills.HITPOINTS] ?: 1) + flags.towerHpBonus,
                     blessingDefBonus    = ChurchRepository.defBonus(flags, prayerCapeMult, gameData.blessings),
                     weaponAttackBonus   = totalAtkBonus,
                     weaponStrengthBonus = totalStrBonus,
                     combatStyle         = combatStyle,
-                    playerRanged        = ((levels[Skills.RANGED] ?: 1) * rangedCapeMult).toInt() + boostRepo.combatStatBonus(Skills.RANGED, flags, levels[Skills.RANGED] ?: 1),
-                    playerMagic         = ((levels[Skills.MAGIC]  ?: 1) * magicCapeMult).toInt() + boostRepo.combatStatBonus(Skills.MAGIC, flags, levels[Skills.MAGIC] ?: 1),
+                    playerRanged        = (levels[Skills.RANGED] ?: 1) + boostRepo.combatStatBonus(Skills.RANGED, flags, levels[Skills.RANGED] ?: 1),
+                    playerMagic         = (levels[Skills.MAGIC]  ?: 1) + boostRepo.combatStatBonus(Skills.MAGIC, flags, levels[Skills.MAGIC] ?: 1),
                     rangedGearStrengthBonus = totalRangedStrBonus,
                     spellMaxHit         = (spell?.maxHit ?: 0) + totalMagicDmgBonus,
                     agilityLevel        = agilityLevel,
@@ -1258,20 +1255,18 @@ class QueuedSessionStarter @Inject constructor(
         }
 
     private fun gatheringPetBoost(petsJson: String, skillKey: String, ironman: Boolean = false): Int {
-        if (ironman) return 0
         val pets = try { json.decodeFromString<List<OwnedPet>>(petsJson) } catch (_: Exception) { return 0 }
-        return pets.sumOf { pet ->
+        return PetBattle.boostingPets(pets, ironman).sumOf { pet ->
             val pd = gameData.pets[pet.id]
-            if (pd != null && (pd.boostedSkill == skillKey || pd.boostedSkill == "all")) pd.boostPercent else 0
+            if (pd != null && (pd.boostedSkill == skillKey || pd.boostedSkill == "all")) PetBattle.boostPercent(pd.boostPercent, pet.xp) else 0
         }
     }
 
     private fun combatPetBoost(petsJson: String, ironman: Boolean = false): Int {
-        if (ironman) return 0
         val pets = try { json.decodeFromString<List<OwnedPet>>(petsJson) } catch (_: Exception) { return 0 }
-        return pets.sumOf { pet ->
+        return PetBattle.boostingPets(pets, ironman).sumOf { pet ->
             val pd = gameData.pets[pet.id]
-            if (pd != null && (pd.boostedSkill in Skills.COMBAT || pd.boostedSkill == "all")) pd.boostPercent else 0
+            if (pd != null && (pd.boostedSkill == "combat" || pd.boostedSkill == "all")) PetBattle.boostPercent(pd.boostPercent, pet.xp) else 0
         }
     }
 
@@ -1359,17 +1354,5 @@ class QueuedSessionStarter @Inject constructor(
         "steel_arrow", "iron_arrow", "bronze_arrow",
     )
 
-    private val COMBAT_CAPE_SKILLS = setOf(
-        "attack", "strength", "defense", "ranged", "magic", "hp",
-        "warriors", "archers", "mages",
-    )
-
-    private val ARROW_STRENGTH_BONUS = mapOf(
-        "bronze_arrow"     to 7,
-        "iron_arrow"       to 10,
-        "steel_arrow"      to 16,
-        "mithril_arrow"    to 22,
-        "adamantite_arrow" to 31,
-        "runite_arrow"     to 49,
-    )
+    private val ARROW_STRENGTH_BONUS = ArrowStats.STRENGTH_BONUS
 }

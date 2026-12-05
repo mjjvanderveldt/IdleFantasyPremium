@@ -106,7 +106,7 @@ class BackupScheduler @Inject constructor(
                     sessionRepo.getActiveSession(slot)?.let { add(it.toExport()) }
                     addAll(sessionRepo.getAllCompletedSessions(slot).map { it.toExport() })
                 }
-                for (slot in 1..2) {
+                for (slot in listOf(1, 2, PetArenaRepository.PET_ARENA_SLOT, SiegeRepository.SIEGE_SLOT)) {
                     sessionRepo.getActiveWorkerSession(slot)?.let { add(it.toExport()) }
                     addAll(sessionRepo.getAllCompletedWorkerSessions(slot).map { it.toExport() })
                 }

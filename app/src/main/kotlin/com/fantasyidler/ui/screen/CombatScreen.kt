@@ -1,5 +1,6 @@
 package com.fantasyidler.ui.screen
 
+import com.fantasyidler.ui.theme.LocalTabSwipeEnabled
 import android.R as AndroidR
 import android.content.Context
 import androidx.compose.foundation.Image
@@ -78,7 +79,6 @@ import com.fantasyidler.R
 import com.fantasyidler.repository.MercenaryRepository
 import com.fantasyidler.simulator.CombatSimulator
 import com.fantasyidler.data.json.BossData
-import com.fantasyidler.data.json.CookingRecipe
 import com.fantasyidler.data.json.DungeonData
 import com.fantasyidler.data.json.EquipmentData
 import com.fantasyidler.data.json.SpellData
@@ -133,10 +133,13 @@ fun CombatScreen(
     }
     LaunchedEffect(initialDungeonKey, initialBossKey) {
         initialDungeonKey?.let { key -> viewModel.dungeonList(state.onElderIsle).firstOrNull { it.name == key }?.let(viewModel::selectDungeon) }
-        initialBossKey?.let { key -> viewModel.bossList(state.monumentComplete, state.dockBuilt, state.totalLevel, state.onElderIsle, state.hasFullElderSet).firstOrNull { it.id == key }?.let(viewModel::selectBoss) }
+        initialBossKey?.let { key -> viewModel.bossList(state.monumentComplete, state.dockBuilt, state.totalLevel, state.onElderIsle, state.hasFullElderSet, state.storyBossUnlocked).firstOrNull { it.id == key }?.let(viewModel::selectBoss) }
     }
 
     AppBannerEffect(state.snackbarMessage, viewModel::snackbarConsumed)
+    // Gear-tab equips run through InventoryViewModel, so its notices (level requirement,
+    // two-handed vs shield) need surfacing here too.
+    AppBannerEffect(invState.snackbarMessage, inventoryVm::snackbarConsumed)
 
     state.petFoundName?.let { petName ->
         AlertDialog(
@@ -221,14 +224,14 @@ fun CombatScreen(
                         text     = { Text(skillsTabLabel) },
                     )
                 }
-                HorizontalPager(state = pagerState, modifier = Modifier.weight(1f)) { page ->
+                HorizontalPager(state = pagerState, modifier = Modifier.weight(1f), userScrollEnabled = LocalTabSwipeEnabled.current) { page ->
                     when (page) {
                         0 -> CombatSessionBanner(
                             session        = combatSession,
                             dungeons       = visibleDungeons,
                             // Raid bosses included: the banner resolves the boss's name,
                             // emoji, and HP panel from this list.
-                            bosses         = viewModel.bossList(state.monumentComplete, state.dockBuilt, state.totalLevel, state.onElderIsle, state.hasFullElderSet) + (if (state.onElderIsle) emptyList() else viewModel.raidBossList()),
+                            bosses         = viewModel.bossList(state.monumentComplete, state.dockBuilt, state.totalLevel, state.onElderIsle, state.hasFullElderSet, state.storyBossUnlocked) + (if (state.onElderIsle) emptyList() else viewModel.raidBossList()),
                             hiredMercs     = state.hiredMercs,
                             enemies        = viewModel.enemyMap,
                             skillLevels    = state.skillLevels,
@@ -248,7 +251,7 @@ fun CombatScreen(
                         )
                         1 -> CombatSelectionList(
                             dungeons            = visibleDungeons,
-                            bosses              = viewModel.bossList(state.monumentComplete, state.dockBuilt, state.totalLevel, state.onElderIsle, state.hasFullElderSet),
+                            bosses              = viewModel.bossList(state.monumentComplete, state.dockBuilt, state.totalLevel, state.onElderIsle, state.hasFullElderSet, state.storyBossUnlocked),
                             skillLevels         = state.skillLevels,
                             survivalRatings     = state.dungeonSurvivalRatings,
                             dungeonRuns         = state.dungeonRuns,
@@ -274,7 +277,6 @@ fun CombatScreen(
                             inventory      = invState.inventory,
                             equippedFood   = invState.equippedFood,
                             foodHealValues = inventoryVm.foodHealValues,
-                            cookingRecipes = inventoryVm.cookingRecipes,
                             allEquipment   = invState.resolvedEquipment(inventoryVm.allEquipment),
                             heirloomXp     = invState.heirloomXp,
                             context        = context,
@@ -345,11 +347,11 @@ fun CombatScreen(
                         text     = { Text(skillsTabLabel) },
                     )
                 }
-                HorizontalPager(state = pagerState, modifier = Modifier.weight(1f)) { page ->
+                HorizontalPager(state = pagerState, modifier = Modifier.weight(1f), userScrollEnabled = LocalTabSwipeEnabled.current) { page ->
                     when (page) {
                         0 -> CombatSelectionList(
                             dungeons            = visibleDungeons,
-                            bosses              = viewModel.bossList(state.monumentComplete, state.dockBuilt, state.totalLevel, state.onElderIsle, state.hasFullElderSet),
+                            bosses              = viewModel.bossList(state.monumentComplete, state.dockBuilt, state.totalLevel, state.onElderIsle, state.hasFullElderSet, state.storyBossUnlocked),
                             skillLevels         = state.skillLevels,
                             survivalRatings     = state.dungeonSurvivalRatings,
                             dungeonRuns         = state.dungeonRuns,
@@ -375,7 +377,6 @@ fun CombatScreen(
                             inventory      = invState.inventory,
                             equippedFood   = invState.equippedFood,
                             foodHealValues = inventoryVm.foodHealValues,
-                            cookingRecipes = inventoryVm.cookingRecipes,
                             allEquipment   = invState.resolvedEquipment(inventoryVm.allEquipment),
                             heirloomXp     = invState.heirloomXp,
                             context        = context,
@@ -672,7 +673,6 @@ private fun CombatGearTab(
     inventory: Map<String, Int>,
     equippedFood: Map<String, Int>,
     foodHealValues: Map<String, Int>,
-    cookingRecipes: Map<String, CookingRecipe>,
     allEquipment: Map<String, EquipmentData>,
     heirloomXp: Map<String, Long>,
     context: Context,
@@ -701,11 +701,9 @@ private fun CombatGearTab(
     val visibleArmorSlots = remember(ancientSignetSeen) {
         if (ancientSignetSeen) EquipSlot.ARMOR_SLOTS else EquipSlot.ARMOR_SLOTS - EquipSlot.SIGNET
     }
-    val cookedItemKeys = remember(cookingRecipes) {
-        cookingRecipes.values.map { it.cookedItem }.toSet()
-    }
-    val foodInInventory = remember(inventory, cookedItemKeys, foodHealValues, foodEatOrder) {
-        inventory.filterKeys { it in cookedItemKeys }.entries
+    // Pet treats heal nothing in combat, so they only show while still equipped from before (to take off).
+    val foodInInventory = remember(inventory, equippedFood, foodHealValues, foodEatOrder) {
+        inventory.filterKeys { it in foodHealValues || it in equippedFood }.entries
             .sortedBy {
                 when (foodEatOrder) {
                     "descending" -> -(foodHealValues[it.key] ?: 0)

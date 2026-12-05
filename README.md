@@ -44,7 +44,7 @@ Better equipment means faster gathering and surviving tougher dungeons. Craft yo
 
 ## Combat and dungeons
 
-Explore **33 dungeons** from the starter Farm all the way to late-game Fortress Ruins and beyond. Each dungeon has its own enemy roster, difficulty rating, and potential drops. Before you go in, the game tells you how your current gear stacks up. Choose from Melee, Ranged, or Magic; each style levels its own combat skills.
+Explore **37 dungeons** from the starter Farm all the way to late-game Fortress Ruins and beyond. Each dungeon has its own enemy roster, difficulty rating, and potential drops. Before you go in, the game tells you how your current gear stacks up. Choose from Melee, Ranged, or Magic; each style levels its own combat skills.
 
 ## Infinite Tower
 
@@ -123,7 +123,7 @@ Requires Android 8.0 (API 26) or newer. It installs alongside the original as a 
 
 ## Translating
 
-The game is available in 22 languages translated through community contributions. Translations live in standard Android string resource files and are Weblate-compatible. See [Translating](/TRANSLATING.md) to add a new language or improve an existing one.
+The game is available in 23 languages translated through community contributions. Translations live in standard Android string resource files and are Weblate-compatible. See [Translating](/TRANSLATING.md) to add a new language or improve an existing one.
 
 ## Credits
 

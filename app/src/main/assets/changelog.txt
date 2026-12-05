@@ -1,3 +1,86 @@
+v2.2.2
+• Hoeing a new plot takes 3 days as intended. Plots already being hoed finish 4 days sooner
+
+v2.2.1
+• Fixed combat eating your whole food supply at full HP when an enemy can hit harder than your max HP
+• Redesigned Settings: grouped cards with icons, clearer sections, and simpler controls
+• Hoe a new plot: once farming prestige is maxed, spend 7 days hoeing each of up to 7 extra plots
+• Notification settings: choose after every session or when the queue is empty, and turn each type on or off
+• Fixed a Pet Arena queue paused for rest sending a session complete notification
+
+v2.2.0
+• Town Sieges: build the Palisade and a warband marches on your town each day. Hold the walls for loot and a tougher warband next time
+• Six siege defenses to build, each spending the arrows, runes, logs, food, spikes or planks you choose
+• Watch sieges live on the battlefield, or rewatch the last one from History
+• Clean holds climb up to 3 threat levels at once. Every fifth level a warlord leads the attack and may drop the new Warhound pet
+• Slay the Void Herald to earn the Guardian armor set, the best defense outside Elder Isle
+• Siege titles, achievements and a weekly quest. Sieges are optional and can be turned off in Settings
+• Smithing: spike traps from bronze to runite
+• Pet Arena auto-feed: choose which treats it uses and the order it eats them
+• Duplicate pet drops ascend a pet one tier, up to Legendary strength. Pets you can only get once start at Legendary strength
+• The Carnival's Juggling Imp can be bought again to ascend it
+• Tap a pet in the Pet Arena to see its moves, matchups and tier
+• Tap the battle message box for the full battle log
+• Two new Arena achievements for ascending pets
+
+v2.1.3
+• Cloud save sync: keep all three save slots in sync between your phone and PC. Off until you turn it on in Settings, and you can use your own server
+• A Pet Arena queue keeps going while you play another character or while the app is closed, and catches up on any fights it missed
+• Added a Combat Basics page to the wiki: a plain overview of combat for new players
+
+v2.1.2
+• The Bone Dry hidden achievement now counts any boss with a pet, so 500 dry wins on Balrog or Void Sovereign unlock it too
+• Lower battery use in the background: on-screen timers pause while the app isn't visible
+• Updated French, German, Italian, Russian and Spanish translations
+• Elder Isle survival predictions and queued isle fights now use your isle levels for heirloom gear and combat stats, matching a direct isle start
+• Pet Arena trainers can now be challenged ×1 to ×100 times in a row, like bosses; a loss ends the run
+• A running Pet Arena battle can now be abandoned from Home or the arena, like any other session
+• The Pet Arena queue now shows about how long each fight and the whole queue will take
+• New Pet Arena battles start from the mainland only; queued battles keep running on the Elder Isle and can be collected there
+
+v2.1.1
+• Bones buried in Prayer sessions now count toward the Ossuary achievement, not just bones buried at the Bone Altar
+• A running Pet Arena battle is no longer lost when you switch to another character and back
+• Added a Pet Arena queue: line up fights and they run one after another, with one combined results screen
+• Added Auto-feed to the Pet Arena: before each battle, hurt pets eat your best treats until they're full
+• Added Battle again to the Pet Arena results screen
+• Pet treats no longer show up in the combat gear food list
+• Added a Treats tab to the Pet Arena showing the treats you have and how to cook more
+
+v2.1.0
+• Added 30 hidden achievements: extra challenges that don't count toward completion
+• Added ranged and magic armour: 7 tiers each of hide and robes, crafted with Crafting
+• Added the Pet Arena: level up your pets, evolve them, battle wild zones and earn 8 trainer badges
+• Pet boosts now grow as your pets level up, up to double at level 99
+• Added pet treats, cooked from crops: they heal your pets and make them Well Fed for their next battle
+• Pet battles play out live on a Pokemon-style battle screen, with moves, critical hits, burns and evolution scenes
+• Added the Ultimate Challenge: 8 fully trained pets against Aetherion, the First Beast, for a 1 in 100 shot at the rarest pet
+
+v2.0.0
+• Idle Fantasy now has a main story
+• Fixed a crash when hiding completed quests
+• The Burn button now shows when the queue is full
+• Isle quest progress no longer wraps one digit per line at large font sizes
+• A message now explains when a two-handed weapon and a shield replace each other
+• Guild capes are now granted to players who reached guild level 10 before capes existed
+• Compact Numbers now also applies to your coin total
+• Boss losses now count as deaths in your combat history
+• Inventory, Bestiary and Armory filters now scroll away with the list
+• New setting to turn off swiping between tabs
+• Altar visits now show in Recent Activity
+• Clearer Flow-state tooltips
+• Updated Czech, Dutch, French, German, Italian, Polish and Ukrainian translations
+
+v1.16.0
+• Seasonal events now rotate automatically every season, year after year
+• New winter event: Frostfall, with two expeditions, the Rime Wyrm boss, Snowball Toss and a new reward track
+• New spring event: Bloomtide, with two expeditions, the Thorn Queen boss, Garden Chimes and a new reward track
+• Sunspire Solstice now has a full 300-token reward track, more bounties and a Night Market
+• Each yearly run of an event awards its own banner
+• Daily quests now roll for Divine gear after all Dwarven gear is collected
+• Added Slovak language
+• Updated Czech, Ukrainian and Slovak translations
+
 v1.15.9
 • Added a Time elapsed row to the session summary
 • The Guild Hall now hides its quests tab once your guild reaches max level

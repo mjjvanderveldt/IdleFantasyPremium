@@ -38,6 +38,7 @@ import com.fantasyidler.repository.GameDataRepository
 import com.fantasyidler.repository.blessingPrayerCapeMult
 import com.fantasyidler.simulator.CombatSimulator
 import com.fantasyidler.repository.PlayerRepository
+import com.fantasyidler.repository.SeasonalCalendar
 import com.fantasyidler.repository.TitleRepository
 import com.fantasyidler.util.GameStrings
 import com.fantasyidler.util.formatCoins
@@ -53,9 +54,6 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.Json
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
 import javax.inject.Inject
 import com.fantasyidler.R
 import com.fantasyidler.data.model.OwnedPet
@@ -70,6 +68,8 @@ data class SeasonalBannerDisplay(
     val earnedAtMs: Long?,
     /** Short event name (e.g. "Sunspire Solstice"), used to build this event's Title. */
     val titleName: String,
+    /** Event series shared by every yearly run (e.g. "gloomharvest"); one Title per series. */
+    val series: String,
 )
 
 @HiltViewModel
@@ -84,6 +84,7 @@ class InventoryViewModel @Inject constructor(
 
     data class UiState(
         val coins: Long = 0L,
+        val compactNumbers: Boolean = false,
         /** item key → quantity, sorted by qty descending */
         val inventory: Map<String, Int> = emptyMap(),
         val skillLevels: Map<String, Int> = emptyMap(),
@@ -92,6 +93,8 @@ class InventoryViewModel @Inject constructor(
         val equipped: Map<String, String?> = emptyMap(),
         /** Owned pets (active, providing XP boosts). */
         val ownedPetIds: Set<String> = emptySet(),
+        /** Pet Arena XP per owned pet; boosts and evolution names follow its level. */
+        val petXp: Map<String, Long> = emptyMap(),
         /** Non-null while the equip-picker sheet is open. */
         val pickingSlot: String? = null,
         val isLoading: Boolean = true,
@@ -209,6 +212,7 @@ class InventoryViewModel @Inject constructor(
             val flags: PlayerFlags = json.decodeFromString(player.flags)
             extra.copy(
                 coins       = player.coins,
+                compactNumbers = flags.compactNumbers,
                 inventory   = inventory.entries
                     .sortedByDescending { it.value }
                     .associate { it.key to it.value },
@@ -219,6 +223,7 @@ class InventoryViewModel @Inject constructor(
                 elderSkillXp      = flags.elderSkillXp,
                 equipped    = json.decodeFromString(player.equipped),
                 ownedPetIds = pets.map { it.id }.toSet(),
+                petXp       = pets.associate { it.id to it.xp },
                 equippedFood          = flags.equippedFood,
                 characterName         = flags.characterName,
                 characterGender       = flags.characterGender,
@@ -274,20 +279,20 @@ class InventoryViewModel @Inject constructor(
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), UiState())
 
     /**
-     * One row per event ever known to the game (from [GameDataRepository.seasonalEvents]) plus any
-     * already-earned banner whose event data has since been removed. Earned banners use their frozen
-     * snapshot (so they still render after the event is gone); events not yet earned show as locked.
+     * One row per yearly event run that has started so far, plus any already-earned banner whose
+     * event data has since been removed. Earned banners use their frozen snapshot (so they still
+     * render after the event is gone); runs not earned show as locked.
      */
     private fun buildSeasonalBannerDisplays(flags: PlayerFlags): List<SeasonalBannerDisplay> {
         val earnedById = flags.seasonalBannersEarned.associateBy { it.eventId }
-        val yearFormat = SimpleDateFormat("yyyy", Locale.getDefault())
-        val allIds = gameData.seasonalEvents.keys + earnedById.keys
+        val runs = SeasonalCalendar.startedRuns(gameData.seasonalEvents, System.currentTimeMillis()).associateBy { it.id }
+        val allIds = runs.keys + earnedById.keys
         return allIds.distinct().mapNotNull { id ->
             val earned = earnedById[id]
-            val event = gameData.seasonalEvents[id]
+            val event = runs[id] ?: gameData.seasonalEventRun(id)
             val eventName = event?.let { GameStrings.seasonalEventName(context, id, it.displayName) }
             val label = when {
-                eventName != null -> "$eventName ${yearFormat.format(Date(event.startMs))}"
+                eventName != null -> "$eventName ${event.year}"
                 earned    != null -> earned.displayText
                 else              -> return@mapNotNull null
             }
@@ -298,8 +303,9 @@ class InventoryViewModel @Inject constructor(
                 earned     = earned != null,
                 earnedAtMs = earned?.completedAtMs,
                 titleName  = eventName ?: earned?.eventDisplayName?.ifBlank { null } ?: label,
+                series     = SeasonalCalendar.seriesOf(id),
             )
-        }.sortedByDescending { gameData.seasonalEvents[it.eventId]?.startMs ?: it.earnedAtMs ?: 0L }
+        }.sortedByDescending { gameData.seasonalEventRun(it.eventId)?.startMs ?: it.earnedAtMs ?: 0L }
     }
 
     // ------------------------------------------------------------------
@@ -335,7 +341,13 @@ class InventoryViewModel @Inject constructor(
             val before = playerRepo.getEquipped()
             val current = before.toMutableMap()
             current[slot] = itemKey
+            // Two-handed weapons and shields replace each other; say so, or the other
+            // slot silently reading "None" looks like a reset bug (issue #2151).
+            var handsNotice: String? = null
             if (slot in EquipSlot.WEAPON_SLOTS && itemData?.twoHanded == true) {
+                if (current[EquipSlot.SHIELD] != null) {
+                    handsNotice = context.withAppLocale().getString(R.string.equip_two_handed_removed_shield, GameStrings.itemName(context.withAppLocale(), itemKey))
+                }
                 current[EquipSlot.SHIELD] = null
             } else if (slot == EquipSlot.SHIELD) {
                 // Only the active style's weapon conflicts with the shield right now; other
@@ -344,13 +356,15 @@ class InventoryViewModel @Inject constructor(
                 val activeSlot = playerRepo.getFlags().activeWeaponSlot
                     ?: EquipSlot.WEAPON_SLOTS.firstOrNull { current[it] != null }
                     ?: EquipSlot.WEAPON_ATK
-                if (gameData.equipment[current[activeSlot]]?.twoHanded == true) {
+                val activeWeapon = current[activeSlot]
+                if (gameData.equipment[activeWeapon]?.twoHanded == true) {
+                    handsNotice = context.withAppLocale().getString(R.string.equip_shield_removed_two_handed, GameStrings.itemName(context.withAppLocale(), activeWeapon!!))
                     current[activeSlot] = null
                 }
             }
             playerRepo.updateEquipped(current)
             recordArmorLoadoutChanges(before, current)
-            _extra.update { it.copy(pickingSlot = null) }
+            _extra.update { it.copy(pickingSlot = null, snackbarMessage = handsNotice ?: it.snackbarMessage) }
         }
     }
 
@@ -670,9 +684,15 @@ class InventoryViewModel @Inject constructor(
                                              return InventoryCategory.SEEDS
         if (key in gameData.logs || key in gameData.bones || key in gameData.runes ||
             key == "rune_essence" || key.endsWith("_ashes") || key == "ashes" ||
-            key.endsWith("_herb")
+            key.endsWith("_herb") || key in craftingMaterialKeys
         ) return InventoryCategory.MATERIALS
         return InventoryCategory.OTHER
+    }
+
+    /** Hides, wool, silk and cloth: Crafting inputs and the tanned or spun materials made from them. */
+    private val craftingMaterialKeys: Set<String> by lazy {
+        gameData.craftingRecipes.values.flatMap { it.materials.keys }.toSet() +
+            gameData.craftingRecipes.filterValues { it.type == "material" }.keys
     }
 
     private val constructionItemKeys: Set<String> by lazy {

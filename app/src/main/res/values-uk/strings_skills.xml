@@ -9,7 +9,7 @@
     <string name="skill_fishing_desc">Ловіть рибу та водні скарби з водойм.</string>
     <string name="skill_woodcutting_name">Лісозаготівля</string>
     <string name="skill_woodcutting_desc">Рубайте дерева та збирайте різні породи деревини.</string>
-    <string name="skill_farming_name">Farming</string> <!-- untranslated -->
+    <string name="skill_farming_name">Фермерство</string>
     <string name="skill_farming_desc">Plant and harvest crops from your farming patches.</string> <!-- untranslated -->
     <string name="skill_firemaking_name">Firemaking</string> <!-- untranslated -->
     <string name="skill_firemaking_desc">Burn logs from your inventory to gain Firemaking XP. Each log burned also produces ashes, which can be scattered in the Prayer skill for bonus Prayer XP.</string> <!-- untranslated -->
@@ -18,7 +18,7 @@
 
     <!-- Crafting skills -->
     <string name="skill_smithing_name">Ковальство</string>
-    <string name="skill_smithing_desc">Виплавляйте руду в злитки та куйте потужне металеве обладнання.</string>
+    <string name="skill_smithing_desc">Переплавляйте руду на зливки та куйте потужне металеве обладнання.</string>
     <string name="skill_cooking_name">Cooking</string> <!-- untranslated -->
     <string name="skill_cooking_desc">Cook raw ingredients into food that restores HP in combat.</string> <!-- untranslated -->
     <string name="skill_fletching_name">Fletching</string> <!-- untranslated -->

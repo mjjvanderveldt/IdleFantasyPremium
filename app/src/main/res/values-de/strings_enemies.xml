@@ -47,10 +47,10 @@
     <string name="enemy_storm_imp_name">Sturmwicht</string>
     <string name="enemy_sky_serpent_name">Himmelsschlange</string>
     <string name="enemy_cloud_giant_name">Wolkenriese</string>
-    <string name="enemy_sun_wisp_name">Sonnenfaden</string>
+    <string name="enemy_sun_wisp_name">Sonnenirrlicht</string>
     <string name="enemy_ember_hound_name">Gluthund</string>
     <string name="enemy_cinder_colossus_name">Aschekoloss</string>
-    <string name="enemy_will_o_wisp_name">Will-o\'-Wisp</string> <!-- untranslated -->
+    <string name="enemy_will_o_wisp_name">Irrwisch</string>
     <string name="enemy_grave_ghoul_name">Grabghul</string>
     <string name="enemy_husk_horror_name">Husk Horror</string> <!-- untranslated -->
     <string name="enemy_barrow_wight_name">Barrow Wight</string> <!-- untranslated -->
@@ -122,11 +122,13 @@
     <string name="boss_king_black_dragon_desc">Der legendäre dreiköpfige Drache, gefürchtet im ganzen Reich.</string>
     <string name="boss_demon_lord_name">Dämonenfürst</string>
     <string name="boss_demon_lord_desc">Ein uralter Dämon aus dem Abgrund, Meister der dunklen Magie.</string>
+    <string name="boss_kurzul_name">Kur’zul</string> <!-- untranslated -->
+    <string name="boss_kurzul_desc">The Orc necromancer who led the first Triptych expedition, waiting at the altar of Kargral’s Temple with a blade of coldflame.</string> <!-- untranslated -->
     <string name="boss_kraken_name">Krake</string>
     <string name="boss_kraken_desc">Der Schrecken der Tiefsee, ein kolossales Seeungeheuer.</string>
     <string name="boss_balrog_name">Gothic Ember</string> <!-- untranslated -->
     <string name="boss_balrog_desc">Ein uralter Dämon aus Flamme und Schatten, erwacht aus seinem Schlaf tief unter der Erde.</string>
-    <string name="boss_void_sovereign_name" translatable="false">Der Gebieter der Leere</string>
+    <string name="boss_void_sovereign_name">Der Gebieter der Leere</string>
     <string name="boss_void_sovereign_desc">Die ursprüngliche Entität hinter den Leerenrissen. Unermesslich alt, betrachtet sie sterbliche Herausforderer mit Verachtung.</string>
     <string name="boss_sol_invictus_name">Sol Invictus, the Sundered Flame</string> <!-- untranslated -->
     <string name="boss_sol_invictus_desc">A shard of the sun itself, torn loose from the Sunspire ruin. Only the boldest warriors dare approach.</string> <!-- untranslated -->
@@ -167,7 +169,7 @@
     <string name="enemy_beach_marauder_name">Beach Marauder</string> <!-- untranslated -->
     <string name="enemy_beach_leviathan_name">Beach Leviathan</string> <!-- untranslated -->
     <string name="enemy_grove_stalker_name">Grove Stalker</string> <!-- untranslated -->
-    <string name="enemy_grove_dryad_name">Grove Dryad</string> <!-- untranslated -->
+    <string name="enemy_grove_dryad_name">Haindryade</string>
     <string name="enemy_ash_beast_name">Ash Beast</string> <!-- untranslated -->
     <string name="enemy_lava_wraith_name">Lava Wraith</string> <!-- untranslated -->
     <string name="enemy_abyssal_horror_name">Abyssal Horror</string> <!-- untranslated -->
@@ -188,4 +190,32 @@
     <string name="boss_sea_serpent_desc">Der Seereise Endgegner. Eine Schlange übersät mit Runennarben, die die Insel umkreist und jeden zurückschickt, den sie nicht ertränkt. Besiege sie einmal um permanent die Seeschiffahrt frei zu schalten.</string>
     <string name="boss_last_elder_name">Der letzte Älteste</string>
     <string name="boss_last_elder_desc">The last of the Elders, sealed at the bottom of the Abyssal Depths. Only a full Elder set can survive the fight.</string> <!-- untranslated -->
+
+    <!-- Frostfall and Bloomtide -->
+    <string name="enemy_frost_sprite_name">Frost Sprite</string> <!-- untranslated -->
+    <string name="enemy_snow_wolf_name">Schneewolf</string>
+    <string name="enemy_ice_troll_name">Eistroll</string>
+    <string name="enemy_rime_revenant_name">Rime Revenant</string> <!-- untranslated -->
+    <string name="enemy_glacier_yeti_name">Gletscheryeti</string>
+    <string name="enemy_rime_giant_name">Rime Giant</string> <!-- untranslated -->
+    <string name="enemy_frostbound_jarl_name">Frostbound Jarl</string> <!-- untranslated -->
+    <string name="enemy_pollen_sprite_name">Pollen Sprite</string> <!-- untranslated -->
+    <string name="enemy_bramble_boar_name">Bramble Boar</string> <!-- untranslated -->
+    <string name="enemy_briar_beast_name">Briar Beast</string> <!-- untranslated -->
+    <string name="enemy_verdant_drake_name">Verdant Drake</string> <!-- untranslated -->
+    <string name="enemy_thorn_stalker_name">Thorn Stalker</string> <!-- untranslated -->
+    <string name="enemy_blossom_treant_name">Blossom Treant</string> <!-- untranslated -->
+    <string name="enemy_bramble_titan_name">Bramble Titan</string> <!-- untranslated -->
+    <string name="dungeon_rimewaste_name">The Rimewaste</string> <!-- untranslated -->
+    <string name="dungeon_rimewaste_desc">A wind-scoured snowfield where the Frostfall\'s creatures drift down from the peaks. Part of the Frostfall event.</string> <!-- untranslated -->
+    <string name="dungeon_glacier_hollows_name">The Glacier Hollows</string> <!-- untranslated -->
+    <string name="dungeon_glacier_hollows_desc">Blue-lit caverns carved through the glacier, home to the Frostfall\'s fiercest beasts. Part of the Frostfall event.</string> <!-- untranslated -->
+    <string name="dungeon_thornmeadow_name">The Thornmeadow</string> <!-- untranslated -->
+    <string name="dungeon_thornmeadow_desc">A meadow gone wild with the spring thaw, its flowers hiding thorns and teeth. Part of the Bloomtide event.</string> <!-- untranslated -->
+    <string name="dungeon_wildgrove_name">Der Wildhain</string>
+    <string name="dungeon_wildgrove_desc">An ancient grove past the Thornmeadow where the Thorn Queen\'s court takes root. Part of the Bloomtide event.</string> <!-- untranslated -->
+    <string name="boss_the_rime_wyrm_name">The Rime Wyrm</string> <!-- untranslated -->
+    <string name="boss_the_rime_wyrm_desc">An ancient wyrm of living ice that wakes each Frostfall, burying the Glacier Hollows in endless winter.</string> <!-- untranslated -->
+    <string name="boss_the_thorn_queen_name">The Thorn Queen</string> <!-- untranslated -->
+    <string name="boss_the_thorn_queen_desc">The briar-crowned ruler of the Wildgrove, whose roses bloom each spring with thorns as long as swords.</string> <!-- untranslated -->
 </resources>

@@ -1,4 +1,4 @@
-package com.fantasyidler.ui.viewmodel
+package com.fantasyidler.ui.viewmodel.profile
 
 import com.fantasyidler.util.withAppLocale
 
@@ -15,6 +15,8 @@ import com.fantasyidler.repository.GameDataRepository
 import com.fantasyidler.repository.PlayerRepository
 import com.fantasyidler.repository.WeeklyQuestRepository
 import com.fantasyidler.repository.capeKeyForSkill
+import com.fantasyidler.repository.SiegeRepository
+import com.fantasyidler.ui.viewmodel.ShopViewModel
 import com.fantasyidler.util.GameStrings
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -25,6 +27,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.Json
+import java.text.Collator
 import javax.inject.Inject
 
 enum class ArmoryFilter { ALL, MISSING, WEAPONS, ARMOR, ACCESSORIES, TOOLS }
@@ -75,7 +78,7 @@ class ArmoryViewModel @Inject constructor(
     // #1710). Safe to cache: an in-app language change recreates the activity.
     private val sortedEquipment: List<Pair<String, EquipmentData>> by lazy {
         val ctx = context.withAppLocale()
-        val collator = java.text.Collator.getInstance(ctx.resources.configuration.locales[0])
+        val collator = Collator.getInstance(ctx.resources.configuration.locales[0])
         val names = gameData.equipment.keys.associateWith { GameStrings.itemName(ctx, it) }
         gameData.equipment.entries
             .sortedWith(
@@ -197,6 +200,8 @@ class ArmoryViewModel @Inject constructor(
         // Dragon's Might, dropped by both King Black Dragon and Abyssal Lord) resolves to the
         // more notable boss source rather than whichever happened to be registered first.
         gameData.bosses.forEach { (_, boss) ->
+            // Never point players at the story boss as a drop source.
+            if (boss.requiresStory) return@forEach
             boss.rareDrops.forEach { drop ->
                 if (drop.item !in map) map[drop.item] = context.withAppLocale().getString(R.string.armory_source_drop_chance, GameStrings.bossName(context, boss.id), formatChancePct(drop.chance))
             }
@@ -231,6 +236,9 @@ class ArmoryViewModel @Inject constructor(
             if (capeKey in gameData.equipment && capeKey !in map) {
                 map[capeKey] = context.withAppLocale().getString(R.string.armory_source_skill_cape, GameStrings.skillName(context, skill))
             }
+        }
+        SiegeRepository.GUARDIAN_SET.forEach { key ->
+            if (key !in map) map[key] = context.withAppLocale().getString(R.string.armory_source_siege_guardian)
         }
 
         return map

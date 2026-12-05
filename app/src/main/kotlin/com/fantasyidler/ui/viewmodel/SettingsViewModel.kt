@@ -14,10 +14,14 @@ import com.fantasyidler.repository.BackupScheduler
 import com.fantasyidler.repository.DailyQuestRepository
 import com.fantasyidler.repository.FarmingRepository
 import com.fantasyidler.repository.GuildRepository
+import com.fantasyidler.repository.NotificationPrefs
+import com.fantasyidler.repository.NotificationPrefsRepository
 import com.fantasyidler.repository.PlayerRepository
 import com.fantasyidler.repository.QuestRepository
 import com.fantasyidler.repository.SaveSlotRepository
 import com.fantasyidler.repository.SessionRepository
+import com.fantasyidler.repository.SiegeRepository
+import com.fantasyidler.repository.StoryRepository
 import com.fantasyidler.repository.ThemeRepository
 import com.fantasyidler.repository.WeeklyQuestRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -52,6 +56,9 @@ class SettingsViewModel @Inject constructor(
     private val dailyQuestRepo: DailyQuestRepository,
     private val weeklyQuestRepo: WeeklyQuestRepository,
     private val guildRepo: GuildRepository,
+    private val storyRepo: StoryRepository,
+    private val siegeRepo: SiegeRepository,
+    private val notificationPrefsRepo: NotificationPrefsRepository,
     private val json: Json,
 ) : ViewModel() {
 
@@ -60,6 +67,24 @@ class SettingsViewModel @Inject constructor(
     val customThemes: StateFlow<List<CustomTheme>> = themeRepo.observeCustomThemes()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000),
             emptyList())
+
+    private val _notificationPrefs = MutableStateFlow(NotificationPrefs())
+
+    /** Device-wide notification choices; loaded once, then kept in step with every change made here. */
+    val notificationPrefs: StateFlow<NotificationPrefs> = _notificationPrefs
+
+    init {
+        viewModelScope.launch { _notificationPrefs.value = notificationPrefsRepo.get() }
+    }
+
+    fun updateNotificationPrefs(transform: (NotificationPrefs) -> NotificationPrefs) {
+        val updated = transform(_notificationPrefs.value)
+        _notificationPrefs.value = updated
+        viewModelScope.launch { notificationPrefsRepo.set(updated) }
+    }
+
+    /** A theme's colours without applying it, for the theme picker's preview swatches. */
+    suspend fun previewScheme(theme: String): ColorScheme = themeRepo.getColourScheme(theme)
 
     val themePreference: StateFlow<String> = playerRepo.playerFlow
         .map { player ->
@@ -146,6 +171,30 @@ class SettingsViewModel @Inject constructor(
         }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), true)
 
+    val showStoryPopups: StateFlow<Boolean> = playerRepo.playerFlow
+        .map { player ->
+            if (player == null) return@map true
+            try { json.decodeFromString<PlayerFlags>(player.flags).storyPopups }
+            catch (_: Exception) { true }
+        }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), true)
+
+    val swipeBetweenTabs: StateFlow<Boolean> = playerRepo.playerFlow
+        .map { player ->
+            if (player == null) return@map true
+            try { json.decodeFromString<PlayerFlags>(player.flags).swipeBetweenTabs }
+            catch (_: Exception) { true }
+        }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), true)
+
+    val showStoryTab: StateFlow<Boolean> = playerRepo.playerFlow
+        .map { player ->
+            if (player == null) return@map true
+            try { json.decodeFromString<PlayerFlags>(player.flags).storyTabVisible }
+            catch (_: Exception) { true }
+        }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), true)
+
     val showMonumentTouchIndicator: StateFlow<Boolean> = playerRepo.playerFlow
         .map { player ->
             if (player == null) return@map true
@@ -185,6 +234,19 @@ class SettingsViewModel @Inject constructor(
             catch (_: Exception) { true }
         }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), true)
+
+    /** Town sieges on (the default); off stops new warbands. */
+    val siegesOn: StateFlow<Boolean> = playerRepo.playerFlow
+        .map { player ->
+            if (player == null) return@map true
+            try { !json.decodeFromString<PlayerFlags>(player.flags).siegesOff }
+            catch (_: Exception) { true }
+        }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), true)
+
+    fun setSiegesOn(on: Boolean) {
+        viewModelScope.launch { siegeRepo.setSiegesOff(!on) }
+    }
 
     val showSeasonalEvents: StateFlow<Boolean> = playerRepo.playerFlow
         .map { player ->
@@ -253,6 +315,18 @@ class SettingsViewModel @Inject constructor(
             val flags = playerRepo.getFlags()
             playerRepo.updateFlags(flags.copy(showQuestDots = enabled))
         }
+    }
+
+    fun setSwipeBetweenTabs(enabled: Boolean) {
+        viewModelScope.launch { playerRepo.updateFlagsAtomically { it.copy(swipeBetweenTabs = enabled) } }
+    }
+
+    fun setShowStoryTab(enabled: Boolean) {
+        viewModelScope.launch { playerRepo.updateFlagsAtomically { it.copy(storyTabVisible = enabled) } }
+    }
+
+    fun setShowStoryPopups(enabled: Boolean) {
+        viewModelScope.launch { storyRepo.setPopups(enabled) }
     }
 
     fun setShowMonumentTouchIndicator(enabled: Boolean) {

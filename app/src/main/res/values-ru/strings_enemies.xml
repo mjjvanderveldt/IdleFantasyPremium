@@ -122,6 +122,8 @@
     <string name="boss_king_black_dragon_desc">Легендарный трехголовый дракон, которого боятся во всем королевстве.</string>
     <string name="boss_demon_lord_name">Повелитель демонов</string>
     <string name="boss_demon_lord_desc">Древний демон из бездны, мастер темной магии.</string>
+    <string name="boss_kurzul_name">Кур’зул</string>
+    <string name="boss_kurzul_desc">Некромант-орк, возглавлявший первую экспедицию \"Триптиха\", ожидающий у алтаря в храме Карграла с клинком холодного пламени.</string>
     <string name="boss_kraken_name">Кракен</string>
     <string name="boss_kraken_desc">Ужас глубоких морей, колоссальный морской монстр.</string>
     <string name="boss_balrog_name">Тёмный демон</string>
@@ -175,17 +177,45 @@
 
     <!-- Elder Isle dungeons -->
     <string name="dungeon_beach_and_cliffs_name">Пляж и утёсы</string>
-    <string name="dungeon_beach_and_cliffs_desc">The isle\'s landing zone. Coastal enemies scavenge the wrecks of prior voyages. Every clear has a chance to drop Ancient Sigils.</string> <!-- untranslated -->
+    <string name="dungeon_beach_and_cliffs_desc">Зона высадки на острове. Враги на побережье грабят обломки кораблей, потерпевших крушение в предыдущих плаваниях. При каждом прохождении уровня есть шанс получить древние печати.</string>
     <string name="dungeon_ancient_forest_name">Древний лес</string>
-    <string name="dungeon_ancient_forest_desc">A rune-laced jungle grown over an old library. Grove stalkers and rune-touched dryads keep visitors from the ruins beneath. Every clear has a chance to drop Ancient Sigils.</string> <!-- untranslated -->
+    <string name="dungeon_ancient_forest_desc">Джунгли, пронизанные рунами, заросли старую библиотеку. Лесные охотники и дриады, озаренные рунами, не подпускают посетителей к руинам, скрытым внизу. При каждом уничтожении монстра есть шанс получить Древние печати.</string>
     <string name="dungeon_volcano_peak_name">Вулканический пик</string>
-    <string name="dungeon_volcano_peak_desc">The isle\'s smoking spine, once an Elder altar. Ash beasts and lava wraiths guard the sealing site. Every clear has a chance to drop Ancient Sigils.</string> <!-- untranslated -->
+    <string name="dungeon_volcano_peak_desc">Дымящийся хребет острова, некогда бывший алтарём Старших. Место печати охраняют пепельные чудовища и лавовые призраки. При каждом прохождении есть шанс получить Древние печати.</string>
     <string name="dungeon_abyssal_depths_name">Непроглядные глубины</string>
-    <string name="dungeon_abyssal_depths_desc">A flooded pressure-chamber at the foot of the isle, where the Last Elder waits. Abyssal horrors and void seraphs patrol the approach. Every clear drops Ancient Sigils.</string> <!-- untranslated -->
+    <string name="dungeon_abyssal_depths_desc">Затопленная герметическая камера у подножия острова, где ждет Последний Старейшина. Подступы к ней патрулируют бездонные ужасы и серафимы Пустоты. Каждый побежденный противник оставляет Древние печати.</string>
 
     <!-- Elder Isle raid bosses -->
     <string name="boss_sea_serpent_name">Морской змей</string>
-    <string name="boss_sea_serpent_desc">The voyage boss. A rune-scarred serpent that circles the isle and turns back everyone it doesn\'t drown. Defeat once to permanently enable Set Sail.</string> <!-- untranslated -->
+    <string name="boss_sea_serpent_desc">Повелитель морских путешествий. Змей, покрытый рунами, который кружит вокруг острова и отгоняет всех, кого не утопил. Победите его один раз, чтобы навсегда разблокировать способность «Отплыть».</string>
     <string name="boss_last_elder_name">Последний старейшина</string>
-    <string name="boss_last_elder_desc">The last of the Elders, sealed at the bottom of the Abyssal Depths. Only a full Elder set can survive the fight.</string> <!-- untranslated -->
+    <string name="boss_last_elder_desc">Последний из Старцев, заточенный на дне Бездонных глубин. Только полный набор Старшей экипировки сможет выстоять в этом сражении.</string>
+
+    <!-- Frostfall and Bloomtide -->
+    <string name="enemy_frost_sprite_name">Морозный эльф</string>
+    <string name="enemy_snow_wolf_name">Снежный волк</string>
+    <string name="enemy_ice_troll_name">Ледяной тролль</string>
+    <string name="enemy_rime_revenant_name">Rime Revenant</string> <!-- untranslated -->
+    <string name="enemy_glacier_yeti_name">Ледяной Йети</string>
+    <string name="enemy_rime_giant_name">Rime Giant</string> <!-- untranslated -->
+    <string name="enemy_frostbound_jarl_name">Замерзший ярл</string>
+    <string name="enemy_pollen_sprite_name">Pollen Sprite</string> <!-- untranslated -->
+    <string name="enemy_bramble_boar_name">Bramble Boar</string> <!-- untranslated -->
+    <string name="enemy_briar_beast_name">Briar Beast</string> <!-- untranslated -->
+    <string name="enemy_verdant_drake_name">Verdant Drake</string> <!-- untranslated -->
+    <string name="enemy_thorn_stalker_name">Thorn Stalker</string> <!-- untranslated -->
+    <string name="enemy_blossom_treant_name">Blossom Treant</string> <!-- untranslated -->
+    <string name="enemy_bramble_titan_name">Bramble Titan</string> <!-- untranslated -->
+    <string name="dungeon_rimewaste_name">The Rimewaste</string> <!-- untranslated -->
+    <string name="dungeon_rimewaste_desc">Обдуваемое ветром снежное поле, куда с вершин спускаются существа Морозного падения. Часть события Морозное падение.</string>
+    <string name="dungeon_glacier_hollows_name">Ледниковые впадины</string>
+    <string name="dungeon_glacier_hollows_desc">Освещённые голубым светом пещеры, высеченные в леднике, где обитают самые свирепые чудовища Морозного падения. Часть события Морозного падения.</string>
+    <string name="dungeon_thornmeadow_name">The Thornmeadow</string> <!-- untranslated -->
+    <string name="dungeon_thornmeadow_desc">A meadow gone wild with the spring thaw, its flowers hiding thorns and teeth. Part of the Bloomtide event.</string> <!-- untranslated -->
+    <string name="dungeon_wildgrove_name">The Wildgrove</string> <!-- untranslated -->
+    <string name="dungeon_wildgrove_desc">An ancient grove past the Thornmeadow where the Thorn Queen\'s court takes root. Part of the Bloomtide event.</string> <!-- untranslated -->
+    <string name="boss_the_rime_wyrm_name">The Rime Wyrm</string> <!-- untranslated -->
+    <string name="boss_the_rime_wyrm_desc">An ancient wyrm of living ice that wakes each Frostfall, burying the Glacier Hollows in endless winter.</string> <!-- untranslated -->
+    <string name="boss_the_thorn_queen_name">The Thorn Queen</string> <!-- untranslated -->
+    <string name="boss_the_thorn_queen_desc">The briar-crowned ruler of the Wildgrove, whose roses bloom each spring with thorns as long as swords.</string> <!-- untranslated -->
 </resources>

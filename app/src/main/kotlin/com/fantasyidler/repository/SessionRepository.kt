@@ -8,6 +8,7 @@ import android.os.SystemClock
 import android.provider.Settings
 import com.fantasyidler.data.db.dao.PlayerDao
 import com.fantasyidler.data.db.dao.SkillSessionDao
+import com.fantasyidler.data.model.EquipSlot
 import com.fantasyidler.data.model.PlayerFlags
 import com.fantasyidler.data.model.SessionFrame
 import com.fantasyidler.data.model.SkillSession
@@ -21,6 +22,7 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.Json
 import java.util.UUID
 import javax.inject.Inject
@@ -34,6 +36,7 @@ class SessionRepository @Inject constructor(
     private val gameData: GameDataRepository,
     private val playerDao: PlayerDao,
     private val playerRepo: PlayerRepository,
+    private val storyRepo: StoryRepository,
 ) {
     /** Whether the player is standing on the Elder Isle right now. Location is a view: it
      *  selects which lane the UI is looking at, and never stops the other one running. */
@@ -98,6 +101,29 @@ class SessionRepository @Inject constructor(
     suspend fun deleteAllWorkerSessions() = sessionDao.deleteAllWorkerSessions()
 
     /**
+     * Records the combat gear worn right now on frame 0 for the hidden achievements (Naked and
+     * Afraid, Bronze Age). Fights read gear live at start (issue #1430), so this is exactly what
+     * the simulation fought with. Leaves [frames] untouched if anything can't be read.
+     */
+    private suspend fun stampGearAtStart(frames: String, weaponSlot: String?): String {
+        return try {
+            val player = playerDao.getPlayer() ?: return frames
+            val list: List<SessionFrame> = json.decodeFromString(frames)
+            if (list.isEmpty()) return frames
+            val equipped: Map<String, String?> = json.decodeFromString(player.equipped)
+            val flags: PlayerFlags = json.decodeFromString(player.flags)
+            val slot = weaponSlot ?: flags.activeWeaponSlot ?: EquipSlot.WEAPON_SLOTS.firstOrNull { equipped[it] != null }
+            val gear = buildMap {
+                for (armorSlot in EquipSlot.ARMOR_SLOTS) equipped[armorSlot]?.let { put(armorSlot, it) }
+                slot?.let { equipped[it] }?.let { put(EquipSlot.WEAPON, it) }
+            }
+            json.encodeToString(ListSerializer(SessionFrame.serializer()), listOf(list[0].copy(gearAtStart = gear)) + list.drop(1))
+        } catch (_: Exception) {
+            frames
+        }
+    }
+
+    /**
      * Persist a new session and schedule an AlarmManager alarm for completion.
      *
      * @param skillName        canonical skill key, e.g. "mining"
@@ -130,7 +156,7 @@ class SessionRepository @Inject constructor(
             skillName    = skillName,
             startedAt    = startedAt,
             endsAt       = startedAt + durationMs,
-            frames       = frames,
+            frames       = if (skillName == "combat" || skillName == "boss") stampGearAtStart(frames, weaponSlot) else frames,
             activityKey  = activityKey,
             completed    = insertAsCompleted,
             catalystKey  = catalystKey,
@@ -148,6 +174,12 @@ class SessionRepository @Inject constructor(
         sessionDao.insert(session)
         if (playerMutexHeld) playerRepo.stampHeirloomMirrorTargetsUnlocked(session.sessionId, weaponSlot)
         else playerRepo.stampHeirloomMirrorTargets(session.sessionId, weaponSlot)
+        // Main story "upon selection" notes. Town workers start through startWorkerSession,
+        // so only the player's own sessions reach here; isle sessions never count.
+        if (!isElderSession) {
+            if (playerMutexHeld) storyRepo.onSessionStartedUnlocked(skillName, activityKey)
+            else storyRepo.onSessionStarted(skillName, activityKey)
+        }
         if (!insertAsCompleted) {
             val alarmAt = if (alarmOffsetMs != null) startedAt + alarmOffsetMs else session.endsAt
             scheduleAlarm(session.sessionId, alarmAt, skillDisplayName)
@@ -168,13 +200,16 @@ class SessionRepository @Inject constructor(
         playerMutexHeld: Boolean = false,
         catalystKey: String? = null,
         catalystQty: Int = 0,
+        /** Backdates the start (a fight caught up after time the app missed); null = now. */
+        startedAt: Long? = null,
     ): SkillSession {
         val now = System.currentTimeMillis()
+        val start = startedAt ?: now
         val session = SkillSession(
             sessionId            = UUID.randomUUID().toString(),
             skillName            = skillName,
-            startedAt            = now,
-            endsAt               = now + durationMs,
+            startedAt            = start,
+            endsAt               = start + durationMs,
             frames               = frames,
             activityKey          = activityKey,
             isWorkerSession      = true,
@@ -183,7 +218,9 @@ class SessionRepository @Inject constructor(
             levelAtStart         = levelAtStart,
             catalystKey          = catalystKey,
             catalystQty          = catalystQty,
-            startElapsedMs       = SystemClock.elapsedRealtime(),
+            // Anchored as if the clock had been running since the backdated start, so the
+            // ironman clock check measures it like any other session.
+            startElapsedMs       = SystemClock.elapsedRealtime() - (now - start),
             startBootCount       = currentBootCount(),
         )
         sessionDao.insert(session)
@@ -413,6 +450,21 @@ class SessionRepository @Inject constructor(
             } else {
                 scheduleAlarm(session.sessionId, session.endsAt, session.skillName)
             }
+        } catch (_: Exception) {
+            if (hasTrustedClock(session)) markCompleted(session.sessionId)
+        }
+    }
+
+    /** Pet Arena slot after a reboot or slot switch: re-arm the alarm, or finish it if overdue. No queue. */
+    suspend fun recoverPetArenaSession() = recoverQueuelessSlotSession(PetArenaRepository.PET_ARENA_SLOT)
+
+    /** A slot without a worker queue (the Pet Arena, town sieges): re-arm its alarm, or finish it if overdue. */
+    suspend fun recoverQueuelessSlotSession(slot: Int) {
+        val session = try { getActiveWorkerSession(slot) } catch (_: Exception) { null } ?: return
+        if (session.completed) return
+        try {
+            if (System.currentTimeMillis() >= session.endsAt && hasTrustedClock(session)) markCompleted(session.sessionId)
+            else scheduleAlarm(session.sessionId, session.endsAt, session.skillName)
         } catch (_: Exception) {
             if (hasTrustedClock(session)) markCompleted(session.sessionId)
         }
