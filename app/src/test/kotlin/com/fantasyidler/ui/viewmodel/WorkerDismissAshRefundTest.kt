@@ -399,7 +399,7 @@ class WorkerDismissAshRefundTest {
             ),
         )
 
-        val started = queuedStarter.startNextQueued()
+        val started = queuedStarter.startNextQueued(isle = false)
 
         assertEquals("nothing qualifies, nothing starts", false, started)
         assertEquals("discarded order leaves the queue", 0, playerRepo.getFlags().sessionQueue.size)
@@ -443,7 +443,7 @@ class WorkerDismissAshRefundTest {
             playerRepo.getFlags().sessionQueue.size,
         )
 
-        val started = queuedStarter.startNextQueued()
+        val started = queuedStarter.startNextQueued(isle = false)
 
         assertEquals("nothing qualifies, nothing starts", false, started)
         val inv = playerRepo.getInventory()

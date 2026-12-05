@@ -76,7 +76,8 @@ class SapphireFlatPreviewTest {
     fun `flat preview scales with embedded sapphires like the payout`() = runBlocking {
         val base = 10_000L
         val plain = playerRepo.previewFlatXpGrant("mining", base)
-        assertEquals("preview echoes the base amount", base, plain.baseXp)
+        // Idle Fantasy+: the preview discloses the doubled base rate it will credit.
+        assertEquals("preview echoes the base amount", base * PlayerRepository.BASE_XP_RATE_MULTIPLIER, plain.baseXp)
 
         playerRepo.updateFlags(playerRepo.getFlags().copy(embeddedSigils = eightSapphires()))
         val boosted = playerRepo.previewFlatXpGrant("mining", base)
@@ -96,8 +97,10 @@ class SapphireFlatPreviewTest {
     fun `flat preview without sapphires is unchanged`() = runBlocking {
         val base = 10_000L
         val preview = playerRepo.previewFlatXpGrant("mining", base)
-        assertEquals(base, preview.baseXp)
+        // Idle Fantasy+: the preview discloses the doubled base rate it will credit.
+        val rated = base * PlayerRepository.BASE_XP_RATE_MULTIPLIER
+        assertEquals(rated, preview.baseXp)
         // Sin zafiros ni boosts/blessings/prestigio de base, el preview es la base.
-        assertEquals(base, preview.finalXp)
+        assertEquals(rated, preview.finalXp)
     }
 }

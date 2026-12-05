@@ -583,6 +583,40 @@ class SaveSlotIntegrationTest {
     }
 
     /**
+     * Idle Fantasy+ lanes: an Elder Isle session (lane -1) is a live session too. Same shape as
+     * the worker-active case, but the only live row is an active isle fight while the player
+     * stands on the mainland. The no-arg lookups see only the mainland lane, so the probe must
+     * check both player lanes or it would read "everything wiped" and rewind the character.
+     */
+    @Test
+    fun `isle-lane live session blocks heal`() = runBlocking {
+        globalStateRepo.setActiveSaveSlot(1)
+        snapshotOutgoingA(1)
+        val snapshotBefore = File(slotsDir(), "slot_1.json").readText()
+        sessionRepo.deleteAllSessions()
+        sessionRepo.deleteAllWorkerSessions()
+        db.questProgressDao().deleteAll()
+        db.farmingPatchDao().clearAll()
+        val base = System.currentTimeMillis()
+        sessionRepo.insertSession(
+            SkillSession("isle_active_block", skillName = "combat", startedAt = base, endsAt = base + 3_600_000L, completed = false, activityKey = "beach_and_cliffs", isElderSession = true, workerSlot = SessionRepository.ISLE_SLOT)
+        )
+        val sessionBefore = sessionRepo.getSession("isle_active_block")!!
+        val liveBefore = playerRepo.getOrCreatePlayer()
+        writeSwitchMarker("2")
+
+        assertNull("standing on the mainland, the default lookup must not see the isle row", sessionRepo.getActiveSession())
+        assertFalse(saveSlotRepo.recoverInterruptedSwitch())
+        assertEquals(1, saveSlotRepo.activeSlot())
+        assertFalse(File(slotsDir(), "pending_switch.marker").exists())
+        assertEquals(sessionBefore, sessionRepo.getSession("isle_active_block"))
+        assertEquals("isle_active_block", sessionRepo.getActiveSession(SessionRepository.ISLE_SLOT)?.sessionId)
+        assertEquals(snapshotBefore, File(slotsDir(), "slot_1.json").readText())
+        assertEquals(liveBefore, playerRepo.getOrCreatePlayer())
+        assertTrue(db.questProgressDao().getAllProgress().isEmpty())
+    }
+
+    /**
      * Session-free worker-content heal: snapshot holds zero player sessions but real quest
      * progress, a planted crop, AND worker sessions (active + completed); live wiped to the
      * same shape under a bare marker. Recovery must heal quests, patches, and workers from

@@ -98,7 +98,8 @@ class IsleXpDisplayTest {
         val flags = playerRepo.getFlags()
         val preview = isleFramesXp(frames, Skills.MINING, flags.elderSkillLevels, flags.embeddedSigils)
         val granted = playerRepo.applyElderSessionResults(Skills.MINING, frames.sumOf { it.xpGain.toLong() }, emptyMap())
-        assertEquals(granted, preview)
+        // Idle Fantasy+: the payout doubles the base rate, previews stay at 1x; ±1 is truncation.
+        assertEquals((preview * PlayerRepository.BASE_XP_RATE_MULTIPLIER).toDouble(), granted.toDouble(), 1.0)
         assertEquals(granted, playerRepo.getFlags().elderSkillXp[Skills.MINING])
     }
 
@@ -114,6 +115,7 @@ class IsleXpDisplayTest {
         val preview = isleFramesXp(frames, "combat", flags.elderSkillLevels, flags.embeddedSigils)
         val perSkill = mapOf(Skills.STRENGTH to 60L * 13, Skills.DEFENSE to 60L * 6)
         val granted = playerRepo.applyElderMultiSkillResults(perSkill, emptyMap(), 0L)
-        assertEquals(granted.values.sum(), preview)
+        // Idle Fantasy+: the payout doubles the base rate, previews stay at 1x; ±1 per skill is truncation.
+        assertEquals((preview * PlayerRepository.BASE_XP_RATE_MULTIPLIER).toDouble(), granted.values.sum().toDouble(), perSkill.size.toDouble())
     }
 }

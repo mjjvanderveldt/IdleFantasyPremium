@@ -184,9 +184,12 @@ class DungeonRuneCollectTest {
             insertAsCompleted = true,
             isElderSession    = isElder,
         )
+        // Idle Fantasy+: an isle session sits in its own lane (-1); Collect works on the lane you
+        // stand in, so stand on the isle to collect it, and wait on that lane.
+        if (isElder) playerRepo.updateFlags(playerRepo.getFlags().copy(onElderIsle = true))
         viewModel.collectSession()
         // collectSession deletes the sessions only after every reward and consumable is applied.
-        awaitMainCondition("session collected") { sessionRepo.getAllCompletedSessions().isEmpty() }
+        awaitMainCondition("session collected") { sessionRepo.getAllCompletedSessions(SessionRepository.slotFor(isElder)).isEmpty() }
     }
 
     // 60 runes cast at Magic 1 (25% reclaim): 60 consumed, 15 reclaimed, net -45.

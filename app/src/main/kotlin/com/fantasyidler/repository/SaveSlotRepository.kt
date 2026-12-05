@@ -506,8 +506,12 @@ class SaveSlotRepository @Inject constructor(
             val text = snapshot.readText()
             val export: PlayerExport = json.decodeFromString(playerRepo.stripJsonGarbage(text))
             if (!livePlayerMatchesExport(export)) return null
-            if (sessionRepo.getActiveSession() != null) return null
-            if (sessionRepo.getAllCompletedSessions().isNotEmpty()) return null
+            // Both player lanes (mainland and Elder Isle): the no-arg lookups see only the lane
+            // you are standing in, and an isle row alone must still block the rewind.
+            for (slot in SessionRepository.PLAYER_SLOTS) {
+                if (sessionRepo.getActiveSession(slot) != null) return null
+                if (sessionRepo.getAllCompletedSessions(slot).isNotEmpty()) return null
+            }
             for (slot in 1..2) {
                 if (sessionRepo.getActiveWorkerSession(slot) != null) return null
                 if (sessionRepo.getAllCompletedWorkerSessions(slot).isNotEmpty()) return null
