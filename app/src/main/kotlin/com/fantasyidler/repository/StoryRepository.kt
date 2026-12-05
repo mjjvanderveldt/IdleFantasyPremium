@@ -27,7 +27,7 @@ class StoryRepository @Inject constructor(
     fun setHomeDialogOpen(open: Boolean) { _homeDialogOpen.value = open }
 
     suspend fun begin() = playerRepo.withLock {
-        runStep { state, inv -> MainStory.begin(state, inv) }
+        runStep(fromPlayerView = true) { state, inv -> MainStory.begin(state, inv) }
         playerRepo.updateFlagsUnlocked(playerRepo.getFlagsUnlocked().copy(storyPromptPending = false))
     }
 
@@ -72,10 +72,18 @@ class StoryRepository @Inject constructor(
         f.copy(storyPopups = enabled, storyPopupQueue = if (enabled) f.storyPopupQueue else emptyList())
     }
 
-    private suspend fun runStep(step: (MainStory.State, Map<String, Int>) -> MainStory.Outcome) {
+    /**
+     * Idle Fantasy+: session events are already filtered by the session's own lane — the
+     * start hook only runs for non-isle sessions (SessionRepository.startSession) and the
+     * collect hooks sit after HomeViewModel's isle-route `return`s — so only a call made
+     * from the player's current view ([fromPlayerView], i.e. [begin]) checks the location.
+     * The mainland lane keeps starting queued sessions while the player stands on the isle,
+     * and those still count.
+     */
+    private suspend fun runStep(fromPlayerView: Boolean = false, step: (MainStory.State, Map<String, Int>) -> MainStory.Outcome) {
         try {
             val flags = playerRepo.getFlagsUnlocked()
-            if (flags.onElderIsle) return
+            if (fromPlayerView && flags.onElderIsle) return
             val out = step(flags.storyState(), playerRepo.getInventoryUnlocked())
             if (!out.changed && out.state == flags.storyState()) return
             playerRepo.updateFlagsUnlocked(flags.copy(
