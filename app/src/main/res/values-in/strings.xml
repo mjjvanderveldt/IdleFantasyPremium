@@ -116,6 +116,7 @@
     <string name="duration_complete">Complete</string> <!-- untranslated -->
     <string name="label_session_results">Hasil Sesi</string>
     <string name="label_xp_gained">XP yang diperoleh</string>
+    <string name="label_time_elapsed">Time elapsed</string> <!-- untranslated -->
     <string name="label_items_collected">Item yang dikumpulkan</string>
     <string name="label_level_ups">Naik level</string>
     <string name="label_requirements">Persyaratan</string>
@@ -2026,6 +2027,7 @@
     <string name="boss_coin_cap_spent">Jatuhan koin bos ini dikurangi sampai besok</string>
     <string name="bestiary_coin_cap_label">Setelah %1$d kill/hari</string>
     <string name="session_note_boss_coin_cap">Jatuhan koin dikurangi (batas harian bos ini)</string>
+    <string name="session_note_boss_defeated_by">Defeated by %1$s ×%2$d</string> <!-- untranslated -->
     <string name="guild_daily_button">Harian Guild</string>
     <string name="guild_daily_banner_claimable">Harian guild selesai! Klaim di Balai Serikat</string>
     <string name="guild_daily_banner_claimed">Harian guild sudah diklaim hari ini</string>

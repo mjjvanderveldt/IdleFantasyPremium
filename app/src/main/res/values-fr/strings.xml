@@ -116,6 +116,7 @@
     <string name="duration_complete">Terminée</string>
     <string name="label_session_results">Résultats de la session</string>
     <string name="label_xp_gained">XP gagnés</string>
+    <string name="label_time_elapsed">Time elapsed</string> <!-- untranslated -->
     <string name="label_items_collected">Articles collectés</string>
     <string name="label_level_ups">Passer au niveau supérieur</string>
     <string name="label_requirements">Conditions requises</string>
@@ -313,8 +314,8 @@
     <string name="settings_profile_layout_tabs">Onglets</string>
     <string name="settings_quest_dots">Point de quête sur aptitudes</string>
     <string name="settings_quest_dots_desc">Montre un point doré sur les aptitudes qui ont une quête possible</string>
-    <string name="settings_monument_touch_indicator">Monument touch indicator</string> <!-- untranslated -->
-    <string name="settings_monument_touch_indicator_desc">Show a dot on the Grand Monument on Home when the daily touch is available</string> <!-- untranslated -->
+    <string name="settings_monument_touch_indicator">Indicateur de contact du Monument</string>
+    <string name="settings_monument_touch_indicator_desc">Afficher un point sur le Grand Monument de la page d\'accueil lorsque l\'action quotidienne est disponible</string>
     <string name="settings_prestige_notifications">Notification de prestige</string>
     <string name="settings_prestige_notifications_desc">Montrer une notification quand une aptitude est prête à prestige.</string>
     <string name="label_switch_character">Changer de personnage</string>
@@ -598,7 +599,7 @@
     <string name="combat_spell_locked">Nécessite Magie niveau %1$d</string>
     <string name="combat_spell_level_met">Magie niveau %1$d</string>
     <string name="combat_no_potion">Pas de potion</string>
-    <string name="label_potion">Potion</string> <!-- untranslated -->
+    <string name="label_potion">Potion</string>
     <string name="combat_req_level">Niveau de combat requis</string>
     <string name="combat_duration">Durée</string>
     <!-- Translator note: %1$d = minutes -->
@@ -687,7 +688,7 @@
     <!-- Translator note: %1$s = formatted multiplier (e.g. "1.15") -->
     <string name="skills_tool_bonus">×%1$s de bonus (Outil)</string>
     <string name="skills_pet_bonus">+%1$d%% XP (familier)</string>
-    <string name="skills_blessing_bonus">+%1$d%% XP (blessing)</string> <!-- untranslated -->
+    <string name="skills_blessing_bonus">+%1$d%% XP (bénédiction)</string>
     <!-- Translator note: %1$d = fishing level -->
     <string name="skills_fishing_desc">Niv. %1$d  •  Pêche adaptée au niveau</string>
     <!-- Translator note: %1$d = prayer level -->
@@ -746,7 +747,7 @@
     <string name="quest_legend_guild_daily">Quotidienne de guilde</string>
     <string name="quest_legend_guild">Quête de guilde</string>
     <string name="quest_legend_quest">Quête</string>
-    <string name="quest_legend_slayer_target">Slayer Task</string> <!-- untranslated -->
+    <string name="quest_legend_slayer_target">Tâche du Mentor</string>
     <string name="quest_legend_gold_dot">Une quête temporaire est disponible.</string>
     <string name="quest_legend_notes">Les icônes estompées ne peuvent pas encore être terminées (niveau ou matériaux manquants). Un petit chiffre en exposant indique que plusieurs quêtes de ce type visent la même chose.</string>
     <!-- Translator note: %1$s = quantity in inventory -->
@@ -1061,7 +1062,7 @@
     <string name="church_activate">Activer</string>
     <string name="church_blessing_bonus">+%1$s de la bénédiction</string>
     <!-- Golden Goose pet coin share, split from the blessing line (issue #1941). Pending Weblate translation. -->
-    <string name="pet_coin_bonus">+%1$s from pet</string> <!-- untranslated -->
+    <string name="pet_coin_bonus">+%1$s de la part du familier</string>
     <string name="church_blessing_suffix">de la bénédiction</string>
     <string name="church_effect_xp">×%1$.2f XP pendant %2$d heures</string>
     <string name="church_effect_def">+%1$d Défense pendant %2$d heures</string>
@@ -1071,8 +1072,8 @@
     <string name="church_bones_available">Vous avez %1$d os (tous types), soit %2$d pour les bénédictions (les os plus gros comptent plus)</string>
     <string name="church_not_enough_bones">Os insuffisants (besoin de %1$d)</string>
     <string name="church_already_active">Une bénédiction est déjà active</string>
-    <string name="church_blessing_activated">Blessing activated!</string> <!-- untranslated -->
-    <string name="church_blessing_extended">Blessing extended!</string> <!-- untranslated -->
+    <string name="church_blessing_activated">La bénédiction est activée !</string>
+    <string name="church_blessing_extended">Bénédiction étendue!</string>
     <string name="church_confirm_deactivate_title">Désactiver la bénédiction ?</string>
     <string name="church_confirm_deactivate_body">Es-tu sûr de vouloir désactiver ta bénédiction active ? Tu ne récupéreras pas tes os.</string>
 
@@ -1381,11 +1382,11 @@
     <string name="slayer_found_in">Trouvé dans : %1$s</string>
     <string name="slayer_requires">Nécessite : %1$s</string>
     <string name="slayer_add_dungeon_to_queue">Ajouter le donjon à la file d\'attente</string>
-    <string name="slayer_add_all_dungeons_to_queue">Add All Dungeons to Queue</string> <!-- untranslated -->
+    <string name="slayer_add_all_dungeons_to_queue">Ajouter tous les donjons à la file d\'attente</string>
     <string name="slayer_queue_added">Ajouté à la file d\'attente : %1$s.</string>
     <string name="slayer_queue_full">La file d\'attente est pleine.</string>
-    <string name="slayer_queue_added_many">Added %1$d dungeons to queue.</string> <!-- untranslated -->
-    <string name="slayer_queue_added_partial">Added %1$d of %2$d dungeons to queue.</string> <!-- untranslated -->
+    <string name="slayer_queue_added_many">%1$d donjon(s) ajouté(s) à la file d\'attente.</string>
+    <string name="slayer_queue_added_partial">%1$d sur %2$d donjon(s) ajouté(s) à la file d\'attente.</string>
     <string name="slayer_foretell_title">Anticiper les tâches futures</string>
     <string name="slayer_foretell_desc">Demandez à l\'avance les prochaines tâches à votre mentor en payant des os. Elles sont attribuées automatiquement lorsque votre tâche actuelle est terminée.</string>
     <string name="slayer_foretell_queue_empty">Aucune tâche en attente.</string>
@@ -1433,7 +1434,7 @@
     <string name="shop_cat_food">Nourriture</string>
     <string name="shop_cat_materials">Matériaux</string>
     <string name="shop_cat_misc">Divers</string>
-    <string name="shop_cat_capes">Capes</string> <!-- untranslated -->
+    <string name="shop_cat_capes">Capes</string>
 
     <string name="crafting_per_craft">×%1$d par fabrication</string>
 
@@ -1452,7 +1453,7 @@
     <string name="trade_route_merchants_quarter_desc">Faites le commerce de marchandises rares dans le prestigieux quartier des marchands.</string>
     <string name="trade_route_northern_ports_desc">Transportez une cargaison précieuse vers les villes portuaires du nord. Le risque est grand, mais la récompense aussi.</string>
     <string name="crafting_cat_bar">Lingot</string>
-    <string name="crafting_cat_brew">Brew</string> <!-- untranslated -->
+    <string name="crafting_cat_brew">Infusion</string>
     <string name="crafting_cat_component">Composant</string>
     <string name="crafting_cat_tool">Outil</string>
     <string name="crafting_cat_weapon">Arme</string>
@@ -1466,7 +1467,7 @@
     <string name="crafting_cat_bow">Arc</string>
     <string name="crafting_cat_plank">Planche</string>
     <string name="crafting_cat_staff">Bâton</string>
-    <string name="crafting_cat_super_potion">Super Potion</string> <!-- untranslated -->
+    <string name="crafting_cat_super_potion">Super Potion</string>
 
     <!-- Crafting tier filter chips -->
     <string name="crafting_tier_adamantite">Adamantite</string>
@@ -1477,13 +1478,13 @@
     <string name="crafting_tier_maple">Érable</string>
     <string name="crafting_tier_mithril">Mithril</string>
     <string name="crafting_tier_oak">Chêne</string>
-    <string name="crafting_tier_plank">Plank</string> <!-- untranslated -->
+    <string name="crafting_tier_plank">Planche</string>
     <string name="crafting_tier_platinum">Platine</string>
-    <string name="crafting_tier_redwood">Redwood</string> <!-- untranslated -->
+    <string name="crafting_tier_redwood">Séquoia</string>
     <string name="crafting_tier_runite">Runite</string>
     <string name="crafting_tier_silver">Argent</string>
     <string name="crafting_tier_steel">Acier</string>
-    <string name="crafting_tier_stone">Stone</string> <!-- untranslated -->
+    <string name="crafting_tier_stone">Pierre</string>
     <string name="crafting_tier_willow">Saule</string>
     <string name="crafting_tier_yew">If</string>
 
@@ -1512,7 +1513,7 @@
     <string name="catalyst_enhanced_output">Produit une potion améliorée</string>
     <string name="catalyst_rune_bonus">%1$d runes par essence</string>
     <string name="catalyst_none">Sans catalyseur</string>
-    <string name="skills_rune_output">Produces %1$d runes</string> <!-- untranslated -->
+    <string name="skills_rune_output">Produit %1$d runes</string>
 
     <!-- Construction skill -->
     <string name="skill_construction_name">Construction</string>
@@ -1586,29 +1587,29 @@
     <string name="town_artisans_workshop_active_bonus">%1$d%% chance de préserver des matériaux de fabrication secondaires</string>
     <string name="town_building_chronos_spire_name">Flèche du Chrono</string>
     <string name="town_building_dock_name">Dock</string> <!-- untranslated -->
-    <string name="town_dock_no_bonus">Upgrade to sail to new locations</string> <!-- untranslated -->
-    <string name="town_dock_t1_bonus">Unlocks sailing to the Elder Isle</string> <!-- untranslated -->
-    <string name="elder_isle_title">Elder Isle</string> <!-- untranslated -->
-    <string name="elder_isle_sail_title">Sail to Elder Isle</string> <!-- untranslated -->
-    <string name="elder_isle_zone_beach">Beach &amp; Cliffs</string> <!-- untranslated -->
-    <string name="elder_isle_zone_forest">Ancient Forest</string> <!-- untranslated -->
-    <string name="elder_isle_zone_volcano">Volcano Peak</string> <!-- untranslated -->
-    <string name="elder_isle_zone_abyss">Abyssal Depths</string> <!-- untranslated -->
-    <string name="elder_isle_zone_locked">Locked</string> <!-- untranslated -->
-    <string name="elder_isle_coming_soon">Elder Isle is barely charted. Return once the isle has been built out.</string> <!-- untranslated -->
-    <string name="elder_isle_boss_sea_serpent">Sea Serpent</string> <!-- untranslated -->
-    <string name="elder_isle_set_sail">Set sail for Elder Isle</string> <!-- untranslated -->
-    <string name="elder_isle_return">Return to the mainland</string> <!-- untranslated -->
-    <string name="elder_isle_sail_blocked_by_session">Finish your active session before setting sail.</string> <!-- untranslated -->
-    <string name="elder_isle_sail_blocked_locked">Elder Isle is not yet unlocked.</string> <!-- untranslated -->
-    <string name="elder_isle_sail_blocked_serpent">The Sea Serpent guards the passage. Defeat it to reach Elder Isle.</string> <!-- untranslated -->
-    <string name="elder_isle_dock_unlocked_title">The Dock stands ready</string> <!-- untranslated -->
-    <string name="elder_isle_dock_unlocked_body">The pier is complete and the boats are waiting, but no crew will make the crossing until the Sea Serpent that has drowned every prior voyage lies dead. Find it in the mainland Combat tab under Bosses. The passage opens the moment it falls.</string> <!-- untranslated -->
-    <string name="elder_isle_dock_unlocked_cta">Face the Sea Serpent</string> <!-- untranslated -->
-    <string name="elder_isle_dock_unlocked_later">Later</string> <!-- untranslated -->
-    <string name="boss_masked_name">\?\?\?</string> <!-- untranslated -->
-    <string name="boss_last_elder_masked_desc">Something ancient stirs at the bottom of the isle. Assemble the full Elder set to face it.</string> <!-- untranslated -->
-    <string name="elder_isle_welcome_title">Landfall on Elder Isle</string> <!-- untranslated -->
+    <string name="town_dock_no_bonus">Passez au niveau supérieur pour découvrir de nouvelles destinations</string>
+    <string name="town_dock_t1_bonus">Débloque la navigation vers l\'Île des Anciens</string>
+    <string name="elder_isle_title">Île des Anciens</string>
+    <string name="elder_isle_sail_title">Mettez le cap sur l\'Île des Anciens</string>
+    <string name="elder_isle_zone_beach">Plage et falaises</string>
+    <string name="elder_isle_zone_forest">Ancienne forêt</string>
+    <string name="elder_isle_zone_volcano">Le pic du volcan</string>
+    <string name="elder_isle_zone_abyss">Les profondeurs abyssales</string>
+    <string name="elder_isle_zone_locked">Verrouillée</string>
+    <string name="elder_isle_coming_soon">L\'île des Anciens est à peine cartographiée. Revenez une fois que l\'île aura été entièrement aménagée.</string>
+    <string name="elder_isle_boss_sea_serpent">Serpent des mers</string>
+    <string name="elder_isle_set_sail">Mettez le cap sur l\'île d\'Elder</string>
+    <string name="elder_isle_return">Retour sur le continent</string>
+    <string name="elder_isle_sail_blocked_by_session">Finissez la session en cours avant de prendre la mer.</string>
+    <string name="elder_isle_sail_blocked_locked">L\'île des Anciens n\'est pas encore déverouillée.</string>
+    <string name="elder_isle_sail_blocked_serpent">Le serpent des mers garde le passage. Vainquez-le pour atteindre l\'île des Anciens.</string>
+    <string name="elder_isle_dock_unlocked_title">Le dock est prêt</string>
+    <string name="elder_isle_dock_unlocked_body">Le quai est terminé et les bateaux sont prêts, mais aucun équipage ne traversera tant que le Serpent de mer, qui a fait naufrager tous les voyages précédents, ne sera pas mort. Vous le trouverez dans l\'onglet « Combat » de la partie continentale, sous la rubrique « Boss ». Le passage s\'ouvrira dès qu\'il sera vaincu.</string>
+    <string name="elder_isle_dock_unlocked_cta">Affronter le Serpent des Mers</string>
+    <string name="elder_isle_dock_unlocked_later">Plus tard</string>
+    <string name="boss_masked_name">\?\?\?</string>
+    <string name="boss_last_elder_masked_desc">Une créature ancestrale s\'agite au fond de l\'île. Rassemblez l\'ensemble complet des cartes « Anciens » pour l\'affronter.</string>
+    <string name="elder_isle_welcome_title">Débarquement sur l\'île des Anciens</string>
     <string name="elder_isle_welcome_body">The salt spray fades and the fog lifts. Ahead: a bone-white shore, a jungle laced with pale runes, and further in, smoke curling from a peak that shouldn\'t be smoking. The old sailors were right. Something ancient still lives here.\n\nYour mainland skills, boosts, and gear stay on the ship. Everything you level or craft on the isle grows a separate track of its own. Elder gear will carry back to the mainland; mainland power will not carry here.\n\nStart with the Skills tab. Head to Mining or Woodcutting to gather isle materials. Then check the Quests tab for your first objective, and open the Lore Master in town whenever a new fragment unlocks.</string> <!-- untranslated -->
     <string name="elder_isle_welcome_cta">Step ashore</string> <!-- untranslated -->
     <string name="elder_isle_stub_skills">Elder skills are being charted. Full skill tracks arrive in a later build.</string> <!-- untranslated -->
@@ -1617,7 +1618,7 @@
     <string name="elder_isle_stub_profile">Isle stats and gear layout land with the skill-tracks build.</string> <!-- untranslated -->
     <string name="elder_isle_skills_title">Elder Skills</string> <!-- untranslated -->
     <string name="elder_isle_total_level_label">Total Elder Level</string> <!-- untranslated -->
-    <string name="elder_isle_total_level_value">%1$d / %2$d</string> <!-- untranslated -->
+    <string name="elder_isle_total_level_value">%1$d / %2$d</string>
     <string name="elder_isle_skill_activities_title">%1$s activities</string> <!-- untranslated -->
     <string name="elder_isle_no_activities">No activities yet in this build.</string> <!-- untranslated -->
     <string name="elder_isle_start_session">Start session</string> <!-- untranslated -->
@@ -1962,7 +1963,7 @@
     <string name="combat_start_anyway">Commencer quand même</string>
     <string name="combat_xp_consolation">XP (consolation)</string>
     <string name="bestiary_loot_item_header">Objet</string>
-    <string name="worker_no_mats">Pas de mat.</string>
+    <string name="worker_no_mats">No materials</string> <!-- untranslated -->
     <string name="bonus_section_skills">Bonus d\'aptitudes</string>
     <string name="bonus_combat_stat_boost">Améliore les stats de combat</string>
     <string name="bonus_combined_xp">XP combiné</string>
@@ -2035,6 +2036,7 @@
     <string name="boss_coin_cap_spent">Les butins de pièces de ce boss sont réduits jusqu\'à demain</string>
     <string name="bestiary_coin_cap_label">Après %1$d tués/jour</string>
     <string name="session_note_boss_coin_cap">Butin de pièces réduit (limite quotidienne de ce boss)</string>
+    <string name="session_note_boss_defeated_by">Defeated by %1$s ×%2$d</string> <!-- untranslated -->
     <string name="guild_daily_button">Quotidiennes de Guilde</string>
     <string name="guild_daily_banner_claimable">Quotidienne de guilde terminée ! Réclamez-la à la guilde</string>
     <string name="guild_daily_banner_claimed">Quotidienne de guilde réclamée aujourd\'hui</string>

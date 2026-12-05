@@ -116,6 +116,7 @@
     <string name="duration_complete">Complete</string> <!-- untranslated -->
     <string name="label_session_results">Oturum Sonuçları</string>
     <string name="label_xp_gained">Kazanılan XP</string>
+    <string name="label_time_elapsed">Time elapsed</string> <!-- untranslated -->
     <string name="label_items_collected">Toplanan eşyalar</string>
     <string name="label_level_ups">Atlanan seviyeler</string>
     <string name="label_requirements">Gereksinimler</string>
@@ -1961,7 +1962,7 @@
     <string name="combat_start_anyway">Yine de başla</string>
     <string name="combat_xp_consolation">XP (teselli)</string>
     <string name="bestiary_loot_item_header">Eşya</string>
-    <string name="worker_no_mats">Mat. yok</string>
+    <string name="worker_no_mats">No materials</string> <!-- untranslated -->
     <string name="bonus_section_skills">Skill Bonuses</string> <!-- untranslated -->
     <string name="bonus_combat_stat_boost">Boosts combat stats</string> <!-- untranslated -->
     <string name="bonus_combined_xp">Birleşik XP</string>
@@ -2034,6 +2035,7 @@
     <string name="boss_coin_cap_spent">Bu boss\'un altın düşüşleri yarına kadar azaltıldı</string>
     <string name="bestiary_coin_cap_label">Günde %1$d öldürme sonrası</string>
     <string name="session_note_boss_coin_cap">Altın düşüşü azaltıldı (bu boss\'un günlük limiti)</string>
+    <string name="session_note_boss_defeated_by">Defeated by %1$s ×%2$d</string> <!-- untranslated -->
     <string name="guild_daily_button">Lonca Günlük Görevleri</string>
     <string name="guild_daily_banner_claimable">Lonca günlük görevi tamamlandı! Ödülünü Guild Hall\'da al</string>
     <string name="guild_daily_banner_claimed">Lonca günlük görevi bugün alındı</string>

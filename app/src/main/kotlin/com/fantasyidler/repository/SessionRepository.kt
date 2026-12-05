@@ -166,6 +166,8 @@ class SessionRepository @Inject constructor(
         levelAtStart: Int = 0,
         weaponSlot: String? = null,
         playerMutexHeld: Boolean = false,
+        catalystKey: String? = null,
+        catalystQty: Int = 0,
     ): SkillSession {
         val now = System.currentTimeMillis()
         val session = SkillSession(
@@ -179,6 +181,8 @@ class SessionRepository @Inject constructor(
             efficiencyMultiplier = efficiencyMultiplier,
             workerSlot           = workerSlot,
             levelAtStart         = levelAtStart,
+            catalystKey          = catalystKey,
+            catalystQty          = catalystQty,
             startElapsedMs       = SystemClock.elapsedRealtime(),
             startBootCount       = currentBootCount(),
         )
@@ -205,6 +209,26 @@ class SessionRepository @Inject constructor(
         val offset     = CombatSimulator.bossEndAlarmOffsetMs(frames, durMin, perFrameMs)
         if (offset != null) minOf(session.endsAt, session.startedAt + offset) else session.endsAt
     } catch (_: Exception) { session.endsAt }
+
+    /**
+     * Real time the player waited for this session: boss/dungeon/tower sessions that ended early
+     * (kill or death) stop at the alarm offset; everything else runs endsAt - startedAt.
+     */
+    fun realDurationMs(session: SkillSession): Long {
+        val full = (session.endsAt - session.startedAt).coerceAtLeast(0L)
+        if (session.isWorkerSession) return full
+        return try {
+            when (session.skillName) {
+                "boss"            -> (bossFightEndMs(session) - session.startedAt).coerceIn(0L, full)
+                "combat", "tower" -> {
+                    val frames: List<SessionFrame> = json.decodeFromString(session.frames)
+                    val offset = CombatSimulator.deathAlarmOffsetMs(frames, (full / 60).coerceAtLeast(1L))
+                    if (offset != null) minOf(full, offset) else full
+                }
+                else              -> full
+            }
+        } catch (_: Exception) { full }
+    }
 
     /**
      * Heirloom item keys already rolled inside any stored session's frames (active or

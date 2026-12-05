@@ -1126,9 +1126,23 @@ Builds:
     gradle:
       - yes
 
+  - versionName: '1.15.7'
+    versionCode: 157000
+    commit: 0b18c93e7162108bc005b23dfa8ac1be4a5fdc66
+    subdir: app
+    gradle:
+      - yes
+
+  - versionName: '1.15.8'
+    versionCode: 158000
+    commit: 2f52f771669b4749d98bf58a59a1c57cc8485747
+    subdir: app
+    gradle:
+      - yes
+
 AllowedAPKSigningKeys: 99a980a934cb0149bfbdd5f4358471ffe69302e0467bae4d8574d4feeda34010
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags
-CurrentVersion: 1.15.6
-CurrentVersionCode: 156000
+CurrentVersion: 1.15.8
+CurrentVersionCode: 158000

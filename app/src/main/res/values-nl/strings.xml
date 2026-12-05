@@ -116,6 +116,7 @@
     <string name="duration_complete">Complete</string> <!-- untranslated -->
     <string name="label_session_results">Sessie Resultaten</string>
     <string name="label_xp_gained">Verworven XP</string>
+    <string name="label_time_elapsed">Time elapsed</string> <!-- untranslated -->
     <string name="label_items_collected">Verzamelde Items</string>
     <string name="label_level_ups">Level ups</string> <!-- untranslated -->
     <string name="label_requirements">Vereisten</string>
@@ -1961,7 +1962,7 @@
     <string name="combat_start_anyway">Toch starten</string>
     <string name="combat_xp_consolation">XP (troostprijs)</string>
     <string name="bestiary_loot_item_header">Voorwerp</string>
-    <string name="worker_no_mats">Geen mat.</string>
+    <string name="worker_no_mats">No materials</string> <!-- untranslated -->
     <string name="bonus_section_skills">Skill Bonuses</string> <!-- untranslated -->
     <string name="bonus_combat_stat_boost">Boosts combat stats</string> <!-- untranslated -->
     <string name="bonus_combined_xp">Gecombineerde XP</string>
@@ -2034,6 +2035,7 @@
     <string name="boss_coin_cap_spent">Muntdrops van deze baas zijn verminderd tot morgen</string>
     <string name="bestiary_coin_cap_label">Na %1$d kills/dag</string>
     <string name="session_note_boss_coin_cap">Muntdrop verminderd (dagelijkse limiet voor deze baas)</string>
+    <string name="session_note_boss_defeated_by">Defeated by %1$s ×%2$d</string> <!-- untranslated -->
     <string name="guild_daily_button">Gildedagtaken</string>
     <string name="guild_daily_banner_claimable">Gildedagtaak voltooid! Claim hem in de Guild Hall</string>
     <string name="guild_daily_banner_claimed">Gildedagtaak vandaag geclaimd</string>

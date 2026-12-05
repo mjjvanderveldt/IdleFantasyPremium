@@ -116,6 +116,7 @@
     <string name="duration_complete">إكتملت</string>
     <string name="label_session_results">نتائج الجلسة</string>
     <string name="label_xp_gained">النقاط المحرزة</string>
+    <string name="label_time_elapsed">Time elapsed</string> <!-- untranslated -->
     <string name="label_items_collected">الأغراض المستحصلة</string>
     <string name="label_level_ups">المستوى المترقي</string>
     <string name="label_requirements">المتطلبات</string>
@@ -763,7 +764,7 @@
     <string name="shop_total_amount">%1$s coins</string> <!-- untranslated -->
 
     <!-- ===== CraftingScreen ===== -->
-    <string name="crafting_no_mats">No mats</string> <!-- untranslated -->
+    <string name="crafting_no_mats">No materials</string> <!-- untranslated -->
     <!-- Translator note: %1$d = total quantity, %2$s = item name -->
     <string name="crafting_produces">= %1$d %2$s</string> <!-- untranslated -->
     <string name="crafting_effects">Effects</string> <!-- untranslated -->
@@ -1519,7 +1520,7 @@
 
     <!-- Thieving skill -->
     <string name="skill_thieving_name">Thieving</string> <!-- untranslated -->
-    <string name="skill_thieving_desc">Pickpocket NPCs each session. Success chance depends on your level vs the target. Failed attempts stun you for a frame. Higher tiers drop rare items and large coin purses.</string> <!-- untranslated -->
+    <string name="skill_thieving_desc">Pickpocket NPCs each session. Success chance depends on your level vs the target. Failed attempts earn nothing that minute. Better lockpicks raise both success chance and XP. Higher tiers drop rare items and large coin purses.</string> <!-- untranslated -->
     <string name="thieving_npc_detail">Lv. %1$d • %2$d XP • %3$d%% success</string> <!-- untranslated -->
     <string name="thieving_npc_coins">%1$d–%2$d coins per success</string> <!-- untranslated -->
 
@@ -1961,7 +1962,7 @@
     <string name="combat_start_anyway">Start anyway</string> <!-- untranslated -->
     <string name="combat_xp_consolation">XP (consolation)</string> <!-- untranslated -->
     <string name="bestiary_loot_item_header">Item</string> <!-- untranslated -->
-    <string name="worker_no_mats">No mats</string> <!-- untranslated -->
+    <string name="worker_no_mats">No materials</string> <!-- untranslated -->
     <string name="bonus_section_skills">Skill Bonuses</string> <!-- untranslated -->
     <string name="bonus_combat_stat_boost">Boosts combat stats</string> <!-- untranslated -->
     <string name="bonus_combined_xp">Combined XP</string> <!-- untranslated -->
@@ -2034,6 +2035,7 @@
     <string name="boss_coin_cap_spent">This boss\'s coin drops are reduced until tomorrow</string> <!-- untranslated -->
     <string name="bestiary_coin_cap_label">After %1$d kills/day</string> <!-- untranslated -->
     <string name="session_note_boss_coin_cap">Coin drop reduced (daily cap for this boss)</string> <!-- untranslated -->
+    <string name="session_note_boss_defeated_by">Defeated by %1$s ×%2$d</string> <!-- untranslated -->
     <string name="guild_daily_button">Guild Dailies</string> <!-- untranslated -->
     <string name="guild_daily_banner_claimable">Guild daily complete! Claim it in the Guild Hall</string> <!-- untranslated -->
     <string name="guild_daily_banner_claimed">Guild daily claimed today</string> <!-- untranslated -->

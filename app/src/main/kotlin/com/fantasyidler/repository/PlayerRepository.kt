@@ -44,6 +44,52 @@ internal fun capeKeyForSkill(skill: String): String? = when (skill) {
 private fun PlayerFlags.plusSeen(keys: Collection<String>): PlayerFlags =
     if (keys.isEmpty()) this else copy(seenItemKeys = seenItemKeys + keys)
 
+/**
+ * Elder-XP level scaling: action XP scales with the current elder skill level so the
+ * grind never plateaus even with a small activity pool. +5% XP per elder level (level
+ * 1 = 1x, level 30 = 2.45x, level 60 = 3.95x, level 99 = ~5.9x).
+ */
+internal fun elderLevelXpMult(elderLevel: Int): Double =
+    1.0 + (elderLevel.coerceAtLeast(1) - 1) * 0.05
+
+/**
+ * Everything an Elder Isle payout multiplies raw frame XP by: elder level scaling times the
+ * embedded Sapphire stack. Payout, previews and the Collect summary all go through this so
+ * isle XP numbers match what is granted.
+ */
+internal fun isleXpMult(elderLevel: Int, embeddedSigils: Map<String, String>): Double =
+    elderLevelXpMult(elderLevel) * (1.0 + embeddedSigils.values.count { it == "elder_sapphire" } * 0.05)
+
+/**
+ * Isle payout XP for a batch of pre-simulated frames. Combat frames scale per skill (each
+ * combat skill has its own elder level); everything else scales by [skillName].
+ */
+internal fun isleFramesXp(
+    frames: List<SessionFrame>,
+    skillName: String,
+    elderLevels: Map<String, Int>,
+    embeddedSigils: Map<String, String>,
+): Long {
+    val bySkill = mutableMapOf<String, Long>()
+    for (f in frames) {
+        if (f.xpBySkill.isNotEmpty()) for ((skill, xp) in f.xpBySkill) bySkill[skill] = (bySkill[skill] ?: 0L) + xp
+        else bySkill[skillName] = (bySkill[skillName] ?: 0L) + f.xpGain
+    }
+    return bySkill.entries.sumOf { (skill, xp) -> (xp * isleXpMult(elderLevels[skill] ?: 1, embeddedSigils)).toLong() }
+}
+
+/**
+ * [qty] scaled by a Sigil Stone multiplier, with the fractional part rolled as the chance of one
+ * extra. Plain rounding made small drops (a single Ancient Sigil or Elder Bone) ignore every
+ * stone, so "+5% per stone" only held on large stacks (issue #2035). Never below [qty].
+ */
+internal fun sigilScaledQty(qty: Int, mult: Double, random: Random = Random.Default): Int {
+    val scaled = qty * mult
+    val whole = scaled.toInt()
+    val extra = if (random.nextDouble() < scaled - whole) 1 else 0
+    return (whole + extra).coerceAtLeast(qty)
+}
+
 enum class XpBoostPurchaseResult { SUCCESS, NOT_ENOUGH_COINS, ALREADY_ACTIVE, WEEKLY_LIMIT_REACHED }
 
 enum class PrestigeActionResult { SUCCESS, NOT_ENOUGH_POINTS, LOCKED, COOLDOWN, INVALID, CANT_AFFORD }
@@ -268,15 +314,6 @@ class PlayerRepository @Inject constructor(
     }
 
     /**
-     * Elder-XP level scaling — action XP scales with the current elder skill level so the
-     * grind never plateaus even with a small activity pool. +5% XP per elder level (level
-     * 1 = 1x, level 30 = 2.45x, level 60 = 3.95x, level 99 = ~5.9x). Applied on top of the
-     * activity's base XP at collection time.
-     */
-    private fun elderXpMultiplier(elderLevel: Int): Double =
-        1.0 + (elderLevel.coerceAtLeast(1) - 1) * 0.05
-
-    /**
      * Bonuses aggregated from Sigil Stones embedded across all Elder pieces. Each stone
      * of a colour contributes its full bonus; equipping multiple of the same colour stacks
      * linearly. Applied on top of elder-XP level scaling at collection time.
@@ -306,7 +343,7 @@ class PlayerRepository @Inject constructor(
     /**
      * Applies per-item sigil multipliers at collection time. Specific items get their targeted
      * stone's multiplier (essence→amethyst, sigils→topaz, elder bones→diamond); everything else
-     * gets the general loot mult (emerald). Rounding never drops a stack below its base count.
+     * gets the general loot mult (emerald). See [sigilScaledQty] for the rounding.
      */
     private fun scaleLootWithSigils(items: Map<String, Int>, bonuses: SigilBonuses): Map<String, Int> {
         if (bonuses.lootMult == 1.0 && bonuses.essenceMult == 1.0 &&
@@ -318,7 +355,7 @@ class PlayerRepository @Inject constructor(
                 "elder_bone"     -> bonuses.boneMult
                 else             -> bonuses.lootMult
             }
-            if (m == 1.0) qty else (qty * m).roundToInt().coerceAtLeast(qty)
+            if (m == 1.0) qty else sigilScaledQty(qty, m)
         }
     }
 
@@ -326,12 +363,13 @@ class PlayerRepository @Inject constructor(
      * Elder Isle multi-skill collection (combat sessions where XP splits across attack/str/def/hp).
      * Routes each skill's XP into PlayerFlags.elderSkillXp; items into shared inventory. No cape
      * awards, no XP boosts, no heirloom mirror — isle is walled off from mainland bonuses.
+     * Returns the XP actually granted per skill, for the Collect summary.
      */
     suspend fun applyElderMultiSkillResults(
         xpPerSkill: Map<String, Long>,
         itemsGained: Map<String, Int>,
         coinsGained: Long,
-    ) = playerMutex.withLock {
+    ): Map<String, Long> = playerMutex.withLock {
         val player    = getOrCreatePlayer()
         val flags: PlayerFlags = json.decodeFromString(player.flags)
         val inventory: MutableMap<String, Int> = json.decodeFromString(player.inventory)
@@ -339,9 +377,11 @@ class PlayerRepository @Inject constructor(
         val bonuses = sigilBonusesFrom(flags)
         val newElderXp = flags.elderSkillXp.toMutableMap()
         val newElderLevels = flags.elderSkillLevels.toMutableMap()
+        val granted = mutableMapOf<String, Long>()
         for ((skill, xp) in xpPerSkill) {
             val currentLevel = flags.elderSkillLevels[skill] ?: 1
-            val scaled = (xp * BASE_XP_RATE_MULTIPLIER * elderXpMultiplier(currentLevel) * bonuses.xpMult).toLong()
+            val scaled = (xp * BASE_XP_RATE_MULTIPLIER * isleXpMult(currentLevel, flags.embeddedSigils)).toLong()
+            granted[skill] = scaled
             val updated = (newElderXp[skill] ?: 0L) + scaled
             newElderXp[skill]     = updated
             newElderLevels[skill] = XpTable.levelForXp(updated)
@@ -360,25 +400,27 @@ class PlayerRepository @Inject constructor(
                 ).plusSeen(boostedItems.keys)),
             )
         )
+        granted
     }
 
     /**
      * Elder Isle session collection: routes XP into PlayerFlags.elderSkillXp (separate pool
      * from mainland skill_xp) and adds items to the shared inventory. No cape awards, no
      * XP boosts, no heirloom mirroring — the isle is walled off from mainland bonuses.
+     * Returns the XP actually granted, for the Collect summary.
      */
     suspend fun applyElderSessionResults(
         skillName: String,
         xpGained: Long,
         itemsGained: Map<String, Int>,
-    ) = playerMutex.withLock {
+    ): Long = playerMutex.withLock {
         val player    = getOrCreatePlayer()
         val flags: PlayerFlags = json.decodeFromString(player.flags)
         val inventory: MutableMap<String, Int> = json.decodeFromString(player.inventory)
 
         val currentLevel = flags.elderSkillLevels[skillName] ?: 1
         val bonuses = sigilBonusesFrom(flags)
-        val scaledXp = (xpGained * BASE_XP_RATE_MULTIPLIER * elderXpMultiplier(currentLevel) * bonuses.xpMult).toLong()
+        val scaledXp = (xpGained * BASE_XP_RATE_MULTIPLIER * isleXpMult(currentLevel, flags.embeddedSigils)).toLong()
         val boostedItems = scaleLootWithSigils(itemsGained, bonuses)
         val newElderXp = flags.elderSkillXp.toMutableMap().also {
             it[skillName] = (it[skillName] ?: 0L) + scaledXp
@@ -397,6 +439,7 @@ class PlayerRepository @Inject constructor(
                 ).plusSeen(itemsGained.keys)),
             )
         )
+        scaledXp
     }
 
     /** Subtract XP from a skill, flooring at 0. Recalculates level. */
@@ -1240,8 +1283,11 @@ class PlayerRepository @Inject constructor(
         val blessingMult = if (flags.ironman) 1.0f else ChurchRepository.xpMultiplier(flags, capeMult, gameData.blessings)
         val prestigeXpPct = boostRepo.prestigeXpPct(skillName, flags)
         // Mirror the mod's doubled base rate so the disclosed amount matches what is credited.
+        // Sigil stones apply game-wide: flat grants collect through
+        // applyMultiSkillResultsUnlocked, which folds sigils.xpMult into finalXp,
+        // so the preview must mirror it (issue #2056).
         val ratedXp = baseXp * BASE_XP_RATE_MULTIPLIER
-        val finalXp = (ratedXp * boostRepo.xpMultiplier(skillName, flags, capeMult)).toLong()
+        val finalXp = (ratedXp * boostRepo.xpMultiplier(skillName, flags, capeMult) * sigilBonusesFrom(flags).xpMult).toLong()
         return FlatXpBreakdown(ratedXp, finalXp, boostFactor, blessingMult, prestigeXpPct)
     }
 
@@ -1393,13 +1439,15 @@ class PlayerRepository @Inject constructor(
         }
         if (skillName == Skills.MAGIC) {
             val magicLevel = levels[Skills.MAGIC] ?: 1
-            val activeSpell = newFlags.activeSpell?.let { gameData.spells[it] }
-            if (activeSpell != null && activeSpell.magicLevelRequired > magicLevel) {
-                val fallback = gameData.spells.values
-                    .filter { it.magicLevelRequired <= magicLevel }
-                    .maxByOrNull { it.magicLevelRequired }
-                newFlags = newFlags.copy(activeSpell = fallback?.name)
-            }
+            val fallback = gameData.spells.values
+                .filter { it.magicLevelRequired <= magicLevel }
+                .maxByOrNull { it.magicLevelRequired }
+                ?.name
+            fun usable(name: String?) = (name?.let { gameData.spells[it] }?.magicLevelRequired ?: 0) <= magicLevel
+            newFlags = newFlags.copy(
+                activeSpell           = if (usable(newFlags.activeSpell)) newFlags.activeSpell else fallback,
+                magicLoadoutSpellName = if (usable(newFlags.magicLoadoutSpellName)) newFlags.magicLoadoutSpellName else fallback,
+            )
         }
         if (skillName == Skills.PRAYER) {
             val prayerLevel = levels[Skills.PRAYER] ?: 1
@@ -1668,6 +1716,16 @@ class PlayerRepository @Inject constructor(
         return json.encode<PlayerExport>(export.copy(sig = saveSignature(export)))
     }
 
+    /**
+     * True when the live character holds quest or farming content: any quest-progress row (rows
+     * are content under deleteAll semantics) or any patch row with a non-null crop (clearAll-aware:
+     * clearAll NULLs rows instead of deleting them, so NULL-crop rows read as empty). Lets the
+     * save-slot recovery probe tell an idle-but-intact character from a mid-reset-wiped one.
+     */
+    suspend fun hasQuestOrPatchContent(): Boolean =
+        questProgressDao.getAllProgress().isNotEmpty() ||
+            farmingPatchDao.getAllPatches().any { it.cropType != null }
+
     /** Result of [importSave]: the applied export, and whether an edited ironman save was demoted. */
     data class ImportedSave(val export: PlayerExport, val ironmanDemoted: Boolean)
 
@@ -1723,7 +1781,7 @@ class PlayerRepository @Inject constructor(
 
     // Finds the end of the root JSON object and drops any trailing garbage.
     // Guards against files that were written twice without truncation.
-    private fun stripJsonGarbage(s: String): String {
+    internal fun stripJsonGarbage(s: String): String {
         var depth = 0
         var inString = false
         var escape = false

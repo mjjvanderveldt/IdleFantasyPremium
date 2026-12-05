@@ -14,16 +14,16 @@
     <!-- ===== Common buttons ===== -->
     <string name="btn_start">Старт</string>
     <string name="btn_start_session">Почати сесію</string>
-    <string name="btn_abandon_session">Abandon Session</string> <!-- untranslated -->
-    <string name="btn_collect_results">Collect Results</string> <!-- untranslated -->
+    <string name="btn_abandon_session">Припинити сеанс</string>
+    <string name="btn_collect_results">Збір результатів</string>
     <string name="btn_cancel">Відміна</string>
     <string name="btn_craft">Крафт</string>
     <string name="btn_confirm">Підтвердити</string>
-    <string name="btn_abandon">Abandon</string> <!-- untranslated -->
+    <string name="btn_abandon">Відмовитися</string>
     <string name="btn_repeat_action">Повторити дію</string>
     <string name="btn_collect">Зібрати нагороди</string>
     <string name="btn_equip">Одягнути</string>
-    <string name="btn_unequip">Unequip</string> <!-- untranslated -->
+    <string name="btn_unequip">Зняти</string>
     <string name="btn_buy">Придбати</string>
     <string name="btn_sell">Продати</string>
     <string name="btn_plant">Посадити</string>
@@ -31,12 +31,12 @@
     <string name="btn_harvest_all">Зібрати все</string>
     <string name="btn_clear">Очистити</string>
     <string name="btn_clear_all">Очистити все</string>
-    <string name="btn_inspect">Inspect</string> <!-- untranslated -->
+    <string name="btn_inspect">Дослідити</string>
     <string name="btn_view_drops">View Drops</string> <!-- untranslated -->
     <string name="btn_start_quest">Почати квест</string>
-    <string name="btn_abandon_quest">Abandon Quest</string> <!-- untranslated -->
+    <string name="btn_abandon_quest">Відмовитися від завдання</string>
     <string name="btn_enter_dungeon">Увійти в підземелля</string>
-    <string name="btn_enter_arena">Enter Arena</string> <!-- untranslated -->
+    <string name="btn_enter_arena">Війти до арени</string>
     <string name="btn_activate">Активувати</string>
     <string name="btn_extend">Розширити</string>
     <string name="btn_deactivate">Деактивувати</string>
@@ -46,46 +46,46 @@
 
     <!-- ===== Common labels ===== -->
     <string name="label_level">Рівень</string>
-    <string name="label_xp">XP</string> <!-- untranslated -->
+    <string name="label_xp">XP</string>
     <string name="label_coins">Монети</string>
-    <string name="label_hp">HP</string> <!-- untranslated -->
+    <string name="label_hp">HP</string>
     <string name="label_attack">Атака</string>
     <string name="label_strength">Сила</string>
     <string name="label_defense">Захист</string>
     <string name="label_ranged">Дальнобійна атака</string>
     <string name="label_magic">Магія</string>
-    <string name="label_prayer">Prayer</string> <!-- untranslated -->
-    <string name="label_hitpoints">Hitpoints</string> <!-- untranslated -->
+    <string name="label_prayer">Віруючий</string>
+    <string name="label_hitpoints">Очки здоров\'я</string>
     <string name="label_inventory">Інвентар</string>
-    <string name="label_equipment">Gear</string> <!-- untranslated -->
-    <string name="label_combat_equipment">Gear</string> <!-- untranslated -->
-    <string name="label_pets">Pets</string> <!-- untranslated -->
+    <string name="label_equipment">Спорядження</string>
+    <string name="label_combat_equipment">Спорядження</string>
+    <string name="label_pets">Домашні тварини</string>
     <string name="label_achievements">Досягнення</string>
     <string name="label_locations">Локації</string>
     <string name="label_bestiary">Бестіарій</string>
     <string name="label_enemies">Вороги</string>
     <string name="label_bosses">Боси</string>
-    <string name="label_by_location">By Location</string> <!-- untranslated -->
+    <string name="label_by_location">За місцем розташування</string>
     <string name="bestiary_not_encountered">Ще не зустрічались</string>
     <string name="bestiary_filter_all">Всі</string>
     <string name="bestiary_filter_missing">Відсутні</string>
-    <string name="bestiary_qty_header">Qty</string> <!-- untranslated -->
+    <string name="bestiary_qty_header">Кст</string>
     <string name="bestiary_chance_header">Шанс</string>
-    <string name="label_completion_progress">%1$d / %2$d %3$s</string> <!-- untranslated -->
+    <string name="label_completion_progress">%1$d / %2$d %3$s</string>
     <string name="achievements_progress_bar">отримано</string>
-    <string name="bestiary_progress_bar">encountered</string> <!-- untranslated -->
+    <string name="bestiary_progress_bar">зустрів</string>
     <string name="bestiary_always_drops">Always Drops</string> <!-- untranslated -->
     <string name="bestiary_rare_drops">Rare Drops</string> <!-- untranslated -->
-    <string name="bestiary_common_loot">Common Loot</string> <!-- untranslated -->
+    <string name="bestiary_common_loot">Звичайна здобич</string>
     <string name="bestiary_pet_drop">Pet Drop</string> <!-- untranslated -->
-    <string name="bestiary_atk_def">Atk Def</string> <!-- untranslated -->
-    <string name="bestiary_str_def">Str Def</string> <!-- untranslated -->
+    <string name="bestiary_atk_def">Захист від атаки</string>
+    <string name="bestiary_str_def">Str Def</string>
     <string name="bestiary_rng_def">Rng Def</string> <!-- untranslated -->
     <string name="bestiary_mag_def">Mag Def</string> <!-- untranslated -->
-    <string name="label_session_in_progress">Session in Progress</string> <!-- untranslated -->
-    <string name="label_session_active">Session Active</string> <!-- untranslated -->
-    <string name="label_no_active_session">No Active Session</string> <!-- untranslated -->
-    <string name="label_session_complete">Session Complete!</string> <!-- untranslated -->
+    <string name="label_session_in_progress">Сеанс триває</string>
+    <string name="label_session_active">Сеанс активний</string>
+    <string name="label_no_active_session">Немає активного сеансу</string>
+    <string name="label_session_complete">Сеанс завершено!</string>
     <string name="home_sessions_complete_title">%1$d Sessions Complete!</string> <!-- untranslated -->
     <string name="home_boss_defeated_title">Defeated %1$s!</string> <!-- untranslated -->
     <string name="home_boss_defeated_by_title">Defeated by %1$s.</string> <!-- untranslated -->
@@ -106,96 +106,97 @@
     <string name="label_coming_soon">Coming soon</string> <!-- untranslated -->
     <string name="label_time_remaining">Часу залишилось</string>
     <!-- Translator note: compact duration units; English puts the letter(s) right after the number -->
-    <string name="duration_years">%1$dy</string> <!-- untranslated -->
-    <string name="duration_months">%1$dmo</string> <!-- untranslated -->
-    <string name="duration_weeks">%1$dw</string> <!-- untranslated -->
-    <string name="duration_days">%1$dd</string> <!-- untranslated -->
-    <string name="duration_hours">%1$dh</string> <!-- untranslated -->
-    <string name="duration_minutes">%1$dm</string> <!-- untranslated -->
-    <string name="duration_seconds">%1$ds</string> <!-- untranslated -->
+    <string name="duration_years">%1$dy</string>
+    <string name="duration_months">%1$dmo</string>
+    <string name="duration_weeks">%1$dw</string>
+    <string name="duration_days">%1$dd</string>
+    <string name="duration_hours">%1$dh</string>
+    <string name="duration_minutes">%1$dm</string>
+    <string name="duration_seconds">%1$ds</string>
     <string name="duration_complete">Complete</string> <!-- untranslated -->
-    <string name="label_session_results">Session Results</string> <!-- untranslated -->
+    <string name="label_session_results">Результати Сесії</string>
     <string name="label_xp_gained">XP отримано</string>
+    <string name="label_time_elapsed">Time elapsed</string> <!-- untranslated -->
     <string name="label_items_collected">Items collected</string> <!-- untranslated -->
-    <string name="label_level_ups">Level ups</string> <!-- untranslated -->
-    <string name="label_requirements">Requirements</string> <!-- untranslated -->
+    <string name="label_level_ups">Рівнів піднято</string>
+    <string name="label_requirements">Вимоги</string>
     <string name="label_rewards">Нагороди</string>
     <string name="label_your_level">Твій рівень</string>
     <string name="label_xp_to_next">XP до наступного рівня</string>
     <string name="label_total_xp">Всього XP</string>
-    <string name="label_quantity">Quantity</string> <!-- untranslated -->
+    <string name="label_quantity">Кількість</string>
     <string name="label_price">Ціна</string>
     <string name="label_available">Доступно</string>
-    <string name="label_patch">Patch</string> <!-- untranslated -->
-    <string name="label_growth_time">Growth time</string> <!-- untranslated -->
-    <string name="label_ready_to_harvest">Ready to harvest</string> <!-- untranslated -->
+    <string name="label_patch">Посадити</string>
+    <string name="label_growth_time">Час вирощування</string>
+    <string name="label_ready_to_harvest">Готово до збирання</string>
     <string name="label_empty">Пусто</string>
-    <string name="inventory_sort_quantity">Quantity</string> <!-- untranslated -->
+    <string name="inventory_sort_quantity">Кількість</string>
     <string name="inventory_sort_az">А-Я</string>
-    <string name="inventory_cat_weapons">Weapons</string> <!-- untranslated -->
-    <string name="inventory_cat_armour">Armour</string> <!-- untranslated -->
-    <string name="inventory_cat_tools">Tools</string> <!-- untranslated -->
-    <string name="inventory_cat_food">Food</string> <!-- untranslated -->
-    <string name="inventory_cat_potions">Potions</string> <!-- untranslated -->
-    <string name="inventory_cat_materials">Materials</string> <!-- untranslated -->
-    <string name="inventory_cat_other">Other</string> <!-- untranslated -->
-    <string name="inventory_cat_raw_food">Raw Food</string> <!-- untranslated -->
+    <string name="inventory_cat_weapons">Зброя</string>
+    <string name="inventory_cat_armour">Броня</string>
+    <string name="inventory_cat_tools">Інструменти</string>
+    <string name="inventory_cat_food">Їжа</string>
+    <string name="inventory_cat_potions">Зілля</string>
+    <string name="inventory_cat_materials">Матеріали</string>
+    <string name="inventory_cat_other">Інше</string>
+    <string name="inventory_cat_raw_food">Сира їжа</string>
     <string name="inventory_cat_ammunition">Ammunition</string> <!-- untranslated -->
     <string name="inventory_cat_ores">Ores &amp; Gems</string> <!-- untranslated -->
     <string name="inventory_cat_construction">Construction</string> <!-- untranslated -->
     <string name="inventory_cat_seeds">Seeds &amp; Crops</string> <!-- untranslated -->
-    <string name="inventory_cat_filter_all">All</string> <!-- untranslated -->
-    <string name="label_combat_style">Combat Style</string> <!-- untranslated -->
-    <string name="label_active_spell">Active Spell</string> <!-- untranslated -->
+    <string name="inventory_cat_filter_all">Все</string>
+    <string name="label_combat_style">Стиль Бою</string>
+    <string name="label_active_spell">Активне заклинання</string>
     <string name="label_drops">Drops</string> <!-- untranslated -->
-    <string name="label_boss">Boss</string> <!-- untranslated -->
-    <string name="label_dungeon">Dungeon</string> <!-- untranslated -->
-    <string name="label_difficulty">Difficulty</string> <!-- untranslated -->
-    <string name="label_completed">Completed</string> <!-- untranslated -->
-    <string name="label_in_progress">In Progress</string> <!-- untranslated -->
-    <string name="label_available_quests">Available</string> <!-- untranslated -->
+    <string name="label_boss">Бос</string>
+    <string name="label_dungeon">Підземелля</string>
+    <string name="label_difficulty">Складність</string>
+    <string name="label_completed">Завершено</string>
+    <string name="label_in_progress">В процесі</string>
+    <string name="label_available_quests">Доступно</string>
     <string name="label_stats">Stats</string> <!-- untranslated -->
     <string name="label_skills">Skills</string> <!-- untranslated -->
     <string name="tab_label_with_count">%1$s (%2$d)</string> <!-- untranslated -->
-    <string name="label_shop">Shop</string> <!-- untranslated -->
-    <string name="label_sell_items">Sell Items</string> <!-- untranslated -->
-    <string name="label_total_level">Total Level</string> <!-- untranslated -->
-    <string name="label_wins">Wins</string> <!-- untranslated -->
-    <string name="label_losses">Losses</string> <!-- untranslated -->
-    <string name="label_active">Active</string> <!-- untranslated -->
-    <string name="label_inactive">Inactive</string> <!-- untranslated -->
+    <string name="label_shop">Магазин</string>
+    <string name="label_sell_items">Продати Речі</string>
+    <string name="label_total_level">Загальний рівень</string>
+    <string name="label_wins">Перемоги</string>
+    <string name="label_losses">Поразки</string>
+    <string name="label_active">Активно</string>
+    <string name="label_inactive">Не активно</string>
     <string name="label_boost">Boost</string> <!-- untranslated -->
     <string name="label_xp_boost">XP Boost</string> <!-- untranslated -->
     <string name="label_prestige_xp_boost">Prestige XP Boost</string> <!-- untranslated -->
-    <string name="label_weapon">Weapon</string> <!-- untranslated -->
-    <string name="label_armour">Armour</string> <!-- untranslated -->
-    <string name="label_food">Food</string> <!-- untranslated -->
-    <string name="label_arrows_consumed">Arrows Consumed</string> <!-- untranslated -->
-    <string name="label_arrows_reclaimed">Arrows Reclaimed</string> <!-- untranslated -->
-    <string name="label_runes_consumed">Runes Consumed</string> <!-- untranslated -->
-    <string name="label_runes_reclaimed">Runes Reclaimed</string> <!-- untranslated -->
-    <string name="label_arrows">Arrows</string> <!-- untranslated -->
-    <string name="label_runes">Runes</string> <!-- untranslated -->
-    <string name="label_spell">Spell</string> <!-- untranslated -->
+    <string name="label_weapon">Зброя</string>
+    <string name="label_armour">Броня</string>
+    <string name="label_food">Їжа</string>
+    <string name="label_arrows_consumed">Стріл Витрачено</string>
+    <string name="label_arrows_reclaimed">Стріл Повернено</string>
+    <string name="label_runes_consumed">Рун Витрачено</string>
+    <string name="label_runes_reclaimed">Рун Повернено</string>
+    <string name="label_arrows">Стріли</string>
+    <string name="label_runes">Руни</string>
+    <string name="label_spell">Заклинання</string>
     <string name="label_none">None</string> <!-- untranslated -->
-    <string name="label_melee">Melee</string> <!-- untranslated -->
-    <string name="label_ranged_style">Ranged</string> <!-- untranslated -->
-    <string name="label_magic_style">Magic</string> <!-- untranslated -->
-    <string name="label_gathering">Gathering</string> <!-- untranslated -->
+    <string name="label_melee">Ближній бій</string>
+    <string name="label_ranged_style">Дальний бій</string>
+    <string name="label_magic_style">Магія</string>
+    <string name="label_gathering">Збиральництво</string>
     <string name="label_crafting">Crafting</string> <!-- untranslated -->
     <string name="label_jewellery">Jewelry</string> <!-- untranslated -->
     <string name="label_combat">Combat</string> <!-- untranslated -->
-    <string name="label_recipe">Recipe</string> <!-- untranslated -->
-    <string name="label_recipes">Recipes</string> <!-- untranslated -->
-    <string name="label_ingredients">Ingredients</string> <!-- untranslated -->
+    <string name="label_recipe">Рецепт</string>
+    <string name="label_recipes">Рецепти</string>
+    <string name="label_ingredients">Інгрідієнти</string>
     <string name="label_output">Output</string> <!-- untranslated -->
-    <string name="label_xp_per_action">XP per action</string> <!-- untranslated -->
-    <string name="label_unlocked_at">Unlocked at level</string> <!-- untranslated -->
-    <string name="label_kills">Kills</string> <!-- untranslated -->
+    <string name="label_xp_per_action">XP за дію</string>
+    <string name="label_unlocked_at">Розблокується на рівні</string>
+    <string name="label_kills">Вбивств</string>
     <string name="label_personal_best">Personal Best</string> <!-- untranslated -->
     <string name="label_daily_dig">Daily Dig</string> <!-- untranslated -->
     <string name="label_dig_depth">Hole Depth</string> <!-- untranslated -->
-    <string name="label_version">Version</string> <!-- untranslated -->
+    <string name="label_version">Версія</string>
 
 
     <!-- ===== Format strings — all use positional args for Weblate ===== -->
@@ -206,32 +207,32 @@
     <!-- Translator note: %1$s = formatted XP amount remaining to reach the level cap (99) -->
     <string name="xp_to_99">%1$s XP to 99</string> <!-- untranslated -->
     <!-- Translator note: %1$s = time string (e.g. "42m 10s") -->
-    <string name="format_time_remaining">%1$s remaining</string> <!-- untranslated -->
+    <string name="format_time_remaining">%1$s залишилось</string>
     <!-- Translator note: %1$s = relative time (e.g. "5m ago") -->
-    <string name="format_started_ago">Started %1$s ago</string> <!-- untranslated -->
+    <string name="format_started_ago">Почалось %1$s назад</string>
     <!-- Translator note: %1$s = item display name, %2$d = quantity -->
 
     <!-- Translator note: %1$d = coin amount -->
-    <string name="format_price_coins">%1$d coins</string> <!-- untranslated -->
+    <string name="format_price_coins">%1$d монет</string>
     <!-- Translator note: %1$d = required level, %2$s = skill display name -->
     <string name="format_level_requirement">Requires level %1$d %2$s</string> <!-- untranslated -->
     <!-- Translator note: %1$s = formatted XP amount -->
-    <string name="format_xp_per_action">%1$s XP per action</string> <!-- untranslated -->
+    <string name="format_xp_per_action">%1$s XP за дію</string>
     <!-- Translator note: %1$d = patch number -->
     <string name="format_patch_number">Patch %1$d</string> <!-- untranslated -->
     <!-- Translator note: %1$d = wins, %2$d = losses -->
-    <string name="format_arena_record">%1$d wins / %2$d losses</string> <!-- untranslated -->
+    <string name="format_arena_record">%1$d перемог / %2$d поразок</string>
     <!-- Translator note: %1$s = skill display name, %2$d = level number -->
     <string name="format_skill_level">%1$s: Level %2$d</string> <!-- untranslated -->
     <!-- Translator note: %1$d = boost percentage -->
     <string name="format_xp_boost_percent">+%1$d%% XP</string> <!-- untranslated -->
-    <string name="format_coin_boost_percent">+%1$d%% Coins</string> <!-- untranslated -->
+    <string name="format_coin_boost_percent">+%1$d%% Монет</string>
     <!-- Translator note: %1$s = item/resource name, %2$d = quantity drop amount -->
 
     <!-- Translator note: %1$d = minutes remaining -->
-    <string name="format_minutes_remaining">%1$d min remaining</string> <!-- untranslated -->
+    <string name="format_minutes_remaining">%1$d хв залишилось</string>
     <!-- Translator note: %1$s = version string (e.g. "0.1.0") -->
-    <string name="format_version">Version %1$s</string> <!-- untranslated -->
+    <string name="format_version">Версія %1$s</string>
 
     <!-- ===== Plurals ===== -->
     <plurals name="plural_level_ups">
@@ -264,13 +265,13 @@
     </plurals> <!-- untranslated -->
 
     <!-- ===== Error messages ===== -->
-    <string name="error_no_player">Could not load player data. Please restart the app.</string> <!-- untranslated -->
-    <string name="error_session_already_active">You already have an active session. Complete or abandon it first.</string> <!-- untranslated -->
+    <string name="error_no_player">Неможливо завантажити дані про гравця. Будь ласка, перезавантажте додаток.</string>
+    <string name="error_session_already_active">У вас вже є активна сесія. Завершіть або залиште спочатку сесію.</string>
     <string name="error_not_enough_coins">Недостатньо монет.</string>
     <!-- Translator note: %1$s = item display name -->
     <string name="error_not_enough_items">Недостатньо %1$s.</string>
     <!-- Translator note: %1$s = skill display name -->
-    <string name="error_level_too_low">Your %1$s level is too low.</string> <!-- untranslated -->
+    <string name="error_level_too_low">Ваш %1$s рівень занизький.</string>
     <!-- Translator note: %1$s = item display name -->
     <string name="error_inventory_required">You need %1$s to do this.</string> <!-- untranslated -->
     <string name="error_patch_occupied">This patch is already planted.</string> <!-- untranslated -->
@@ -283,30 +284,30 @@
 
     <!-- ===== Session dialogs ===== -->
     <string name="session_abandon_title">Abandon Session?</string> <!-- untranslated -->
-    <string name="session_abandon_body">All progress from this session will be lost.</string> <!-- untranslated -->
+    <string name="session_abandon_body">Весь прогрес з цією сесії буде втрачено.</string>
 
     <!-- ===== Onboarding ===== -->
-    <string name="onboarding_welcome_title">Welcome to Idle Fantasy</string> <!-- untranslated -->
+    <string name="onboarding_welcome_title">Вітаємо в Idle Fantasy</string>
     <string name="onboarding_welcome_body">Start a skill session and watch your character grow. Sessions run for one hour, even when the app is closed.</string> <!-- untranslated -->
     <string name="onboarding_first_session_hint">Tap any skill to get started.</string> <!-- untranslated -->
 
     <!-- ===== Settings ===== -->
-    <string name="settings_title">Settings</string> <!-- untranslated -->
-    <string name="settings_notifications">Session Notifications</string> <!-- untranslated -->
-    <string name="settings_notifications_desc">Show an alert when your session completes</string> <!-- untranslated -->
-    <string name="settings_battery_optimization">Battery Optimization</string> <!-- untranslated -->
-    <string name="settings_battery_optimization_desc">Disable battery optimization for Idle Fantasy to receive timely session alerts</string> <!-- untranslated -->
+    <string name="settings_title">Налаштування</string>
+    <string name="settings_notifications">Сповіщення сесії</string>
+    <string name="settings_notifications_desc">Показувати сповіщення, коли сесія завершиться</string>
+    <string name="settings_battery_optimization">Оптимізація батареї</string>
+    <string name="settings_battery_optimization_desc">Вимкніть оптимізацію батареї для Idle Fantasy для отримання сповіщень своєчасно</string>
     <string name="settings_battery_optimization_btn">Adjust Setting</string> <!-- untranslated -->
-    <string name="settings_language">Language</string> <!-- untranslated -->
-    <string name="settings_about">About</string> <!-- untranslated -->
-    <string name="settings_open_source_licenses">Open Source Licenses</string> <!-- untranslated -->
+    <string name="settings_language">Мова</string>
+    <string name="settings_about">Про</string>
+    <string name="settings_open_source_licenses">Ліцензії Вихідного Коду</string>
 
     <!-- ===== HomeScreen ===== -->
     <string name="label_player_stats">Player Stats</string> <!-- untranslated -->
-    <string name="label_combat_level">Combat Level</string> <!-- untranslated -->
+    <string name="label_combat_level">Бойовий Рівень</string>
     <string name="label_shop_desc">Buy equipment and sell loot</string> <!-- untranslated -->
     <string name="label_no_session_hint">Head to Skills or Combat to start training.</string> <!-- untranslated -->
-    <string name="label_recent_activity">Recent Activity</string> <!-- untranslated -->
+    <string name="label_recent_activity">Нещодавно Активність</string>
     <string name="settings_profile_layout">Profile Layout</string> <!-- untranslated -->
     <string name="settings_profile_layout_desc">Choose between a sidebar rail or top tabs</string> <!-- untranslated -->
     <string name="settings_profile_layout_rail">Rail</string> <!-- untranslated -->
@@ -317,22 +318,22 @@
     <string name="settings_monument_touch_indicator_desc">Show a dot on the Grand Monument on Home when the daily touch is available</string> <!-- untranslated -->
     <string name="settings_prestige_notifications">Prestige Notification Badges</string> <!-- untranslated -->
     <string name="settings_prestige_notifications_desc">Show a notification badge on navigation when a skill is ready to prestige</string> <!-- untranslated -->
-    <string name="label_switch_character">Switch character</string> <!-- untranslated -->
+    <string name="label_switch_character">Змінити персонажа</string>
     <string name="settings_daily_reset_time">Daily reset time</string> <!-- untranslated -->
     <string name="settings_daily_reset_time_desc">Local time when dailies, guild dailies, and weeklies roll over. Changing it never grants an extra reset.</string> <!-- untranslated -->
     <string name="settings_compact_numbers">Compact Numbers</string> <!-- untranslated -->
     <string name="settings_compact_numbers_desc">Abbreviate large item quantities (e.g. 2.46M instead of 2,461,940)</string> <!-- untranslated -->
-    <string name="settings_home_screen">Home Screen</string> <!-- untranslated -->
+    <string name="settings_home_screen">Домашня сторінка</string>
     <string name="settings_home_screen_desc">Choose what appears on the home screen</string> <!-- untranslated -->
     <string name="settings_recent_activity">Recent Activity Log</string> <!-- untranslated -->
     <string name="settings_recent_activity_desc">Show Recent Activity button in the home screen header</string> <!-- untranslated -->
     <string name="settings_journal_button">Journal Button</string> <!-- untranslated -->
     <string name="settings_journal_button_desc">Show a Journal button in the home screen\'s top bar for jotting down notes</string> <!-- untranslated -->
-    <string name="settings_seasonal_events">Seasonal Events</string> <!-- untranslated -->
+    <string name="settings_seasonal_events">Сезонні Події</string>
     <string name="settings_seasonal_events_desc">Show the active Seasonal Event banner on the home screen</string> <!-- untranslated -->
     <string name="settings_collapsible_town_grid">Collapsible Town Grid</string> <!-- untranslated -->
     <string name="settings_collapsible_town_grid_desc">Show the Town section (Shop, Inn, Guild, etc.) as a card you can collapse on the home screen</string> <!-- untranslated -->
-    <string name="settings_character_viewer">Character Viewer</string> <!-- untranslated -->
+    <string name="settings_character_viewer">Переглядач Персонажу</string>
     <string name="settings_character_viewer_desc">Show your character sprite on the home screen</string> <!-- untranslated -->
     <string name="settings_stats_bar">Stats Bar</string> <!-- untranslated -->
     <string name="settings_stats_bar_desc">Show Combat Level, Total Level, and Coins on the home screen</string> <!-- untranslated -->
@@ -341,11 +342,11 @@
     <string name="label_no_sessions_yet">No sessions completed yet.</string> <!-- untranslated -->
 
     <!-- ===== CombatScreen ===== -->
-    <string name="label_dungeons_tab">Dungeons</string> <!-- untranslated -->
-    <string name="btn_fight">Fight!</string> <!-- untranslated -->
+    <string name="label_dungeons_tab">Підземелля</string>
+    <string name="btn_fight">В Бій!</string>
 
     <!-- ===== SkillsScreen ===== -->
-    <string name="btn_back_arrow">← Back</string> <!-- untranslated -->
+    <string name="btn_back_arrow">← Назад</string>
     <string name="btn_start_burying">Start Burying</string> <!-- untranslated -->
     <string name="btn_start_crafting">Start Crafting</string> <!-- untranslated -->
     <string name="btn_select">Select</string> <!-- untranslated -->
@@ -353,40 +354,40 @@
 
     <!-- ===== QuestsScreen ===== -->
     <string name="label_claim_reward">Claim Reward</string> <!-- untranslated -->
-    <string name="label_daily">Daily</string> <!-- untranslated -->
-    <string name="label_weekly">Weekly</string> <!-- untranslated -->
-    <string name="label_daily_quests">Daily Quests</string> <!-- untranslated -->
+    <string name="label_daily">Щоденно</string>
+    <string name="label_weekly">Щотижня</string>
+    <string name="label_daily_quests">Щоденні квести</string>
     <string name="label_daily_reset">Resets at %1$s</string> <!-- untranslated -->
     <string name="label_weekly_reset">Resets Monday at %1$s</string> <!-- untranslated -->
-    <string name="weekly_bonus_title">Weekly Bonus!</string> <!-- untranslated -->
-    <string name="weekly_bonus_claim">Claim Weekly Bonus</string> <!-- untranslated -->
+    <string name="weekly_bonus_title">Тижневий Бонус!</string>
+    <string name="weekly_bonus_claim">Зібрати Тижневий Бонус</string>
     <string name="label_daily_info_pity">Each daily quest rewards coins. Every quest also has a 1 in %1$d chance to drop a piece of Dwarven gear you don\'t own yet. Each claim without a drop improves the odds; a drop resets them to 1 in 100.</string> <!-- untranslated -->
     <string name="label_daily_info_complete">Each daily quest rewards coins. You already own every piece of Dwarven gear!</string> <!-- untranslated -->
     <string name="label_weekly_info">Each weekly challenge rewards coins based on its level requirement. Complete all 5 to earn a bonus: 100,000 coins, or a %1$s chance at a piece of Divine gear.</string> <!-- untranslated -->
     <string name="label_weekly_info_complete">Each weekly challenge rewards coins based on its level requirement. Complete all 5 to earn a bonus: 100,000 coins. You already own every piece of Divine gear!</string> <!-- untranslated -->
     <string name="label_daily_reward_pity">2,000 coins (1/%1$d: Dwarven gear)</string> <!-- untranslated -->
     <string name="label_daily_reward_complete">2,000 монет</string>
-    <string name="msg_daily_claimed_coins">Daily quest complete! +2,000 coins.</string> <!-- untranslated -->
-    <string name="msg_daily_claimed_dwarven">Daily quest complete! You found %1$s!</string> <!-- untranslated -->
+    <string name="msg_daily_claimed_coins">Щоденний квест завершено! +2,000 монет.</string>
+    <string name="msg_daily_claimed_dwarven">Щоденний квест завершено! Ви знайшли %1$s!</string>
     <string name="label_hide_completed">Hide completed</string> <!-- untranslated -->
 
     <!-- ===== OnboardingScreen ===== -->
-    <string name="onboarding_lets_go">Let\'s go!</string> <!-- untranslated -->
-    <string name="onboarding_skip">Skip</string> <!-- untranslated -->
-    <string name="onboarding_next">Next</string> <!-- untranslated -->
+    <string name="onboarding_lets_go">Вперед!</string>
+    <string name="onboarding_skip">Пропустити</string>
+    <string name="onboarding_next">Далі</string>
 
     <!-- ===== Settings ===== -->
-    <string name="settings_notifications_header">Notifications</string> <!-- untranslated -->
+    <string name="settings_notifications_header">Сповіщення</string>
     <string name="settings_performance_header">Performance</string> <!-- untranslated -->
-    <string name="settings_general_header">General</string> <!-- untranslated -->
+    <string name="settings_general_header">Загальне</string>
     <string name="settings_tutorial_title">Tutorial</string> <!-- untranslated -->
     <string name="settings_tutorial_desc">Show the introduction again</string> <!-- untranslated -->
     <string name="settings_reopen">Reopen</string> <!-- untranslated -->
     <string name="settings_changelog_title">Що нового</string>
-    <string name="settings_changelog_desc">View the latest update changes</string> <!-- untranslated -->
-    <string name="settings_changelog_btn">View</string> <!-- untranslated -->
-    <string name="settings_foss_desc">Idle Fantasy is free and open source software.</string> <!-- untranslated -->
-    <string name="settings_reset_title">Reset Progression</string> <!-- untranslated -->
+    <string name="settings_changelog_desc">Переглянути останні зміни</string>
+    <string name="settings_changelog_btn">Переглянути</string>
+    <string name="settings_foss_desc">Idle Fantasy безкоштовна та має відкрите програмне забезпечення.</string>
+    <string name="settings_reset_title">Скинути Прогресію</string>
     <string name="settings_reset_desc">Erase all skills, items, quests, and coins</string> <!-- untranslated -->
     <string name="settings_reset_btn">Reset</string> <!-- untranslated -->
     <string name="reset_confirm1_title">Reset all progression?</string> <!-- untranslated -->
@@ -408,34 +409,34 @@
     <string name="dig_depth_format">The hole is %1$d metres deep.</string> <!-- untranslated -->
 
     <!-- ===== Settings — appearance / language / save data ===== -->
-    <string name="settings_appearance">Appearance</string> <!-- untranslated -->
-    <string name="settings_theme">Theme</string> <!-- untranslated -->
-    <string name="settings_theme_desc">Choose your preferred colour scheme</string> <!-- untranslated -->
-    <string name="settings_theme_dark">Dark</string> <!-- untranslated -->
-    <string name="settings_theme_midnight">Midnight</string> <!-- untranslated -->
-    <string name="settings_theme_light">Light</string> <!-- untranslated -->
-    <string name="settings_theme_system">System</string> <!-- untranslated -->
-    <string name="settings_font_size">Font Size</string> <!-- untranslated -->
-    <string name="settings_font_tiny">Tiny</string> <!-- untranslated -->
-    <string name="settings_font_small">Small</string> <!-- untranslated -->
-    <string name="settings_font_normal">Normal</string> <!-- untranslated -->
-    <string name="settings_font_large">Large</string> <!-- untranslated -->
-    <string name="settings_font_very_large">Very Large</string> <!-- untranslated -->
-    <string name="settings_font_huge">Huge</string> <!-- untranslated -->
-    <string name="settings_import_theme">Import themes</string> <!-- untranslated -->
+    <string name="settings_appearance">Зовнішність</string>
+    <string name="settings_theme">Тема</string>
+    <string name="settings_theme_desc">Оберіть вашу кольорову схему</string>
+    <string name="settings_theme_dark">Темна</string>
+    <string name="settings_theme_midnight">Сутінкова</string>
+    <string name="settings_theme_light">Світла</string>
+    <string name="settings_theme_system">Системна</string>
+    <string name="settings_font_size">Розмір Шрифту</string>
+    <string name="settings_font_tiny">Крихітний</string>
+    <string name="settings_font_small">Маленький</string>
+    <string name="settings_font_normal">Нормальний</string>
+    <string name="settings_font_large">Великий</string>
+    <string name="settings_font_very_large">Дуже Великий</string>
+    <string name="settings_font_huge">Гігантський</string>
+    <string name="settings_import_theme">Імпортувати теми</string>
     <string name="settings_import_theme_desc">Import custom themes from a file</string> <!-- untranslated -->
-    <string name="settings_delete_theme_btn">Delete theme</string> <!-- untranslated -->
+    <string name="settings_delete_theme_btn">Видалити тему</string>
     <string name="settings_theme_imported_ok">Theme file imported successfully</string> <!-- untranslated -->
     <string name="settings_theme_imported_fail">Failed to import: invalid file</string> <!-- untranslated -->
-    <string name="settings_theme_editor">Theme editor</string> <!-- untranslated -->
-    <string name="theme_editor_new_btn">New theme</string> <!-- untranslated -->
-    <string name="theme_editor_edit_btn">Edit theme</string> <!-- untranslated -->
+    <string name="settings_theme_editor">Редактор тем</string>
+    <string name="theme_editor_new_btn">Нова тема</string>
+    <string name="theme_editor_edit_btn">Редагувати тему</string>
     <string name="theme_editor_preview_header">Preview</string> <!-- untranslated -->
     <string name="theme_editor_sample_title">Sample card</string> <!-- untranslated -->
     <string name="theme_editor_sample_body">Body text and muted text on a surface</string> <!-- untranslated -->
-    <string name="theme_editor_sample_button">Button</string> <!-- untranslated -->
-    <string name="theme_editor_sample_error">Error text</string> <!-- untranslated -->
-    <string name="theme_editor_name_label">Theme name</string> <!-- untranslated -->
+    <string name="theme_editor_sample_button">Кнопка</string>
+    <string name="theme_editor_sample_error">Текст помилки</string>
+    <string name="theme_editor_name_label">Ім\'я теми</string>
     <string name="theme_editor_name_reserved">This name is reserved for an official theme</string> <!-- untranslated -->
     <string name="theme_editor_overwrite_hint">Saving will replace \"%1$s\"</string> <!-- untranslated -->
     <string name="theme_editor_base_label">Base style</string> <!-- untranslated -->
@@ -448,8 +449,8 @@
     <string name="theme_editor_copy_hex">Copy hex colour</string> <!-- untranslated -->
     <string name="theme_editor_paste_hex">Paste hex colour</string> <!-- untranslated -->
     <string name="theme_editor_remove_colour">Remove colour</string> <!-- untranslated -->
-    <string name="theme_editor_save">Save theme</string> <!-- untranslated -->
-    <string name="theme_editor_export">Export</string> <!-- untranslated -->
+    <string name="theme_editor_save">Зберегти тему</string>
+    <string name="theme_editor_export">Експорт</string>
     <string name="theme_editor_saved_ok">Theme saved and applied</string> <!-- untranslated -->
     <string name="theme_editor_exported_ok">Theme exported</string> <!-- untranslated -->
     <string name="settings_language_desc">Override the app display language</string> <!-- untranslated -->
@@ -476,16 +477,16 @@
 
 
     <string name="settings_lang_system">System</string> <!-- untranslated -->
-    <string name="settings_save_data">Save Data</string> <!-- untranslated -->
+    <string name="settings_save_data">Зберегти Дані</string>
     <string name="settings_export">Export Save</string> <!-- untranslated -->
     <string name="settings_export_desc">Save your progress to a file</string> <!-- untranslated -->
-    <string name="settings_export_btn">Export</string> <!-- untranslated -->
+    <string name="settings_export_btn">Експорт</string>
     <string name="settings_import">Import Save</string> <!-- untranslated -->
-    <string name="settings_import_desc">Restore progress from a file</string> <!-- untranslated -->
-    <string name="settings_import_btn">Import</string> <!-- untranslated -->
-    <string name="settings_source_code">Source Code</string> <!-- untranslated -->
+    <string name="settings_import_desc">Відновити прогрес з файлу</string>
+    <string name="settings_import_btn">Імпорт</string>
+    <string name="settings_source_code">Вихідний код</string>
 
-    <string name="settings_source_open">Open</string> <!-- untranslated -->
+    <string name="settings_source_open">Відкрити</string>
     <string name="settings_wiki">Wiki</string> <!-- untranslated -->
 
     <string name="settings_discord">Discord</string> <!-- untranslated -->
@@ -496,13 +497,13 @@
     <string name="settings_backup_title">Automatic Backup</string> <!-- untranslated -->
     <string name="settings_backup_folder">Backup Folder</string> <!-- untranslated -->
     <string name="settings_backup_no_folder">No folder selected</string> <!-- untranslated -->
-    <string name="settings_backup_choose">Choose</string> <!-- untranslated -->
-    <string name="settings_backup_frequency">Frequency</string> <!-- untranslated -->
+    <string name="settings_backup_choose">Вибрати</string>
+    <string name="settings_backup_frequency">Частота</string>
     <string name="settings_backup_count">Number of backups</string> <!-- untranslated -->
     <string name="settings_backup_off">Off</string> <!-- untranslated -->
-    <string name="settings_backup_hourly">Hourly</string> <!-- untranslated -->
-    <string name="settings_backup_daily">Daily</string> <!-- untranslated -->
-    <string name="settings_backup_weekly">Weekly</string> <!-- untranslated -->
+    <string name="settings_backup_hourly">Щогодини</string>
+    <string name="settings_backup_daily">Щоденно</string>
+    <string name="settings_backup_weekly">Щотижня</string>
     <string name="settings_backup_at_5am">at 5:00 AM</string> <!-- untranslated -->
     <string name="settings_backup_now">Back Up Now</string> <!-- untranslated -->
     <string name="settings_backup_status">Last Backup</string> <!-- untranslated -->
@@ -513,9 +514,9 @@
     <string name="settings_backup_folder_set">Backup folder set.</string> <!-- untranslated -->
 
     <!-- ===== HomeScreen ===== -->
-    <string name="home_town_title">Town</string> <!-- untranslated -->
+    <string name="home_town_title">Місто</string>
     <string name="home_town_desc">Visit the shop, inn, guild, church, builder\'s workshop, slayer master, and carnival</string> <!-- untranslated -->
-    <string name="guild_not_unlocked">Not yet unlocked</string> <!-- untranslated -->
+    <string name="guild_not_unlocked">Ще не розблоковано</string>
     <string name="guild_dailies_done_today">Dailies done today</string> <!-- untranslated -->
     <string name="guild_dailies_remaining_today">%1$d left today</string> <!-- untranslated -->
     <string name="guild_do_dailies_hint">Do dailies to advance to the next rank</string> <!-- untranslated -->
@@ -528,11 +529,11 @@
     <string name="home_xp_boost_active">2× All skills XP - %1$s</string> <!-- untranslated -->
     <string name="home_prestige_xp_boost_active">2× %1$s XP - %2$s</string> <!-- untranslated -->
     <string name="boosts_show_more">+%1$d more boosts (tap to show)</string> <!-- untranslated -->
-    <string name="boosts_show_less">Show less</string> <!-- untranslated -->
+    <string name="boosts_show_less">Показати менше</string>
     <string name="home_loot">Loot</string> <!-- untranslated -->
     <string name="home_food_consumed">Food Consumed</string> <!-- untranslated -->
     <string name="home_bones_buried">Bones buried</string> <!-- untranslated -->
-    <string name="home_whats_new">What\'s New</string> <!-- untranslated -->
+    <string name="home_whats_new">Що Нового</string>
     <string name="home_got_it">Got it</string> <!-- untranslated -->
     <!-- Translator note: %1$s = player name or "Adventurer" -->
     <string name="home_adventurer">Adventurer</string> <!-- untranslated -->
@@ -580,15 +581,15 @@
     <string name="combat_log_ally_hit">→ Your mercenaries hit %1$s: %2$d dmg</string> <!-- untranslated -->
     <string name="combat_log_heal">✚ You eat: +%1$d HP</string> <!-- untranslated -->
     <string name="combat_eat_threshold_warning">Risky: at a low threshold a hard hit can drop you to 0 HP before your character eats.</string> <!-- untranslated -->
-    <string name="combat_rec_level">Recommended combat level</string> <!-- untranslated -->
-    <string name="combat_your_level">Your combat level</string> <!-- untranslated -->
+    <string name="combat_rec_level">Рекомендований бойовий рівень</string>
+    <string name="combat_your_level">Ваш бойовий рівень</string>
     <string name="combat_no_strength_bonus">None (no strength bonus)</string> <!-- untranslated -->
-    <string name="combat_best_arrow">Best arrow</string> <!-- untranslated -->
+    <string name="combat_best_arrow">Найкраща стріла</string>
     <string name="combat_arrow_auto">Auto (best available)</string> <!-- untranslated -->
-    <string name="combat_label_arrow">Arrow</string> <!-- untranslated -->
+    <string name="combat_label_arrow">Стріла</string>
     <string name="combat_arrow_ranged_str">+%1$d Ranged Strength</string> <!-- untranslated -->
     <string name="combat_select_loadout">Select Loadout</string> <!-- untranslated -->
-    <string name="combat_enemies">Enemies</string> <!-- untranslated -->
+    <string name="combat_enemies">Вороги</string>
     <string name="combat_no_spells">No spells available at your magic level.</string> <!-- untranslated -->
     <string name="combat_only_castable">Only Castable</string> <!-- untranslated -->
     <string name="combat_max_hit">max hit</string> <!-- untranslated -->
@@ -597,8 +598,8 @@
     <string name="combat_spell_locked">Requires Magic level %1$d</string> <!-- untranslated -->
     <string name="combat_spell_level_met">Magic level %1$d</string> <!-- untranslated -->
     <string name="combat_no_potion">No Potion</string> <!-- untranslated -->
-    <string name="label_potion">Potion</string> <!-- untranslated -->
-    <string name="combat_req_level">Required combat level</string> <!-- untranslated -->
+    <string name="label_potion">Зілля</string>
+    <string name="combat_req_level">Необхідно бойовий рівень</string>
     <string name="combat_duration">Duration</string> <!-- untranslated -->
     <!-- Translator note: %1$d = minutes -->
     <string name="combat_duration_min">%1$d min</string> <!-- untranslated -->
@@ -612,8 +613,8 @@
     <string name="combat_run_count_suffix">×%1$d runs</string> <!-- untranslated -->
     <!-- Translator note: %1$d = current run number, %2$d = total runs requested, e.g. "Run 12/24" -->
     <string name="combat_run_progress">Run %1$d/%2$d</string> <!-- untranslated -->
-    <string name="combat_xp_on_victory">XP on victory</string> <!-- untranslated -->
-    <string name="combat_you_died">You Died!</string> <!-- untranslated -->
+    <string name="combat_xp_on_victory">XP за перемогу</string>
+    <string name="combat_you_died">Ви Померли!</string>
     <string name="combat_died_reward" formatted="false">You received 10% of the rewards.</string> <!-- untranslated -->
     <!-- Translator note: %1$d = gear bonus value -->
     <string name="combat_gear_bonus">+%1$d gear</string> <!-- untranslated -->
@@ -621,10 +622,10 @@
     <string name="combat_prestige_bonus">+%1$d prestige</string> <!-- untranslated -->
 
     <!-- ===== ProfileScreen ===== -->
-    <string name="profile_unnamed">Unnamed Adventurer</string> <!-- untranslated -->
+    <string name="profile_unnamed">Безіменний Подорожувальник</string>
     <string name="profile_no_pets">No pets available</string> <!-- untranslated -->
-    <string name="profile_pet_collected">Collected</string> <!-- untranslated -->
-    <string name="profile_pet_not_found">Not Yet Found</string> <!-- untranslated -->
+    <string name="profile_pet_collected">Зібрано</string>
+    <string name="profile_pet_not_found">Ще Не Знайдено</string>
     <string-array name="profile_pet_happy_messages">
         <item>%1$s is happy!</item>
         <item>%1$s wags its tail!</item>
@@ -637,20 +638,20 @@
         <item>%1$s loves the attention!</item>
         <item>%1$s promises to keep working hard for you.</item>
     </string-array> <!-- untranslated -->
-    <string name="profile_equip_best">Equip Best Gear</string> <!-- untranslated -->
-    <string name="profile_equip_best_tools">Equip Best Tools</string> <!-- untranslated -->
-    <string name="profile_weapons">Weapons</string> <!-- untranslated -->
-    <string name="profile_combat_gear">Combat Gear</string> <!-- untranslated -->
-    <string name="profile_view_combat_gear">View Combat Gear</string> <!-- untranslated -->
+    <string name="profile_equip_best">Одягти Найкраще Спорядження</string>
+    <string name="profile_equip_best_tools">Одягти Найкращі Інструменти</string>
+    <string name="profile_weapons">Зброя</string>
+    <string name="profile_combat_gear">Бойове Спорядження</string>
+    <string name="profile_view_combat_gear">Переглянути Бойове Спорядження</string>
     <string name="profile_gathering_tools">Gathering Tools</string> <!-- untranslated -->
-    <string name="profile_food_dungeon">Food (Dungeon)</string> <!-- untranslated -->
-    <string name="profile_no_food">No cooked food in inventory</string> <!-- untranslated -->
+    <string name="profile_food_dungeon">Їжа (Підземелля)</string>
+    <string name="profile_no_food">Відсутня готова їжа в інвентарі</string>
     <string name="profile_food_threshold">Start Eating At</string> <!-- untranslated -->
     <string name="profile_food_order">Eating order</string> <!-- untranslated -->
     <string name="food_order_descending">Highest Heal Value First</string> <!-- untranslated -->
     <string name="food_order_ascending">Lowest Heal Value First</string> <!-- untranslated -->
     <string name="food_order_least_quantity">Least Quantity First</string> <!-- untranslated -->
-    <string name="profile_combat_style">Combat Style</string> <!-- untranslated -->
+    <string name="profile_combat_style">Бойовий стиль</string>
     <!-- Translator note: %1$d = quantity, %2$d = heal value -->
     <string name="profile_food_desc">×%1$d  •  heals %2$d HP</string> <!-- untranslated -->
     <!-- Translator note: %1$s = slot display name (e.g. "Weapon") -->
@@ -662,11 +663,11 @@
     <string name="profile_stat_magic">Magic</string> <!-- untranslated -->
     <string name="profile_stat_mining">Mining</string> <!-- untranslated -->
     <string name="profile_stat_wc">WC</string> <!-- untranslated -->
-    <string name="profile_stat_fishing">Fishing</string> <!-- untranslated -->
+    <string name="profile_stat_fishing">Рибальство</string>
     <string name="profile_stat_farming">Farming</string> <!-- untranslated -->
-    <string name="profile_stat_smithing">Smithing</string> <!-- untranslated -->
+    <string name="profile_stat_smithing">Ковальство</string>
     <string name="profile_stat_firemaking">Firemaking</string> <!-- untranslated -->
-    <string name="profile_stat_agility">Agility</string> <!-- untranslated -->
+    <string name="profile_stat_agility">Спритність</string>
     <string name="profile_stat_cooking">Cooking</string> <!-- untranslated -->
     <string name="profile_stat_thieving">Thieving</string> <!-- untranslated -->
     <string name="profile_stat_def">Def</string> <!-- untranslated -->
@@ -678,7 +679,7 @@
     <!-- Translator note: %1$d = estimated number of ores mined in one session -->
     <string name="skill_mining_qty_estimate">~%1$d ores/session</string> <!-- untranslated -->
     <string name="skills_only_craftable">Only craftable</string> <!-- untranslated -->
-    <string name="skills_filter_all">All</string> <!-- untranslated -->
+    <string name="skills_filter_all">Все</string>
     <string name="skills_add_to_queue">Add to Session Queue</string> <!-- untranslated -->
     <string name="skills_add_queue_short">Add to Queue</string> <!-- untranslated -->
     <!-- Translator note: %1$d = level required, %2$s = XP per action -->
@@ -707,7 +708,7 @@
     <string name="skills_rune_selected">%1$d XP/rune  •  %2$d essence available</string> <!-- untranslated -->
     <!-- Translator note: %1$d = level reached -->
     <string name="skills_level_reached">Level %1$d reached!</string> <!-- untranslated -->
-    <string name="skills_no_logs">No logs in inventory</string> <!-- untranslated -->
+    <string name="skills_no_logs">Відсутні дрова в інвентарі</string>
     <!-- Translator note: %1$d = level required, %2$s = XP per log -->
     <string name="skills_log_desc">Lv. %1$d  •  %2$s XP/log</string> <!-- untranslated -->
     <!-- Translator note: %1$d = level required, %2$s = XP per catch -->
@@ -722,19 +723,19 @@
 
     <!-- ===== ShopScreen ===== -->
     <string name="shop_active">ACTIVE</string> <!-- untranslated -->
-    <string name="shop_sell_junk">Sell Junk</string> <!-- untranslated -->
+    <string name="shop_sell_junk">Продати Сміття</string>
     <string name="shop_keep_one_toggle">Keep one of each item</string> <!-- untranslated -->
     <string name="shop_search_hint">Search items</string> <!-- untranslated -->
-    <string name="shop_filter_all">All</string> <!-- untranslated -->
-    <string name="shop_order_default">Default</string> <!-- untranslated -->
-    <string name="shop_order_highest_amount">Quantity</string> <!-- untranslated -->
-    <string name="shop_order_highest_price">Price</string> <!-- untranslated -->
+    <string name="shop_filter_all">Все</string>
+    <string name="shop_order_default">За замовчуванням</string>
+    <string name="shop_order_highest_amount">Кількість</string>
+    <string name="shop_order_highest_price">Ціна</string>
     <string name="shop_sell_blocked_equipped">%1$s is equipped. Unequip it first to sell.</string> <!-- untranslated -->
     <string name="shop_sell_blocked_reserved">%1$s is reserved for a queued task.</string> <!-- untranslated -->
     <string name="shop_sell_blocked_keep_one">Keeping your last %1$s (Keep one of each item is on).</string> <!-- untranslated -->
-    <string name="shop_sell_blocked_none">Nothing to sell.</string> <!-- untranslated -->
-    <string name="shop_sell_old_gear">Sell Old Gear</string> <!-- untranslated -->
-    <string name="shop_equipped_label">(equipped)</string> <!-- untranslated -->
+    <string name="shop_sell_blocked_none">Немає що продавати.</string>
+    <string name="shop_sell_old_gear">Продати Старе Спорядження</string>
+    <string name="shop_equipped_label">(одягнено)</string>
     <string name="shop_item_locked">%1$s is locked. Long-press to unlock.</string> <!-- untranslated -->
     <string name="shop_item_lock_on">%1$s locked</string> <!-- untranslated -->
     <string name="shop_item_lock_off">%1$s unlocked</string> <!-- untranslated -->
@@ -744,7 +745,7 @@
     <string name="quest_legend_seasonal">Seasonal bounty</string> <!-- untranslated -->
     <string name="quest_legend_guild_daily">Guild daily</string> <!-- untranslated -->
     <string name="quest_legend_guild">Guild quest</string> <!-- untranslated -->
-    <string name="quest_legend_quest">Quest</string> <!-- untranslated -->
+    <string name="quest_legend_quest">Квест</string>
     <string name="quest_legend_slayer_target">Slayer Task</string> <!-- untranslated -->
     <string name="quest_legend_gold_dot">Timed quest is available.</string> <!-- untranslated -->
     <string name="quest_legend_notes">Dimmed icons can\'t be completed yet (missing level or materials). A small raised number means several quests of that type want the same thing.</string> <!-- untranslated -->
@@ -757,7 +758,7 @@
     <string name="shop_sell_prefix">Sell: %1$s</string> <!-- untranslated -->
     <!-- Translator note: %1$s = formatted coin amount -->
     <string name="shop_price_each_long">%1$s coins each</string> <!-- untranslated -->
-    <string name="shop_total_cost">Total cost</string> <!-- untranslated -->
+    <string name="shop_total_cost">Загальна вартість</string>
     <string name="shop_youll_receive">Ви отримаєте</string>
     <!-- Translator note: %1$s = formatted coin amount -->
     <string name="shop_total_amount">%1$s монет</string>
@@ -804,8 +805,8 @@
     <string name="quests_none_in_category">No quests in this category.</string> <!-- untranslated -->
 
     <!-- ===== CharacterSetupSheet ===== -->
-    <string name="character_create_title">Create Your Character</string> <!-- untranslated -->
-    <string name="character_edit_title">Edit Character</string> <!-- untranslated -->
+    <string name="character_create_title">Створити Свого Персонажа</string>
+    <string name="character_edit_title">Редагувати Персонажа</string>
     <string name="character_name_label">Ім\'я персонажу</string>
     <string name="character_name_too_long">Only the first %1$d characters will be used.</string> <!-- untranslated -->
     <string name="character_gender">Гендер</string>
@@ -841,7 +842,7 @@
     <string name="onboarding_welcome_desc">An idle RPG inspired by classic MMORPGs. Train skills, fight dungeons, and craft gear. All offline, no accounts, no ads.</string> <!-- untranslated -->
 
     <!-- Quantity picker quick buttons -->
-    <string name="qty_max">Max</string> <!-- untranslated -->
+    <string name="qty_max">Макс</string>
 
     <!-- ===== Inn / Worker ===== -->
     <string-array name="worker_names">
@@ -873,27 +874,27 @@
     </string-array> <!-- untranslated -->
     <string name="inn_title">Inn</string> <!-- untranslated -->
     <string name="inn_desc">Hire a worker to train skills for you, or buy food from the daily menu. Workers do not count toward your quests.</string> <!-- untranslated -->
-    <string name="inn_worker_already_hired">A worker is already hired.</string> <!-- untranslated -->
+    <string name="inn_worker_already_hired">Працівника вже найнято.</string>
     <string name="inn_not_enough_coins">Недостатньо монет.</string>
     <string name="inn_hire">Найняти</string>
     <string name="inn_worker_active">Worker hired and training</string> <!-- untranslated -->
     <string name="inn_hire_cost">%1$s монет</string>
     <string name="worker_long_laborer">Long Laborer</string> <!-- untranslated -->
-    <string name="worker_apprentice">Apprentice</string> <!-- untranslated -->
+    <string name="worker_apprentice">Учень</string>
     <string name="worker_journeyman">Journeyman</string> <!-- untranslated -->
-    <string name="worker_master">Master</string> <!-- untranslated -->
+    <string name="worker_master">Майстер</string>
     <string name="inn_long_laborer_desc">One job per hire, dismissed after collecting. 8h gathering, 0.5x efficiency, unlimited crafting qty. He\'s slow, but he\'ll do anything.</string> <!-- untranslated -->
     <string name="inn_apprentice_desc">One job per hire, dismissed after collecting. 8h gathering, 1x efficiency. Crafting, prayer, and runecrafting capped at 480 items per session.</string> <!-- untranslated -->
     <string name="inn_journeyman_desc">One job per hire, dismissed after collecting. 6h gathering, 1.5x efficiency. Crafting, prayer, and runecrafting capped at 540 items per session.</string> <!-- untranslated -->
     <string name="inn_master_desc">One job per hire, dismissed after collecting. 4h gathering, 2.5x efficiency. Crafting, prayer, and runecrafting capped at 600 items per session.</string> <!-- untranslated -->
     <string name="inn_gathering_note">Gathering: session hours x efficiency multiplier applied to loot and XP</string> <!-- untranslated -->
     <string name="inn_crafting_note">Crafting/prayer/runecrafting: quantity capped per tier; Long Laborer has no cap</string> <!-- untranslated -->
-    <string name="worker_skills_title">Worker: %1$s</string> <!-- untranslated -->
+    <string name="worker_skills_title">Працівник: %1$s</string>
     <string name="worker_session_active">Worker Session Active</string> <!-- untranslated -->
     <string name="worker_session_complete">Worker Session Complete</string> <!-- untranslated -->
     <string name="worker_manage_from_home">Collect from the Home screen</string> <!-- untranslated -->
     <string name="worker_session_assigned">Assigned: %1$s %2$s</string> <!-- untranslated -->
-    <string name="worker_card_title">Worker</string> <!-- untranslated -->
+    <string name="worker_card_title">Працівник</string>
     <string name="worker_idle">Worker is idle — queued sessions start automatically</string> <!-- untranslated -->
     <string name="worker_collect_btn">Collect Worker Session</string> <!-- untranslated -->
     <string name="worker_dismiss_btn">Dismiss Worker</string> <!-- untranslated -->
@@ -935,20 +936,20 @@
     <string name="achievement_all_99_desc">Max all skills to level 99</string> <!-- untranslated -->
 
     <string name="achievement_combat_10_name">Боєць</string>
-    <string name="achievement_combat_10_desc">Reach combat level 10</string> <!-- untranslated -->
+    <string name="achievement_combat_10_desc">Досягти бойового рівня 10</string>
     <string name="achievement_combat_30_name">Воїн</string>
-    <string name="achievement_combat_30_desc">Reach combat level 30</string> <!-- untranslated -->
+    <string name="achievement_combat_30_desc">Досягти бойового рівня 30</string>
     <string name="achievement_combat_50_name">Чемпіон</string>
-    <string name="achievement_combat_50_desc">Reach combat level 50</string> <!-- untranslated -->
+    <string name="achievement_combat_50_desc">Досягти бойового рівня 50</string>
     <string name="achievement_combat_75_name">Еліта</string>
-    <string name="achievement_combat_75_desc">Reach combat level 75</string> <!-- untranslated -->
+    <string name="achievement_combat_75_desc">Досягти бойового рівня 75</string>
     <string name="achievement_combat_99_name">Герой</string>
-    <string name="achievement_combat_99_desc">Reach combat level 99</string> <!-- untranslated -->
+    <string name="achievement_combat_99_desc">Досягти бойового рівня 99</string>
     <string name="achievement_combat_113_name">Max Combat</string> <!-- untranslated -->
     <string name="achievement_combat_113_desc">Reach the maximum combat level of 113</string> <!-- untranslated -->
 
     <string name="achievement_quest_1_name">Quester</string> <!-- untranslated -->
-    <string name="achievement_quest_1_desc">Complete 1 quest</string> <!-- untranslated -->
+    <string name="achievement_quest_1_desc">Завершити 1 квест</string>
     <string name="achievement_quest_5_name">Dedicated</string> <!-- untranslated -->
     <string name="achievement_quest_5_desc">Виконати 5 квестів</string>
     <string name="achievement_quest_25_name">Quest Hound</string> <!-- untranslated -->
@@ -958,18 +959,18 @@
     <string name="achievement_quest_all_name">Quest Champion</string> <!-- untranslated -->
     <string name="achievement_quest_all_desc">Виконати всі квести</string>
 
-    <string name="achievement_pet_first_name">Animal Friend</string> <!-- untranslated -->
+    <string name="achievement_pet_first_name">Друг Тварин</string>
     <string name="achievement_pet_first_desc">Collect your first pet</string> <!-- untranslated -->
     <string name="achievement_pet_all_name">Menagerie</string> <!-- untranslated -->
     <string name="achievement_pet_all_desc">Collect all pets</string> <!-- untranslated -->
 
     <!-- ===== Quest display names (override toTitleCase fallback) ===== -->
-    <string name="quest_kbd_slayer_1_name">King Black Dragon Slayer I</string> <!-- untranslated -->
-    <string name="quest_kbd_slayer_2_name">King Black Dragon Slayer II</string> <!-- untranslated -->
-    <string name="quest_kbd_slayer_3_name">King Black Dragon Slayer III</string> <!-- untranslated -->
+    <string name="quest_kbd_slayer_1_name">Вбивця Королівських Чорних Драконів I</string>
+    <string name="quest_kbd_slayer_2_name">Вбивця Королівських Чорних Драконів II</string>
+    <string name="quest_kbd_slayer_3_name">Вбивця Королівських Чорних Драконів III</string>
     <string name="inn_daily_resets">Refreshes daily at %1$s</string> <!-- untranslated -->
     <string name="inn_food_heal">+%1$d HP</string> <!-- untranslated -->
-    <string name="inn_food_purchased">Food purchased.</string> <!-- untranslated -->
+    <string name="inn_food_purchased">Їжі придбано.</string>
     <string name="inn_buy_qty">Кількість</string>
     <string name="inn_buy_total">Всього: %1$s</string>
     <string name="inn_card_desc">Hire workers and stock food</string> <!-- untranslated -->
@@ -979,10 +980,10 @@
     <string name="worker_skills_title_nav">Worker Skills</string> <!-- untranslated -->
 
     <!-- Guild Hall -->
-    <string name="guild_hall_title">Guild Hall</string> <!-- untranslated -->
-    <string name="guild_hall_desc">Join guilds and complete daily requests to rank up</string> <!-- untranslated -->
+    <string name="guild_hall_title">Зал Гільдій</string>
+    <string name="guild_hall_desc">Доєднайтесь до гільдії та виконайте щоденні квести для підняття рівнів</string>
     <string name="guild_hall_intro">Guilds reward you for activities you already do. Complete quests and daily requests to earn cross-skill materials, coins, and XP, so specialists can still access resources from skills they don\'t train.</string> <!-- untranslated -->
-    <string name="guild_level_label">Level %1$d</string> <!-- untranslated -->
+    <string name="guild_level_label">Рівень %1$d</string>
     <string name="guild_level_max">Рівень 10 (Макс)</string>
     <string name="guild_tab_quests">Квести</string>
     <string name="guild_tab_dailies">Щоденні квести</string>
@@ -1008,10 +1009,10 @@
     <string name="guild_name_mining">Гільдія Шахтарів</string>
     <string name="guild_name_fishing">Гільдія Рибалок</string>
     <string name="guild_name_woodcutting">Гільдія Лісорубів</string>
-    <string name="guild_name_farming">Farming Guild</string> <!-- untranslated -->
+    <string name="guild_name_farming">Гільдія Фермерів</string>
     <string name="guild_name_firemaking">Firemakers Guild</string> <!-- untranslated -->
     <string name="guild_name_agility">Agility Guild</string> <!-- untranslated -->
-    <string name="guild_name_smithing">Smithing Guild</string> <!-- untranslated -->
+    <string name="guild_name_smithing">Гільдія Ковалів</string>
     <string name="guild_name_cooking">Гільдія Кухарів</string>
     <string name="guild_name_fletching">Fletchers Guild</string> <!-- untranslated -->
     <string name="guild_name_crafting">Crafting Guild</string> <!-- untranslated -->
@@ -1022,9 +1023,9 @@
     <string name="guild_name_mages">Гільдія Магів</string>
     <string name="guild_name_prayer">Prayer Guild</string> <!-- untranslated -->
     <string name="guild_name_thieving">Thieves Guild</string> <!-- untranslated -->
-    <string name="guild_name_mercantile">Merchants Guild</string> <!-- untranslated -->
-    <string name="guild_name_construction">Builders Guild</string> <!-- untranslated -->
-    <string name="guild_name_slayer">Slayers Guild</string> <!-- untranslated -->
+    <string name="guild_name_mercantile">Гільдія Торговців</string>
+    <string name="guild_name_construction">Гільдія Будівельників</string>
+    <string name="guild_name_slayer">Гільдія Вбивць</string>
     <string name="guild_quest_desc_slayer_task">Complete %1$d slayer tasks for the %2$s.</string> <!-- untranslated -->
     <string name="guild_quest_desc_slayer_kill">Defeat %1$d enemies while on a slayer task.</string> <!-- untranslated -->
 
@@ -1034,46 +1035,46 @@
     <string name="mercantile_routes_label">Trade Routes</string> <!-- untranslated -->
     <string name="mercantile_level_label">Level %1$d Mercantile</string> <!-- untranslated -->
     <string name="mercantile_xp_label">XP: %1$s</string> <!-- untranslated -->
-    <string name="mercantile_coins_label">Coins: %1$s</string> <!-- untranslated -->
+    <string name="mercantile_coins_label">Монет: %1$s</string>
     <string name="mercantile_perks_title">Perks</string> <!-- untranslated -->
     <string name="mercantile_perk_trading_locked">Shop trading: cheaper buying and better sell prices from level %1$d.</string> <!-- untranslated -->
     <string name="mercantile_perk_trading">Shop trading: buy prices -%1$d%%, sell prices +%2$d%%.</string> <!-- untranslated -->
     <string name="mercantile_perk_trading_next">Next boost at level %1$d.</string> <!-- untranslated -->
     <string name="mercantile_perk_guild">Merchant\'s Guild: exclusive shop goods unlock from level %1$d.</string> <!-- untranslated -->
-    <string name="mercantile_cost_label">Cost: %1$s</string> <!-- untranslated -->
+    <string name="mercantile_cost_label">Вартість: %1$s</string>
     <string name="mercantile_return_range">Returns: %1$s – %2$s</string> <!-- untranslated -->
     <string name="mercantile_dispatch_label">Dispatch</string> <!-- untranslated -->
-    <string name="mercantile_queue_label">Add to Queue</string> <!-- untranslated -->
+    <string name="mercantile_queue_label">Додати в Чергу</string>
 
     <!-- Church -->
-    <string name="church_title">Church</string> <!-- untranslated -->
-    <string name="church_desc">Blessings for XP, defense, and coins</string> <!-- untranslated -->
-    <string name="church_no_active_blessing">No active blessing — visit the Church to pray.</string> <!-- untranslated -->
-    <string name="church_active_label">Active Blessing</string> <!-- untranslated -->
+    <string name="church_title">Церква</string>
+    <string name="church_desc">Благословіння для ХР, захисту та монет</string>
+    <string name="church_no_active_blessing">Немає активних благословінь - відвідайте Церкву, щоб помолитись.</string>
+    <string name="church_active_label">Активне благословіння</string>
     <string name="church_expires_in">Expires in %1$s</string> <!-- untranslated -->
     <string name="church_blessing_active_fmt">%1$s • %2$s left</string> <!-- untranslated -->
-    <string name="church_section_xp">XP Blessings</string> <!-- untranslated -->
-    <string name="church_section_defense">Defense Blessings</string> <!-- untranslated -->
-    <string name="church_section_coins">Coin Blessings</string> <!-- untranslated -->
+    <string name="church_section_xp">XP Благословіння</string>
+    <string name="church_section_defense">Благословіння Захисту</string>
+    <string name="church_section_coins">Благословіння Монет</string>
     <string name="church_locked_level">Requires Prayer level %1$d</string> <!-- untranslated -->
-    <string name="church_active_chip">Active</string> <!-- untranslated -->
-    <string name="church_activate">Activate</string> <!-- untranslated -->
-    <string name="church_blessing_bonus">+%1$s from blessing</string> <!-- untranslated -->
+    <string name="church_active_chip">Активно</string>
+    <string name="church_activate">Активувати</string>
+    <string name="church_blessing_bonus">+%1$s з благословіння</string>
     <!-- Golden Goose pet coin share, split from the blessing line (issue #1941). Pending Weblate translation. -->
     <string name="pet_coin_bonus">+%1$s from pet</string> <!-- untranslated -->
-    <string name="church_blessing_suffix">from blessing</string> <!-- untranslated -->
+    <string name="church_blessing_suffix">з благословіння</string>
     <string name="church_effect_xp">×%1$.2f XP for %2$d hours</string> <!-- untranslated -->
     <string name="church_effect_def">+%1$d Defense for %2$d hours</string> <!-- untranslated -->
     <string name="church_effect_coins">+%1$d%% coin drops for %2$d hours</string> <!-- untranslated -->
     <string name="church_cost_bones">Costs %1$d bones</string> <!-- untranslated -->
-    <string name="church_confirm_title">Activate Blessing?</string> <!-- untranslated -->
+    <string name="church_confirm_title">Активувати Благословіння?</string>
     <string name="church_bones_available">You have %1$d bones on hand — worth %2$d toward blessings (bigger bones count for more)</string> <!-- untranslated -->
-    <string name="church_not_enough_bones">Not enough bones (need %1$d)</string> <!-- untranslated -->
-    <string name="church_already_active">A blessing is already active</string> <!-- untranslated -->
-    <string name="church_blessing_activated">Blessing activated!</string> <!-- untranslated -->
-    <string name="church_blessing_extended">Blessing extended!</string> <!-- untranslated -->
-    <string name="church_confirm_deactivate_title">Deactivate Blessing?</string> <!-- untranslated -->
-    <string name="church_confirm_deactivate_body">Are you sure you want to deactivate your active blessing? You will not get your bones back.</string> <!-- untranslated -->
+    <string name="church_not_enough_bones">Недостатньо кісток (необхідно %1$d)</string>
+    <string name="church_already_active">Благословіння вже активне</string>
+    <string name="church_blessing_activated">Благословіння активоване!</string>
+    <string name="church_blessing_extended">Благословіння продовжене!</string>
+    <string name="church_confirm_deactivate_title">Вимкнути Благословіння?</string>
+    <string name="church_confirm_deactivate_body">Ви впевнені, що хочете вимкнути Ваше активне благословіння? Ви не отримаєте ваші кістки назад.</string>
 
     <!-- Blessing names -->
     <string name="blessing_blessed_focus_name">Blessed Focus</string> <!-- untranslated -->
@@ -1098,19 +1099,19 @@
     <string name="blessing_diamond_skin_ii_name">Diamond Skin II</string> <!-- untranslated -->
     <string name="blessing_fortune_v_name">Fortune V</string> <!-- untranslated -->
     <string name="blessing_divine_grace_name">Divine Grace</string> <!-- untranslated -->
-    <string name="blessing_holy_shield_name">Holy Shield</string> <!-- untranslated -->
+    <string name="blessing_holy_shield_name">Святий Щит</string>
     <string name="blessing_abundance_name">Abundance</string> <!-- untranslated -->
     <string name="blessing_divine_grace_ii_name">Divine Grace II</string> <!-- untranslated -->
-    <string name="blessing_holy_shield_ii_name">Holy Shield II</string> <!-- untranslated -->
+    <string name="blessing_holy_shield_ii_name">Святий Щит II</string>
     <string name="blessing_abundance_ii_name">Abundance II</string> <!-- untranslated -->
     <string name="blessing_sacred_grace_name">Sacred Grace</string> <!-- untranslated -->
     <string name="blessing_aegis_name">Aegis</string> <!-- untranslated -->
     <string name="blessing_abundance_iii_name">Abundance III</string> <!-- untranslated -->
 
     <!-- Skilling dungeon names and descriptions -->
-    <string name="skilling_dungeon_copper_caverns_name">Copper Caverns</string> <!-- untranslated -->
+    <string name="skilling_dungeon_copper_caverns_name">Мідні Печери</string>
     <string name="skilling_dungeon_copper_caverns_desc">A long-abandoned mine beneath the foothills. Its copper veins still glitter in the dark.</string> <!-- untranslated -->
-    <string name="skilling_dungeon_dwarven_depths_name">Dwarven Depths</string> <!-- untranslated -->
+    <string name="skilling_dungeon_dwarven_depths_name">Дварфійські глибини</string>
     <string name="skilling_dungeon_dwarven_depths_desc">The deepest level of an ancient dwarven excavation. Rich veins of rare metal hide behind the bones of its builders.</string> <!-- untranslated -->
     <string name="skilling_dungeon_whispering_grove_name">Whispering Grove</string> <!-- untranslated -->
     <string name="skilling_dungeon_whispering_grove_desc">A primeval forest where the trees have grown for thousands of years undisturbed. Something speaks between the branches.</string> <!-- untranslated -->
@@ -1130,18 +1131,18 @@
     <string name="skilling_dungeon_shadow_vault_desc">A hidden vault beneath the Rogue Sanctum where the guild\'s most valuable stolen goods are kept.</string> <!-- untranslated -->
 
     <!-- Expeditions -->
-    <string name="nav_expeditions">Expeditions</string> <!-- untranslated -->
-    <string name="expeditions_title">Expeditions</string> <!-- untranslated -->
-    <string name="expedition_explore_button">Explore</string> <!-- untranslated -->
-    <string name="expedition_dungeon_unlocked">Combat dungeon unlocked!</string> <!-- untranslated -->
+    <string name="nav_expeditions">Експедиції</string>
+    <string name="expeditions_title">Експедиції</string>
+    <string name="expedition_explore_button">Дослідити</string>
+    <string name="expedition_dungeon_unlocked">Бойове підземелля розблоковано!</string>
     <string name="expedition_discover_hint">Discover via Expeditions</string> <!-- untranslated -->
-    <string name="expedition_loading">Loading…</string> <!-- untranslated -->
+    <string name="expedition_loading">Завантаження…</string>
     <string name="expedition_lore_notes">%1$d / %2$d lore notes</string> <!-- untranslated -->
     <string name="expedition_lock_level">Requires %1$s level %2$d</string> <!-- untranslated -->
     <string name="expedition_lock_notes">Find all notes in %1$s to unlock</string> <!-- untranslated -->
     <string name="expedition_started">%1$s started.</string> <!-- untranslated -->
     <string name="expedition_lock_prerequisite">Complete a prerequisite to unlock</string> <!-- untranslated -->
-    <string name="label_notes">Notes</string> <!-- untranslated -->
+    <string name="label_notes">Нотатки</string>
 
     <!-- Slayer -->
     <string name="skill_slayer_name">Slayer</string> <!-- untranslated -->
@@ -1150,9 +1151,9 @@
     <string name="builder_card_desc">Upgrade the Inn, Guild Hall, and Church</string> <!-- untranslated -->
 
     <!-- Player housing -->
-    <string name="house_title">My House</string> <!-- untranslated -->
-    <string name="house_edit">Edit</string> <!-- untranslated -->
-    <string name="house_done">Done</string> <!-- untranslated -->
+    <string name="house_title">Мій Дім</string>
+    <string name="house_edit">Редагувати</string>
+    <string name="house_done">Вмконано</string>
     <string name="house_share">Share a picture of your house</string> <!-- untranslated -->
     <string name="house_rooms_owned">Rooms: %1$d</string> <!-- untranslated -->
     <string name="house_construction_level">Construction level %1$d</string> <!-- untranslated -->
@@ -1180,9 +1181,9 @@
     <string name="house_discard_confirm_message">All unpurchased changes will be lost.</string> <!-- untranslated -->
     <string name="house_blueprints">Blueprints</string> <!-- untranslated -->
     <string name="house_blueprint_slot_empty">Empty slot</string> <!-- untranslated -->
-    <string name="house_blueprint_save">Save</string> <!-- untranslated -->
-    <string name="house_blueprint_load">Load</string> <!-- untranslated -->
-    <string name="house_blueprint_delete">Delete</string> <!-- untranslated -->
+    <string name="house_blueprint_save">Зберегти</string>
+    <string name="house_blueprint_load">Завантажити</string>
+    <string name="house_blueprint_delete">Видалити</string>
     <string name="house_blueprint_name_hint">Blueprint name</string> <!-- untranslated -->
     <string name="house_blueprint_saved">Blueprint saved.</string> <!-- untranslated -->
     <string name="house_blueprint_loaded">Blueprint loaded into the editor.</string> <!-- untranslated -->
@@ -1344,19 +1345,19 @@
     <string name="house_item_shield_kite">Kite Shield Display</string> <!-- untranslated -->
     <string name="house_item_swords_crossed">Crossed Swords</string> <!-- untranslated -->
     <string name="house_item_lamp">Wall Lantern</string> <!-- untranslated -->
-    <string name="slayer_title">Slayer Master</string> <!-- untranslated -->
-    <string name="slayer_card_desc">Tasks and rewards for slayers</string> <!-- untranslated -->
+    <string name="slayer_title">Майстер Вбивця</string>
+    <string name="slayer_card_desc">Задачі та нагороди від вбивць</string>
     <string name="slayer_desc">Complete tasks to earn Slayer XP and points. Spend points in the shop for exclusive gear.</string> <!-- untranslated -->
-    <string name="slayer_level_label">Level %1$d</string> <!-- untranslated -->
+    <string name="slayer_level_label">Рівень %1$d</string>
     <string name="slayer_xp_label">%1$s XP</string> <!-- untranslated -->
     <string name="slayer_points">%1$d pts</string> <!-- untranslated -->
-    <string name="slayer_active_task">Active Task</string> <!-- untranslated -->
-    <string name="slayer_kills_remaining">%1$d / %2$d kills</string> <!-- untranslated -->
-    <string name="slayer_get_task">Get New Task</string> <!-- untranslated -->
-    <string name="slayer_skip_task">Skip (30 pts)</string> <!-- untranslated -->
+    <string name="slayer_active_task">Активне Завдання</string>
+    <string name="slayer_kills_remaining">%1$d / %2$d вбивств</string>
+    <string name="slayer_get_task">Отримати Нове Завдання</string>
+    <string name="slayer_skip_task">Пропустити (30 очок)</string>
     <string name="slayer_no_task">No active task. Tap Get New Task.</string> <!-- untranslated -->
     <string name="slayer_task_stuck">This enemy is only found in an Expeditions dungeon you haven\'t discovered yet. Reroll for free.</string> <!-- untranslated -->
-    <string name="slayer_reroll_free">Reroll (free)</string> <!-- untranslated -->
+    <string name="slayer_reroll_free">Змінити (безкоштовно)</string>
     <string name="slayer_no_eligible_tasks">No eligible tasks at your Slayer level.</string> <!-- untranslated -->
     <string name="slayer_task_complete">Task complete! Visit the Slayer Master for a new one.</string> <!-- untranslated -->
     <string name="slayer_xp_per_kill">%1$d XP/kill</string> <!-- untranslated -->
@@ -1364,8 +1365,8 @@
     <string name="slayer_shop_title">Slayer Shop</string> <!-- untranslated -->
     <string name="slayer_shop_cost">%1$d pts</string> <!-- untranslated -->
     <string name="slayer_not_enough_points">Not enough Slayer points.</string> <!-- untranslated -->
-    <string name="slayer_already_owned">Already owned.</string> <!-- untranslated -->
-    <string name="slayer_purchased">Added to inventory.</string> <!-- untranslated -->
+    <string name="slayer_already_owned">Вже у володінні.</string>
+    <string name="slayer_purchased">Додано в інвентар.</string>
     <string name="slayer_owned">Owned</string> <!-- untranslated -->
     <string name="slayer_lamp_purchased">+%1$s XP added to %2$s!</string> <!-- untranslated -->
     <string name="slayer_lamp_pick_skill">Choose a skill</string> <!-- untranslated -->
@@ -1379,15 +1380,15 @@
     <string name="slayer_lamp_large_desc">+50,000 XP to any skill</string> <!-- untranslated -->
     <string name="slayer_found_in">Found in: %1$s</string> <!-- untranslated -->
     <string name="slayer_requires">Requires: %1$s</string> <!-- untranslated -->
-    <string name="slayer_add_dungeon_to_queue">Add Dungeon to Queue</string> <!-- untranslated -->
-    <string name="slayer_add_all_dungeons_to_queue">Add All Dungeons to Queue</string> <!-- untranslated -->
-    <string name="slayer_queue_added">Added to queue: %1$s.</string> <!-- untranslated -->
-    <string name="slayer_queue_full">Queue is full.</string> <!-- untranslated -->
+    <string name="slayer_add_dungeon_to_queue">Додати Підземелля до Черги</string>
+    <string name="slayer_add_all_dungeons_to_queue">Додати Всі Підземелля до Черги</string>
+    <string name="slayer_queue_added">Додано до черги: %1$s.</string>
+    <string name="slayer_queue_full">Черга заповнена.</string>
     <string name="slayer_queue_added_many">Added %1$d dungeons to queue.</string> <!-- untranslated -->
     <string name="slayer_queue_added_partial">Added %1$d of %2$d dungeons to queue.</string> <!-- untranslated -->
     <string name="slayer_foretell_title">Foretell Future Tasks</string> <!-- untranslated -->
     <string name="slayer_foretell_desc">Pre-assign upcoming Slayer tasks by paying bones. They are assigned automatically when your current task is completed.</string> <!-- untranslated -->
-    <string name="slayer_foretell_queue_empty">No tasks queued.</string> <!-- untranslated -->
+    <string name="slayer_foretell_queue_empty">Відсутні задачі в черзі.</string>
     <string name="slayer_foretell_queue_btn">+ Queue</string> <!-- untranslated -->
     <string name="slayer_foretell_queue_full">Foretell queue is full (%1$d/%1$d).</string> <!-- untranslated -->
     <string name="slayer_foretell_not_enough_bones">Not enough bones (cost: %1$d bones).</string> <!-- untranslated -->
@@ -1397,7 +1398,7 @@
 
     <!-- Prestige system -->
     <string name="prestige">Prestige</string> <!-- untranslated -->
-    <string name="prestige_skill_tree">Skill Tree</string> <!-- untranslated -->
+    <string name="prestige_skill_tree">Дерево Навичок</string>
     <string name="prestige_max">Max Prestige</string> <!-- untranslated -->
     <string name="prestige_confirm_title" formatted="false">Prestige %s?</string> <!-- untranslated -->
     <string name="prestige_confirm_message_xp">Your %1$s level will reset to 1, but you\'ll earn a permanent +%2$d%% XP bonus for this skill.</string> <!-- untranslated -->
@@ -1424,33 +1425,33 @@
     <string name="shop_cat_logs_and_wood">Logs &amp; Wood</string> <!-- untranslated -->
     <string name="shop_cat_seeds_and_farming">Seeds &amp; Farming</string> <!-- untranslated -->
     <string name="shop_cat_merchants_guild">Merchant\'s Guild</string> <!-- untranslated -->
-    <string name="shop_cat_equipment">Equipment</string> <!-- untranslated -->
-    <string name="shop_cat_special">Special</string> <!-- untranslated -->
-    <string name="shop_cat_weapons">Weapons</string> <!-- untranslated -->
-    <string name="shop_cat_armor">Armor</string> <!-- untranslated -->
-    <string name="shop_cat_tools">Tools</string> <!-- untranslated -->
-    <string name="shop_cat_food">Food</string> <!-- untranslated -->
-    <string name="shop_cat_materials">Materials</string> <!-- untranslated -->
-    <string name="shop_cat_misc">Misc</string> <!-- untranslated -->
+    <string name="shop_cat_equipment">Знаряддя</string>
+    <string name="shop_cat_special">Особливе</string>
+    <string name="shop_cat_weapons">Зброя</string>
+    <string name="shop_cat_armor">Броня</string>
+    <string name="shop_cat_tools">Інструменти</string>
+    <string name="shop_cat_food">Їжа</string>
+    <string name="shop_cat_materials">Матеріали</string>
+    <string name="shop_cat_misc">Інше</string>
     <string name="shop_cat_capes">Capes</string> <!-- untranslated -->
 
     <string name="crafting_per_craft">×%1$d per craft</string> <!-- untranslated -->
 
     <!-- Skills screen localisation -->
     <string name="farming_ready_in">Ready in %1$s</string> <!-- untranslated -->
-    <string name="trade_route_local_market_name">Local Market</string> <!-- untranslated -->
-    <string name="trade_route_river_trading_post_name">River Trading Post</string> <!-- untranslated -->
-    <string name="trade_route_eastern_caravan_name">Eastern Caravan</string> <!-- untranslated -->
+    <string name="trade_route_local_market_name">Місцевий Ринок</string>
+    <string name="trade_route_river_trading_post_name">Річковий Торговий Пост</string>
+    <string name="trade_route_eastern_caravan_name">Східний Караван</string>
     <string name="trade_route_grand_exchange_name">Grand Exchange</string> <!-- untranslated -->
     <string name="trade_route_merchants_quarter_name">Merchant\'s Quarter</string> <!-- untranslated -->
-    <string name="trade_route_northern_ports_name">Northern Ports</string> <!-- untranslated -->
+    <string name="trade_route_northern_ports_name">Північні Порти</string>
     <string name="trade_route_local_market_desc">Trade common goods at the local market. Returns are modest but variable.</string> <!-- untranslated -->
     <string name="trade_route_river_trading_post_desc">Move goods along the river trade route. Profits are unpredictable but often worthwhile.</string> <!-- untranslated -->
     <string name="trade_route_eastern_caravan_desc">Join a merchant caravan heading east. The long journey pays well when the deal goes through.</string> <!-- untranslated -->
     <string name="trade_route_grand_exchange_desc">Trade at the legendary Grand Exchange where fortunes are made and lost.</string> <!-- untranslated -->
     <string name="trade_route_merchants_quarter_desc">Trade rare commodities in the prestigious merchant district.</string> <!-- untranslated -->
     <string name="trade_route_northern_ports_desc">Sail precious cargo to the northern port cities. High risk, high reward.</string> <!-- untranslated -->
-    <string name="crafting_cat_bar">Bar</string> <!-- untranslated -->
+    <string name="crafting_cat_bar">Бар</string>
     <string name="crafting_cat_brew">Brew</string> <!-- untranslated -->
     <string name="crafting_cat_component">Component</string> <!-- untranslated -->
     <string name="crafting_cat_tool">Tool</string> <!-- untranslated -->
@@ -1469,26 +1470,26 @@
 
     <!-- Crafting tier filter chips -->
     <string name="crafting_tier_adamantite">Adamantite</string> <!-- untranslated -->
-    <string name="crafting_tier_bronze">Bronze</string> <!-- untranslated -->
-    <string name="crafting_tier_gold">Gold</string> <!-- untranslated -->
-    <string name="crafting_tier_iron">Iron</string> <!-- untranslated -->
-    <string name="crafting_tier_magic">Magic</string> <!-- untranslated -->
-    <string name="crafting_tier_maple">Maple</string> <!-- untranslated -->
+    <string name="crafting_tier_bronze">Бронза</string>
+    <string name="crafting_tier_gold">Золото</string>
+    <string name="crafting_tier_iron">Залізо</string>
+    <string name="crafting_tier_magic">Магічне</string>
+    <string name="crafting_tier_maple">Клен</string>
     <string name="crafting_tier_mithril">Mithril</string> <!-- untranslated -->
     <string name="crafting_tier_oak">Oak</string> <!-- untranslated -->
     <string name="crafting_tier_plank">Plank</string> <!-- untranslated -->
-    <string name="crafting_tier_platinum">Platinum</string> <!-- untranslated -->
-    <string name="crafting_tier_redwood">Redwood</string> <!-- untranslated -->
+    <string name="crafting_tier_platinum">Платина</string>
+    <string name="crafting_tier_redwood">Червоне дерево</string>
     <string name="crafting_tier_runite">Runite</string> <!-- untranslated -->
-    <string name="crafting_tier_silver">Silver</string> <!-- untranslated -->
-    <string name="crafting_tier_steel">Steel</string> <!-- untranslated -->
-    <string name="crafting_tier_stone">Stone</string> <!-- untranslated -->
+    <string name="crafting_tier_silver">Срібло</string>
+    <string name="crafting_tier_steel">Сталь</string>
+    <string name="crafting_tier_stone">Камінь</string>
     <string name="crafting_tier_willow">Willow</string> <!-- untranslated -->
-    <string name="crafting_tier_yew">Yew</string> <!-- untranslated -->
+    <string name="crafting_tier_yew">Тиса</string>
 
     <!-- Bone Altar -->
-    <string name="bone_altar_title">Bone Altar</string> <!-- untranslated -->
-    <string name="bone_altar_open">Use Altar</string> <!-- untranslated -->
+    <string name="bone_altar_title">Кістяний Алтар</string>
+    <string name="bone_altar_open">Задіяти Алтар</string>
     <string name="bone_altar_select_prompt">Select a bone to bury at the altar</string> <!-- untranslated -->
     <string name="bone_altar_tap">Tap to Bury</string> <!-- untranslated -->
     <string name="bone_altar_change_bone">Change</string> <!-- untranslated -->
@@ -1496,7 +1497,7 @@
     <string name="bone_altar_bonus_active" formatted="false">+50% XP bonus!</string> <!-- untranslated -->
     <string name="bone_altar_session_xp" formatted="false">+%s XP this session</string> <!-- untranslated -->
     <string name="bone_altar_buried_count" formatted="false">%d buried</string> <!-- untranslated -->
-    <string name="bone_altar_no_bones">No bones in inventory</string> <!-- untranslated -->
+    <string name="bone_altar_no_bones">Немає кісток в інвентарі</string>
     <string name="bone_altar_cape_awarded">Prayer cape earned!</string> <!-- untranslated -->
 
     <!-- Firemaking rework + ash catalyst + fertilizer -->
@@ -1519,7 +1520,7 @@
 
     <!-- Thieving skill -->
     <string name="skill_thieving_name">Thieving</string> <!-- untranslated -->
-    <string name="skill_thieving_desc">Pickpocket NPCs each session. Success chance depends on your level vs the target. Failed attempts stun you for a frame. Higher tiers drop rare items and large coin purses.</string> <!-- untranslated -->
+    <string name="skill_thieving_desc">Pickpocket NPCs each session. Success chance depends on your level vs the target. Failed attempts earn nothing that minute. Better lockpicks raise both success chance and XP. Higher tiers drop rare items and large coin purses.</string> <!-- untranslated -->
     <string name="thieving_npc_detail">Lv. %1$d • %2$d XP • %3$d%% success</string> <!-- untranslated -->
     <string name="thieving_npc_coins">%1$d–%2$d coins per success</string> <!-- untranslated -->
 
@@ -1538,20 +1539,20 @@
     <!-- Town building upgrade UI -->
     <string name="town_upgrade_section_title">Town Building</string> <!-- untranslated -->
     <string name="town_building_inn_name">Inn</string> <!-- untranslated -->
-    <string name="town_building_guild_hall_name">Guild Hall</string> <!-- untranslated -->
-    <string name="town_building_church_name">Church</string> <!-- untranslated -->
+    <string name="town_building_guild_hall_name">Зал Гільдій</string>
+    <string name="town_building_church_name">Церква</string>
     <string name="town_building_current_tier">Tier %1$d / %2$d</string> <!-- untranslated -->
     <string name="town_building_maxed_label">Fully Upgraded</string> <!-- untranslated -->
     <string name="town_upgrade_next_label">Next Upgrade</string> <!-- untranslated -->
     <string name="town_upgrade_constr_req">Construction Lv. %1$d required</string> <!-- untranslated -->
-    <string name="town_upgrade_cost">Cost: %1$s coins</string> <!-- untranslated -->
+    <string name="town_upgrade_cost">Вартість: %1$s монет</string>
     <string name="town_builder_discount">Builder\'s discount: %1$d%% off</string> <!-- untranslated -->
-    <string name="town_upgrade_materials_header">Materials:</string> <!-- untranslated -->
-    <string name="town_upgrade_btn">Upgrade</string> <!-- untranslated -->
-    <string name="town_upgrade_success">Building upgraded!</string> <!-- untranslated -->
+    <string name="town_upgrade_materials_header">Матеріали:</string>
+    <string name="town_upgrade_btn">Покращити</string>
+    <string name="town_upgrade_success">Будівля покращена!</string>
     <string name="town_upgrade_fail_level">Need Construction Lv. %1$d</string> <!-- untranslated -->
     <string name="town_upgrade_fail_coins">Недостатньо монет</string>
-    <string name="town_upgrade_fail_mats">Missing materials</string> <!-- untranslated -->
+    <string name="town_upgrade_fail_mats">Відсутні матеріали</string>
     <string name="town_inn_active_bonus">+%1$d%% Worker XP per session</string> <!-- untranslated -->
     <string name="town_inn_no_bonus">Upgrade to grant workers an XP bonus</string> <!-- untranslated -->
     <string name="town_guild_active_bonus">-%1$d%% guild quest requirements</string> <!-- untranslated -->
@@ -1563,7 +1564,7 @@
     <string name="town_fairgrounds_t1_bonus" formatted="false">Unlocks Pick-a-Cup, cooldowns reduced to 7.5 minutes, +5% idle ticket chance</string> <!-- untranslated -->
     <string name="town_fairgrounds_t2_bonus" formatted="false">Unlocks Higher or Lower, +10% idle ticket chance</string> <!-- untranslated -->
     <string name="town_fairgrounds_t3_bonus" formatted="false">Cooldowns reduced to 5 minutes, +15% idle ticket chance</string> <!-- untranslated -->
-    <string name="town_building_garden_name">Garden</string> <!-- untranslated -->
+    <string name="town_building_garden_name">Сад</string>
     <plurals name="town_garden_bonus">
         <item quantity="zero">No extra farm plots yet</item>
         <item quantity="one">+%1$d extra farm plot</item>
@@ -1762,14 +1763,14 @@
     <string name="carnival_prize_xp_lamp_large_desc">Grants 50,000 XP to a chosen skill.</string> <!-- untranslated -->
     <string name="carnival_ticket_balance">Tickets: %1$d</string> <!-- untranslated -->
     <string name="carnival_idle_tab">Idle Games</string> <!-- untranslated -->
-    <string name="carnival_active_tab">Active Games</string> <!-- untranslated -->
-    <string name="carnival_shop_tab">Prize Shop</string> <!-- untranslated -->
+    <string name="carnival_active_tab">Активні Ігри</string>
+    <string name="carnival_shop_tab">Магазин Призів</string>
     <string name="carnival_idle_hint">Queue a session to earn tickets. A higher relevant skill level means more tickets per session.</string> <!-- untranslated -->
     <string name="carnival_archery_range">Archery Range</string> <!-- untranslated -->
     <string name="carnival_idle_desc_archery">Shoot at moving targets. Ranged level boosts ticket yield.</string> <!-- untranslated -->
     <string name="carnival_strongman_competition">Strongman Competition</string> <!-- untranslated -->
     <string name="carnival_idle_desc_strongman">Lift stones and swing hammers. Strength level boosts ticket yield.</string> <!-- untranslated -->
-    <string name="carnival_wizards_duel">Wizard\'s Duel</string> <!-- untranslated -->
+    <string name="carnival_wizards_duel">Дуель Чаклунів</string>
     <string name="carnival_idle_desc_wizard">Cast illusion spells against rival mages. Magic level boosts ticket yield.</string> <!-- untranslated -->
     <string name="carnival_fishing_derby">Fishing Derby</string> <!-- untranslated -->
     <string name="carnival_idle_desc_fishing">Catch the biggest fish in the carnival pond. Fishing level boosts ticket yield.</string> <!-- untranslated -->
@@ -1793,7 +1794,7 @@
     <string name="carnival_sequence_input">Tap colour %1$d of %2$d</string> <!-- untranslated -->
     <string name="carnival_item_appraisal">Item Appraisal</string> <!-- untranslated -->
     <string name="carnival_active_appraisal_desc">Which item is worth more in the open market?</string> <!-- untranslated -->
-    <string name="carnival_appraisal_which">Which is worth more?</string> <!-- untranslated -->
+    <string name="carnival_appraisal_which">Що коштує дорожче?</string>
     <string name="carnival_play">Грати</string>
     <string name="carnival_cooldown">Ready in %1$dm %2$ds</string> <!-- untranslated -->
     <string name="carnival_ticket_cost">%1$d tickets</string> <!-- untranslated -->
@@ -1858,7 +1859,7 @@
     <!-- ===== Armory Tab ===== -->
     <string name="armory_tab">Armory</string> <!-- untranslated -->
     <string name="tab_bonuses">Бонуси</string>
-    <string name="bonus_none">No active XP bonuses</string> <!-- untranslated -->
+    <string name="bonus_none">Відсутні XP бонуси</string>
     <string name="bonus_all_skills">All skills</string> <!-- untranslated -->
     <string name="bonus_section_boosts">Active Boosts</string> <!-- untranslated -->
     <string name="armory_not_owned">You don\'t own this item.</string> <!-- untranslated -->
@@ -1868,19 +1869,19 @@
     <string name="armory_filter_missing">Missing</string> <!-- untranslated -->
     <string name="armory_filter_weapons">Зброя</string>
     <string name="armory_filter_armor">Броня</string>
-    <string name="armory_filter_accessories">Accessories</string> <!-- untranslated -->
-    <string name="armory_filter_tools">Tools</string> <!-- untranslated -->
+    <string name="armory_filter_accessories">Аксесуари</string>
+    <string name="armory_filter_tools">Інструменти</string>
     <string name="armory_sort_default">За замовчуванням</string>
     <string name="armory_sort_attack">Атака</string>
     <string name="armory_sort_strength">Сила</string>
     <string name="armory_sort_defense">Захист</string>
-    <string name="armory_sort_requirement">Requirement</string> <!-- untranslated -->
+    <string name="armory_sort_requirement">Вимога</string>
     <string name="armory_progress_bar">obtained</string> <!-- untranslated -->
     <string name="armory_stat_mining">Mining Efficiency</string> <!-- untranslated -->
-    <string name="armory_stat_woodcutting">Woodcutting Efficiency</string> <!-- untranslated -->
-    <string name="armory_stat_fishing">Fishing Efficiency</string> <!-- untranslated -->
+    <string name="armory_stat_woodcutting">Ефективність Лісозаготівлі</string>
+    <string name="armory_stat_fishing">Ефективність Рибальства</string>
     <string name="armory_stat_farming">Farming Efficiency</string> <!-- untranslated -->
-    <string name="armory_stat_smithing">Smithing Efficiency</string> <!-- untranslated -->
+    <string name="armory_stat_smithing">Ефективність Ковальства</string>
     <string name="armory_stat_firemaking">Firemaking Efficiency</string> <!-- untranslated -->
     <string name="armory_stat_agility">Agility Efficiency</string> <!-- untranslated -->
     <string name="armory_stat_cooking">Cooking Efficiency</string> <!-- untranslated -->
@@ -1893,11 +1894,11 @@
     <string name="armory_stat_magic_atk">Магічна атака</string>
     <string name="armory_stat_magic_dmg">Магічний урон</string>
     <string name="armory_stat_attack_speed">Швидкість атаки</string>
-    <string name="armory_stat_cape">XP Bonus</string> <!-- untranslated -->
+    <string name="armory_stat_cape">XP Бонус</string>
     <string name="armory_stat_cape_yield">Yield Bonus</string> <!-- untranslated -->
     <string name="armory_stat_cape_boost">Boost Bonus</string> <!-- untranslated -->
     <string name="armory_source_carnival">Carnival Prize Shop</string> <!-- untranslated -->
-    <string name="armory_source_smithing">Smithing</string> <!-- untranslated -->
+    <string name="armory_source_smithing">Ковальство</string>
     <string name="armory_source_crafting">Crafting</string> <!-- untranslated -->
     <string name="armory_source_fletching">Fletching</string> <!-- untranslated -->
     <string name="armory_source_prestige_locked">%1$s (requires prestige perk %2$s, %3$s only)</string> <!-- untranslated -->
@@ -1921,7 +1922,7 @@
     <string name="worker_already_busy">Працівник вже зайнятий.</string>
     <string name="worker_not_enough_logs">Not enough logs.</string> <!-- untranslated -->
     <string name="worker_not_enough_rune_essence">Not enough Rune Essence.</string> <!-- untranslated -->
-    <string name="worker_not_enough_materials">Not enough materials.</string> <!-- untranslated -->
+    <string name="worker_not_enough_materials">Недостатньо матеріалів.</string>
     <string name="shop_no_junk">Відсутнє сміття на продаж</string>
     <string name="shop_sold_junk">Sold junk for %1$s coins</string> <!-- untranslated -->
     <string name="shop_no_old_equipment">No old equipment to sell</string> <!-- untranslated -->
@@ -2001,19 +2002,19 @@
     <string name="monument_stage_5_name">Вічне плам\'я</string>
     <string name="monument_stage_1_reward">+1 farming patch</string> <!-- untranslated -->
     <string name="monument_stage_2_reward">Unlocks the daily monument touch</string> <!-- untranslated -->
-    <string name="monument_stage_3_reward">Church blessings last 6 hours longer</string> <!-- untranslated -->
+    <string name="monument_stage_3_reward">Благословіння церкви триває на 6 годин довше</string>
     <string name="monument_stage_4_reward" formatted="false">+1 action queue slot, and the Golden Goose takes roost (+10% coin drops)</string> <!-- untranslated -->
     <string name="monument_stage_5_reward">Unlocks the Vault Guardian boss and the Patron of the Realm title</string> <!-- untranslated -->
-    <string name="monument_built">Built</string> <!-- untranslated -->
+    <string name="monument_built">Побудовано</string>
     <string name="monument_build_btn">Build (%1$s)</string> <!-- untranslated -->
     <string name="monument_contribute_label">Feed the Eternal Flame</string> <!-- untranslated -->
-    <string name="monument_contribute_all">All</string> <!-- untranslated -->
+    <string name="monument_contribute_all">Все</string>
     <string name="monument_feed_all_confirm_title">Feed everything?</string> <!-- untranslated -->
     <string name="monument_feed_all_confirm_message">Feed all your coins (%1$s) to the Eternal Flame? This cannot be undone.</string> <!-- untranslated -->
     <string name="monument_flame_locked">Build the first four stages to begin funding the flame</string> <!-- untranslated -->
     <string name="monument_flame_complete">The Eternal Flame burns. The town will never forget your name.</string> <!-- untranslated -->
     <string name="monument_touch_title">Daily Touch</string> <!-- untranslated -->
-    <string name="monument_touch_btn">Touch the Monument</string> <!-- untranslated -->
+    <string name="monument_touch_btn">Доторкнутись до Монументу</string>
     <string name="monument_touched_today">Touched today. The Monument hums contentedly.</string> <!-- untranslated -->
     <string name="monument_touch_blessing">A blessing settles over you for two hours.</string> <!-- untranslated -->
     <string name="monument_touch_blessing_extended">The Monument extends your blessing by two hours.</string> <!-- untranslated -->
@@ -2034,6 +2035,7 @@
     <string name="boss_coin_cap_spent">This boss\'s coin drops are reduced until tomorrow</string> <!-- untranslated -->
     <string name="bestiary_coin_cap_label">After %1$d kills/day</string> <!-- untranslated -->
     <string name="session_note_boss_coin_cap">Coin drop reduced (daily cap for this boss)</string> <!-- untranslated -->
+    <string name="session_note_boss_defeated_by">Defeated by %1$s ×%2$d</string> <!-- untranslated -->
     <string name="guild_daily_button">Guild Dailies</string> <!-- untranslated -->
     <string name="guild_daily_banner_claimable">Guild daily complete! Claim it in the Guild Hall</string> <!-- untranslated -->
     <string name="guild_daily_banner_claimed">Guild daily claimed today</string> <!-- untranslated -->
@@ -2077,7 +2079,7 @@
     <string name="merc_vex_the_undying_name">Vex the Undying</string> <!-- untranslated -->
     <string name="merc_thane_dawnbringer_name">Thane Dawnbringer</string> <!-- untranslated -->
 
-    <string name="tower_title">Безкінечна башта</string>
+    <string name="tower_title">Башта Нескінченності</string>
     <string name="tower_floor_label" formatted="false">Floor %d</string> <!-- untranslated -->
     <string name="tower_floor_desc">Infinite Tower floor %1$d</string> <!-- untranslated -->
     <string name="tower_best_floor" formatted="false">Best: Floor %d</string> <!-- untranslated -->
@@ -2088,8 +2090,8 @@
     <!-- Translator note: %1$d = floor died on, %2$d = floor resuming from (last checkpoint + 1) -->
     <string name="tower_death_reset">You fell on floor %1$d. Resetting to floor %2$d.</string> <!-- untranslated -->
     <string name="tower_not_enough_runes">Not enough %1$s for max potential attacks.</string> <!-- untranslated -->
-    <string name="tower_milestone_claim">Claim</string> <!-- untranslated -->
-    <string name="tower_milestone_claimed">Claimed</string> <!-- untranslated -->
+    <string name="tower_milestone_claim">Зібрати</string>
+    <string name="tower_milestone_claimed">Зібрано</string>
     <!-- Tower milestone reward descriptions; %s placeholders are item display names -->
     <string name="tower_milestone_ring">%1$s (attack +6, strength +6)</string> <!-- untranslated -->
     <string name="tower_milestone_xp_1pct" formatted="false">+1% tower XP all skills</string> <!-- untranslated -->
@@ -2116,35 +2118,35 @@
     <string name="tower_home_collect_hint">Open the Tower screen to collect this run</string> <!-- untranslated -->
 
     <!-- ===== Seasonal Events ===== -->
-    <string name="seasonal_event_title">Seasonal Event</string> <!-- untranslated -->
-    <string name="seasonal_event_none">No event running right now. Check back later!</string> <!-- untranslated -->
+    <string name="seasonal_event_title">Сезонна Подія</string>
+    <string name="seasonal_event_none">Жодна подія не запущена зараз. Перевірте пізніше!</string>
     <string name="seasonal_event_token_progress">%1$d / %2$d tokens</string> <!-- untranslated -->
-    <string name="seasonal_event_complete">Complete!</string> <!-- untranslated -->
+    <string name="seasonal_event_complete">Виконано!</string>
     <string name="seasonal_bounty_board_title">Bounty Board</string> <!-- untranslated -->
     <string name="seasonal_expedition_title">Експедиція</string>
     <string name="seasonal_go_to_combat">Go to Combat</string> <!-- untranslated -->
     <string name="treasure_open_message">Crack it open for coins and a chance at gems.</string> <!-- untranslated -->
-    <string name="treasure_open">Open</string> <!-- untranslated -->
-    <string name="treasure_open_one">Open 1</string> <!-- untranslated -->
-    <string name="treasure_open_all">Open all (%1$d)</string> <!-- untranslated -->
-    <string name="treasure_open_result">Opened %1$d: +%2$s coins</string> <!-- untranslated -->
+    <string name="treasure_open">Відкрити</string>
+    <string name="treasure_open_one">Відкрити 1</string>
+    <string name="treasure_open_all">Відкрити все (%1$d)</string>
+    <string name="treasure_open_result">Відкрито %1$d: +%2$s монет</string>
     <string name="treasure_open_result_gems">Opened %1$d: +%2$s coins and %3$d gems</string> <!-- untranslated -->
     <string name="seasonal_expedition_token_hint">Each run grants 1 token.</string> <!-- untranslated -->
     <string name="seasonal_boss_token_hint">Each kill grants 1 token, up to %1$d per day.</string> <!-- untranslated -->
     <string name="seasonal_minigame_hint">Land %1$d of %2$d embers before they fade out!</string> <!-- untranslated -->
     <string name="seasonal_minigame_round">Round %1$d / %2$d — Hits: %3$d</string> <!-- untranslated -->
-    <string name="seasonal_minigame_mode_label">Mode</string> <!-- untranslated -->
-    <string name="seasonal_minigame_mode_normal">Normal</string> <!-- untranslated -->
-    <string name="seasonal_minigame_mode_easy">Easy</string> <!-- untranslated -->
+    <string name="seasonal_minigame_mode_label">Режим</string>
+    <string name="seasonal_minigame_mode_normal">Нормальний</string>
+    <string name="seasonal_minigame_mode_easy">Простий</string>
     <string name="seasonal_minigame_mode_caption">%1$dms window, %2$s cooldown</string> <!-- untranslated -->
     <string name="seasonal_minigame_success">Perfect timing! +1 token.</string> <!-- untranslated -->
     <string name="seasonal_minigame_failure">Missed the mark. Try again after the cooldown.</string> <!-- untranslated -->
     <string name="seasonal_tap">Tap!</string> <!-- untranslated -->
-    <string name="seasonal_claim">Claim</string> <!-- untranslated -->
+    <string name="seasonal_claim">Зібрати</string>
     <string name="seasonal_bounty_cooldown">New bounty in %1$dm %2$ds</string> <!-- untranslated -->
     <string name="seasonal_bounty_reroll">Reroll bounty</string> <!-- untranslated -->
     <string name="seasonal_bounty_reroll_confirm">Swap this bounty for a different one for %1$s coins? Progress on it is lost.</string> <!-- untranslated -->
-    <string name="seasonal_go">Go</string> <!-- untranslated -->
+    <string name="seasonal_go">Вперед</string>
     <string name="seasonal_event_sunspire_solstice_2026_name">Sunspire Solstice</string> <!-- untranslated -->
     <string name="seasonal_event_sunspire_solstice_2026_banner">Participated in the Sunspire Solstice 2026</string> <!-- untranslated -->
     <string name="seasonal_minigame_bonfire_rhythm_name">Bonfire Rhythm</string> <!-- untranslated -->
@@ -2169,12 +2171,12 @@
     <string name="seasonal_bounty_sunspire_colossus_hint">Only found in The Sunspire Expedition — rare</string> <!-- untranslated -->
     <string name="seasonal_rewards_title">Rewards</string> <!-- untranslated -->
     <string name="seasonal_reward_tier_requirement">%1$d tokens</string> <!-- untranslated -->
-    <string name="seasonal_reward_claimed">Claimed</string> <!-- untranslated -->
-    <string name="seasonal_reward_claim_success">Reward claimed!</string> <!-- untranslated -->
-    <string name="seasonal_market_title">Night Market</string> <!-- untranslated -->
-    <string name="seasonal_market_buy">Buy</string> <!-- untranslated -->
-    <string name="seasonal_market_sold_out">Sold out</string> <!-- untranslated -->
-    <string name="seasonal_market_limit_left">%1$d left</string> <!-- untranslated -->
+    <string name="seasonal_reward_claimed">Зібрано</string>
+    <string name="seasonal_reward_claim_success">Нагороду зібрано!</string>
+    <string name="seasonal_market_title">Нічний Ринок</string>
+    <string name="seasonal_market_buy">Придбати</string>
+    <string name="seasonal_market_sold_out">Продано</string>
+    <string name="seasonal_market_limit_left">%1$d залишилось</string>
     <string name="seasonal_market_purchase_success">Purchase complete!</string> <!-- untranslated -->
     <string name="seasonal_donate">Donate</string> <!-- untranslated -->
     <string name="seasonal_event_gloomharvest_2026_name">Gloomharvest</string> <!-- untranslated -->
@@ -2184,9 +2186,9 @@
     <string name="seasonal_minigame_sequence_success">Well remembered! +1 token.</string> <!-- untranslated -->
     <string name="seasonal_minigame_sequence_round">Round %1$d / %2$d</string> <!-- untranslated -->
     <string name="seasonal_minigame_watch">Watch closely!</string> <!-- untranslated -->
-    <string name="seasonal_minigame_your_turn">Your turn!</string> <!-- untranslated -->
+    <string name="seasonal_minigame_your_turn">Ваша черга!</string>
     <string name="seasonal_minigame_sequence_mode_caption">%1$dms per flash, %2$s cooldown</string> <!-- untranslated -->
-    <string name="seasonal_market_price">%1$s coins</string> <!-- untranslated -->
+    <string name="seasonal_market_price">%1$s монет</string>
     <string name="seasonal_reward_gloomharvest_2026_25_desc">Coin purse (50,000 coins)</string> <!-- untranslated -->
     <string name="seasonal_reward_gloomharvest_2026_60_desc">Wraithbone Ring</string> <!-- untranslated -->
     <string name="seasonal_reward_gloomharvest_2026_100_desc">Free 48h XP Boost</string> <!-- untranslated -->
@@ -2201,8 +2203,8 @@
     <string name="seasonal_bounty_gloom_pumpkins_hint">Grow Pumpkins (Farming)</string> <!-- untranslated -->
     <string name="seasonal_bounty_gloom_corn_name">Bring in the corn harvest</string> <!-- untranslated -->
     <string name="seasonal_bounty_gloom_corn_hint">Grow Corn (Farming)</string> <!-- untranslated -->
-    <string name="seasonal_bounty_gloom_maples_name">Chop maple wood for the pyres</string> <!-- untranslated -->
-    <string name="seasonal_bounty_gloom_maples_hint">Chop Maple Logs (Woodcutting)</string> <!-- untranslated -->
+    <string name="seasonal_bounty_gloom_maples_name">Зрубати кленові дерева для багаття</string>
+    <string name="seasonal_bounty_gloom_maples_hint">Зрубати Кленові Колоди (Лісозаготівля)</string>
     <string name="seasonal_bounty_gloom_swordfish_name">Land swordfish for the feast</string> <!-- untranslated -->
     <string name="seasonal_bounty_gloom_swordfish_hint">Fish Raw Swordfish (Fishing)</string> <!-- untranslated -->
     <string name="seasonal_bounty_gloom_mithril_name">Mine mithril to ward the gates</string> <!-- untranslated -->
@@ -2214,7 +2216,7 @@
     <string name="seasonal_bounty_gloom_feast_name">Cook swordfish for the harvest feast</string> <!-- untranslated -->
     <string name="seasonal_bounty_gloom_feast_hint">Cooking</string> <!-- untranslated -->
     <string name="seasonal_bounty_gloom_bars_name">Smelt adamantite for grave-iron</string> <!-- untranslated -->
-    <string name="seasonal_bounty_gloom_bars_hint">Smithing</string> <!-- untranslated -->
+    <string name="seasonal_bounty_gloom_bars_hint">Ковальство</string>
     <string name="seasonal_bounty_gloom_runes_name">Craft Death Runes to quiet the spirits</string> <!-- untranslated -->
     <string name="seasonal_bounty_gloom_runes_hint">Runecrafting</string> <!-- untranslated -->
     <string name="seasonal_bounty_gloom_wisps_name">Snuff out Will-o\'-Wisps</string> <!-- untranslated -->
@@ -2236,26 +2238,26 @@
     <string name="item_wraithbone_ring_name">Wraithbone Ring</string> <!-- untranslated -->
     <string name="item_reaper_scythe_name">Reaper\'s Scythe</string> <!-- untranslated -->
     <string name="item_gloomweave_cape_name">Gloomweave Cape</string> <!-- untranslated -->
-    <string name="label_banners">Banners</string> <!-- untranslated -->
-    <string name="label_journal">Journal</string> <!-- untranslated -->
+    <string name="label_banners">Банери</string>
+    <string name="label_journal">Журнал</string>
     <string name="journal_hint">Jot down reminders for next time — what to queue, what you\'re grinding toward.</string> <!-- untranslated -->
     <string name="journal_placeholder">Write a note...</string> <!-- untranslated -->
     <string name="profile_banners_empty">No banners earned yet. Complete a Seasonal Event to earn one!</string> <!-- untranslated -->
     <string name="profile_banners_earned_on" formatted="false">Earned %s</string> <!-- untranslated -->
-    <string name="profile_banners_unobtained">(Unobtained)</string> <!-- untranslated -->
-    <string name="character_title_label">Title</string> <!-- untranslated -->
-    <string name="character_title_none">No Title</string> <!-- untranslated -->
+    <string name="profile_banners_unobtained">(Не отримано)</string>
+    <string name="character_title_label">Титул</string>
+    <string name="character_title_none">Без титулу</string>
     <string name="character_name_with_title">%1$s the %2$s</string> <!-- untranslated -->
-    <string name="title_master_smith_name">Master Smith</string> <!-- untranslated -->
-    <string name="title_master_smith_requirement">Complete all Smithing quests</string> <!-- untranslated -->
-    <string name="title_head_chef_name">Head Chef</string> <!-- untranslated -->
-    <string name="title_head_chef_requirement">Complete all Cooking quests</string> <!-- untranslated -->
-    <string name="title_master_miner_name">Master Miner</string> <!-- untranslated -->
-    <string name="title_master_miner_requirement">Complete all Mining quests</string> <!-- untranslated -->
+    <string name="title_master_smith_name">Майстер Коваль</string>
+    <string name="title_master_smith_requirement">Завершити всі ковальські квести</string>
+    <string name="title_head_chef_name">Головний Шеф</string>
+    <string name="title_head_chef_requirement">Завершити всі квести куховаріння</string>
+    <string name="title_master_miner_name">Майстер Шахтар</string>
+    <string name="title_master_miner_requirement">Завершити всі шахтарські квести</string>
     <string name="title_master_angler_name">Master Angler</string> <!-- untranslated -->
-    <string name="title_master_angler_requirement">Complete all Fishing quests</string> <!-- untranslated -->
+    <string name="title_master_angler_requirement">Виконати всі квести Рибальства</string>
     <string name="title_master_woodcutter_name">Master Woodcutter</string> <!-- untranslated -->
-    <string name="title_master_woodcutter_requirement">Complete all Woodcutting quests</string> <!-- untranslated -->
+    <string name="title_master_woodcutter_requirement">Виконати всі квести з Лісозаготівлі</string>
     <string name="title_master_fletcher_name">Master Fletcher</string> <!-- untranslated -->
     <string name="title_master_fletcher_requirement">Complete all Fletching quests</string> <!-- untranslated -->
     <string name="title_master_artisan_name">Master Artisan</string> <!-- untranslated -->
@@ -2280,8 +2282,8 @@
     <string name="title_warlord_requirement">Reach max level in the Warriors Guild</string> <!-- untranslated -->
     <string name="title_marksman_name">Снайпер</string>
     <string name="title_marksman_requirement">Досягнути максимального рівня у Гільдії Лучників.</string>
-    <string name="title_archmage_name">Archmage</string> <!-- untranslated -->
-    <string name="title_archmage_requirement">Reach max level in the Mages Guild</string> <!-- untranslated -->
+    <string name="title_archmage_name">Архімаг</string>
+    <string name="title_archmage_requirement">Досягнути максимального рівня в Гільдії Магів</string>
     <string name="title_merchant_prince_name">Merchant Prince</string> <!-- untranslated -->
     <string name="title_merchant_prince_requirement">Reach max level in the Mercantile Guild</string> <!-- untranslated -->
     <string name="title_pathfinder_name">Pathfinder</string> <!-- untranslated -->
@@ -2377,7 +2379,7 @@
     <string name="pet_elder_familiar_desc">The Last Elder\'s dying companion, bound now to whoever felled its master. Its eyes still remember.</string> <!-- untranslated -->
 
     <!-- Save slots / character manager -->
-    <string name="settings_characters">Characters</string> <!-- untranslated -->
+    <string name="settings_characters">Персонажі</string>
     <string name="settings_characters_desc">Up to 3 save slots. Create, switch, or delete characters.</string> <!-- untranslated -->
     <string name="save_slots_title">Characters</string> <!-- untranslated -->
     <string name="save_slots_desc">Up to three characters can live on this device. Switching saves your current character automatically; an inactive character\'s sessions are paused until you return.</string> <!-- untranslated -->
@@ -2411,16 +2413,16 @@
     <string name="ironman_badge">Ironman</string> <!-- untranslated -->
     <string name="settings_imported_demoted">Save imported. It was modified outside the game, so Ironman status was removed.</string> <!-- untranslated -->
     <string name="shop_xp_boost_name">2× XP Boost (48h)</string> <!-- untranslated -->
-    <string name="bestiary_stat_hp">HP</string> <!-- untranslated -->
-    <string name="bestiary_stat_attack">Attack</string> <!-- untranslated -->
-    <string name="bestiary_stat_strength">Strength</string> <!-- untranslated -->
-    <string name="bestiary_stat_defense">Defense</string> <!-- untranslated -->
+    <string name="bestiary_stat_hp">HP</string>
+    <string name="bestiary_stat_attack">Атака</string>
+    <string name="bestiary_stat_strength">Сила</string>
+    <string name="bestiary_stat_defense">Захист</string>
     <string name="bestiary_stat_atk_defense">Atk Defense</string> <!-- untranslated -->
     <string name="bestiary_stat_str_defense">Str Defense</string> <!-- untranslated -->
     <string name="bestiary_stat_rng_defense">Rng Defense</string> <!-- untranslated -->
     <string name="bestiary_stat_mag_defense">Mag Defense</string> <!-- untranslated -->
-    <string name="bestiary_stat_xp">XP</string> <!-- untranslated -->
-    <string name="bestiary_stat_required_level">Required Level</string> <!-- untranslated -->
+    <string name="bestiary_stat_xp">XP</string>
+    <string name="bestiary_stat_required_level">Необхідний Рівень</string>
     <string name="bestiary_stat_xp_reward">XP Reward</string> <!-- untranslated -->
     <string name="bestiary_stat_duration">Duration</string> <!-- untranslated -->
     <string name="bestiary_stat_duration_min">%1$d min</string> <!-- untranslated -->
@@ -2442,8 +2444,8 @@
     <string name="farming_crop_picker_stats">Lv. %1$d  •  %2$s  •  %3$d XP/crop</string> <!-- untranslated -->
     <string name="farming_seeds_owned">Seeds: %1$d  •  Owned: %2$d</string> <!-- untranslated -->
     <!-- ============ Prestige overhaul (v1.14.0) ============ -->
-    <string name="prestige_title">Prestige</string> <!-- untranslated -->
-    <string name="prestige_open_tree">View tree</string> <!-- untranslated -->
+    <string name="prestige_title">Престиж</string>
+    <string name="prestige_open_tree">Переглянути дерево</string>
     <!-- Translator note: %1$d = unspent prestige points -->
     <string name="prestige_points_available">%1$d points available</string> <!-- untranslated -->
     <!-- Translator note: %1$d = lifetime points earned, %2$d = maximum points for this skill -->
@@ -2467,7 +2469,7 @@
     <string name="prestige_respec_on_cooldown">Points were reset recently. Try again later.</string> <!-- untranslated -->
     <!-- Translator note: %1$d = node cost in points -->
     <string name="prestige_node_cost">Cost: %1$d points</string> <!-- untranslated -->
-    <string name="prestige_node_owned">Purchased</string> <!-- untranslated -->
+    <string name="prestige_node_owned">Придбано</string>
     <string name="prestige_path_auto_label">Earned by prestiging</string> <!-- untranslated -->
     <string name="prestige_node_auto_earned">Earned at prestige %1$d.</string> <!-- untranslated -->
     <string name="prestige_node_auto_pending">Unlocks automatically at prestige %1$d.</string> <!-- untranslated -->
@@ -2533,8 +2535,8 @@
     <string name="prestige_path_magic_runethrift">Rune Thrift</string> <!-- untranslated -->
     <string name="prestige_path_construction_efficient">Efficient Builder</string> <!-- untranslated -->
     <string name="prestige_path_prayer_devotion">Devotion</string> <!-- untranslated -->
-    <string name="prestige_path_mercantile_trade">Trade Baron</string> <!-- untranslated -->
-    <string name="prestige_path_slayer_bounty">Bounty Hunter</string> <!-- untranslated -->
+    <string name="prestige_path_mercantile_trade">Торговий Барон</string>
+    <string name="prestige_path_slayer_bounty">Головоріз</string>
     <string name="prestige_path_ranged_quiver">Quiver Care</string> <!-- untranslated -->
     <string name="prestige_path_defense_laststand">Last Stand</string> <!-- untranslated -->
     <string name="prestige_path_hitpoints_constitution">Constitution</string> <!-- untranslated -->
@@ -2552,12 +2554,12 @@
 
     <!-- Prestige path names (skill flavored) -->
     <string name="prestige_path_mining_yield">Purer Ore</string> <!-- untranslated -->
-    <string name="prestige_path_fishing_yield">More Fish</string> <!-- untranslated -->
-    <string name="prestige_path_woodcutting_yield">Sharper Axe</string> <!-- untranslated -->
+    <string name="prestige_path_fishing_yield">Більше риби</string>
+    <string name="prestige_path_woodcutting_yield">Гостріша Сокира</string>
     <string name="prestige_path_thieving_yield">Faster Picking</string> <!-- untranslated -->
     <string name="prestige_path_slayer_yield">Hunter\'s Instinct</string> <!-- untranslated -->
-    <string name="prestige_path_attack_prowess">Precision</string> <!-- untranslated -->
-    <string name="prestige_path_strength_prowess">Might</string> <!-- untranslated -->
+    <string name="prestige_path_attack_prowess">Точність</string>
+    <string name="prestige_path_strength_prowess">Міць</string>
     <string name="prestige_path_defense_prowess">Bulwark</string> <!-- untranslated -->
     <string name="prestige_path_ranged_prowess">Deadeye</string> <!-- untranslated -->
     <string name="prestige_path_magic_prowess">Attunement</string> <!-- untranslated -->
@@ -2582,7 +2584,7 @@
     <string name="prestige_path_hitpoints_race_orc">Thick Hide</string> <!-- untranslated -->
 
     <!-- Race change -->
-    <string name="race_change_confirm_title">Change race?</string> <!-- untranslated -->
+    <string name="race_change_confirm_title">Змінити расу?</string>
     <string name="item_race_change_token_name">Race Change Token</string> <!-- untranslated -->
     <string name="item_race_change_token_desc">A rare boss drop that lets you change your character\'s race once.</string> <!-- untranslated -->
     <!-- Translator note: %1$d = number of tokens owned -->

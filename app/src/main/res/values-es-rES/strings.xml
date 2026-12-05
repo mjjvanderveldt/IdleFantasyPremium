@@ -116,6 +116,7 @@
     <string name="duration_complete">Completo</string>
     <string name="label_session_results">Resultados de la Sesión</string>
     <string name="label_xp_gained">XP obtenida</string>
+    <string name="label_time_elapsed">Time elapsed</string> <!-- untranslated -->
     <string name="label_items_collected">Artículos recogidos</string>
     <string name="label_level_ups">Subidas de Nivel</string>
     <string name="label_requirements">Requisitos</string>
@@ -1961,7 +1962,7 @@
     <string name="combat_start_anyway">Empezar de todas formas</string>
     <string name="combat_xp_consolation">XP (consolación)</string>
     <string name="bestiary_loot_item_header">Objeto</string>
-    <string name="worker_no_mats">Sin mat.</string>
+    <string name="worker_no_mats">No materials</string> <!-- untranslated -->
     <string name="bonus_section_skills">Bonus de Habilidad</string>
     <string name="bonus_combat_stat_boost">Potencia estadísticas de combate</string>
     <string name="bonus_combined_xp">XP combinado</string>
@@ -2034,6 +2035,7 @@
     <string name="boss_coin_cap_spent">This boss\'s coin drops are reduced until tomorrow</string> <!-- untranslated -->
     <string name="bestiary_coin_cap_label">Tras %1$d muertes/día</string>
     <string name="session_note_boss_coin_cap">Botín de monedas reducido (límite diario de este jefe)</string>
+    <string name="session_note_boss_defeated_by">Defeated by %1$s ×%2$d</string> <!-- untranslated -->
     <string name="guild_daily_button">Diarias del gremio</string>
     <string name="guild_daily_banner_claimable">¡Diaria del gremio completada! Reclámala en el Guild Hall</string>
     <string name="guild_daily_banner_claimed">Diaria del gremio reclamada hoy</string>

@@ -7,6 +7,7 @@ import com.fantasyidler.R
 import com.fantasyidler.data.json.CookingRecipe
 import com.fantasyidler.data.json.DungeonData
 import com.fantasyidler.data.json.EnemyData
+import com.fantasyidler.data.json.SpellData
 import com.fantasyidler.data.model.EquipSlot
 import com.fantasyidler.data.model.OwnedPet
 import com.fantasyidler.data.model.PlayerFlags
@@ -131,6 +132,53 @@ internal fun queuedGatheringBoosts(
     petDropChance = petDropChance,
 )
 
+/** Rune args forwarded to [CombatSimulator.simulateBoss] for one boss fight. */
+internal data class BossRuneArgs(val runeKey: String?, val runeCostPerAttack: Int)
+
+/**
+ * Derives which rune (if any) a queued boss fight must consume (issue #2038).
+ *
+ * Mirrors the live boss path in CombatViewModel: magic with a spell drains
+ * [SpellData.runeType] at [SpellData.runeCost] per attack unless the equipped
+ * weapon covers it ([EquipmentData.infiniteRunes] `"all"` or the spell's type —
+ * e.g. Trident of the Seas covers nothing, so Bloodwave always charges).
+ * Pure and unit-testable so the queued branch can never silently drop the
+ * params again while the simulator still honours them.
+ */
+internal fun bossRuneArgs(
+    combatStyle: String,
+    spell: SpellData?,
+    weaponInfiniteRunes: String?,
+): BossRuneArgs {
+    val staffCovers = combatStyle == "magic" && spell != null &&
+        (weaponInfiniteRunes == "all" || weaponInfiniteRunes == spell.runeType)
+    val key = if (combatStyle == "magic" && spell != null && !staffCovers) spell.runeType else null
+    return BossRuneArgs(key, spell?.runeCost ?: 1)
+}
+
+/**
+ * ETA slice for one queued entry in the Home "queue ends in" total (issue #2034).
+ * Isle entries use the isle-neutral base ([SkillSimulator.elderSessionDurationMs]) with
+ * tool efficiency neutralised to 1.0, mirroring the smithing/cooking isle branches and
+ * [queuedGatheringBoosts]; mainland entries pass the live mainland base and tool
+ * efficiency through. Boss entries keep their stored wall-clock estimate.
+ * Keyed on [action.isElderSession] (stamped at enqueue), NOT the live isle flag.
+ */
+internal fun queuedQueueEntryDurationMs(
+    action: QueuedAction,
+    mainlandSessionMs: Long,
+    isleSessionMs: Long,
+    mainlandCraftEff: Float = 1.0f,
+): Long = when {
+    action.skillName == "boss" -> action.estimatedDurationMs * action.repeatCount
+    action.qty > 0 -> {
+        val base = if (action.isElderSession) isleSessionMs else mainlandSessionMs
+        val eff = if (action.isElderSession) 1.0f else mainlandCraftEff
+        action.qty.toLong() * (base / 60 / eff).toLong()
+    }
+    else -> (if (action.isElderSession) isleSessionMs else mainlandSessionMs) * action.repeatCount
+}
+
 /**
  * Starts the next queued session using current player state.
  * Shared between ViewModels (on collect) and [com.fantasyidler.receiver.SessionAlarmReceiver]
@@ -247,7 +295,10 @@ class QueuedSessionStarter @Inject constructor(
                         skippedTowerActions += next
                     } catch (_: ActionNoLongerQualifiesException) {
                         // The player no longer meets the activity's level gate (a prestige
-                        // dropped their level): discard the action and move on (issue #1605).
+                        // dropped their level): refund prepaid materials plus catalyst before
+                        // discarding, then move on (issues #1605, #2013).
+                        if (next.consumedMaterials.isNotEmpty()) playerRepo.addItemsUnlocked(next.consumedMaterials)
+                        if (next.catalystKey != null && next.catalystQty > 0) playerRepo.addItemUnlocked(next.catalystKey, next.catalystQty)
                         droppedAny = true
                     } catch (_: Exception) {
                         // Nothing was ever written to the DB, so the queue is still exactly
@@ -413,9 +464,10 @@ class QueuedSessionStarter @Inject constructor(
                     } catch (_: TowerPendingCollectionException) {
                         skippedTowerActions += next
                     } catch (_: ActionNoLongerQualifiesException) {
-                        // Same as startNextQueued(): the player no longer meets the activity's
-                        // level gate (a prestige dropped their level) — discard and move on
-                        // (issue #1605).
+                        // Same as startNextQueued(): refund prepaid materials plus catalyst
+                        // before discarding (issues #1605, #2013).
+                        if (next.consumedMaterials.isNotEmpty()) playerRepo.addItemsUnlocked(next.consumedMaterials)
+                        if (next.catalystKey != null && next.catalystQty > 0) playerRepo.addItemUnlocked(next.catalystKey, next.catalystQty)
                         droppedAny = true
                     } catch (_: Exception) {
                         // Nothing was ever written to the DB, so the queue is still exactly
@@ -527,7 +579,7 @@ class QueuedSessionStarter @Inject constructor(
                     oreKey          = oreKey,
                     oreData         = oreData,
                     gems            = gameData.gems,
-                    startXp         = xpMap[Skills.MINING] ?: 0L,
+                    startXp         = if (isElder) flags.elderSkillXp[Skills.MINING] ?: 0L else xpMap[Skills.MINING] ?: 0L,
                     agilityLevel    = agilityLevel,
                     floorReductionMin = floorReductionMin,
                     petBoostPct     = miningBoosts.petBoostPct,
@@ -552,7 +604,7 @@ class QueuedSessionStarter @Inject constructor(
                 )
                 val result   = SkillSimulator.simulateWoodcutting(
                     treeData        = treeData,
-                    startXp         = xpMap[Skills.WOODCUTTING] ?: 0L,
+                    startXp         = if (isElder) flags.elderSkillXp[Skills.WOODCUTTING] ?: 0L else xpMap[Skills.WOODCUTTING] ?: 0L,
                     agilityLevel    = agilityLevel,
                     floorReductionMin = floorReductionMin,
                     petBoostPct     = woodcuttingBoosts.petBoostPct,
@@ -577,7 +629,7 @@ class QueuedSessionStarter @Inject constructor(
                 val result   = SkillSimulator.simulateFishing(
                     fishKey          = fishKey,
                     fishData         = fishData,
-                    startXp          = xpMap[Skills.FISHING] ?: 0L,
+                    startXp          = if (isElder) flags.elderSkillXp[Skills.FISHING] ?: 0L else xpMap[Skills.FISHING] ?: 0L,
                     agilityLevel     = agilityLevel,
                     floorReductionMin  = floorReductionMin,
                     petBoostPct      = fishingBoosts.petBoostPct,
@@ -886,6 +938,12 @@ class QueuedSessionStarter @Inject constructor(
                 val prevFoodConsumed = sessionRepo.pendingFoodConsumed()
                 val availableFood = FoodReservation.available(inventory, equippedFoodKeys, prevFoodConsumed)
                 val spell = gameData.spells[bossSpellName]
+                // Runes drain on every chained fight exactly like the live boss path
+                // (issue #2038): without these the simulator free-casts on fights 2..N.
+                // Derived via bossRuneArgs so the forwarding is unit-pinned (same file).
+                val bossRune = bossRuneArgs(combatStyle, spell, bossWeapon?.infiniteRunes)
+                val bossRuneKey  = bossRune.runeKey
+                val bossRuneCost = bossRune.runeCostPerAttack
                 val preferredArrow = bossArrowKey?.takeIf { (inventory[it] ?: 0) > 0 }
                 val orderedBossArrowKeys = if (preferredArrow != null)
                     listOf(preferredArrow) + ARROW_TIERS.reversed().filter { it != preferredArrow && (inventory[it] ?: 0) > 0 }
@@ -912,6 +970,9 @@ class QueuedSessionStarter @Inject constructor(
                     foodHealValues     = boostRepo.boostedFoodHeal(flags, gameData.foodHealValues),
                     blessingDefBonus   = ChurchRepository.defBonus(flags, prayerCapeMult, gameData.blessings),
                     attackSpeedSec     = bossWeapon?.attackSpeed ?: CombatSimulator.BASE_ATTACK_SPEED_SEC,
+                    runeKey            = bossRuneKey,
+                    runeCostPerAttack  = bossRuneCost,
+                    availableRunes     = if (bossRuneKey != null) inventory[bossRuneKey] ?: 0 else Int.MAX_VALUE,
                     eatThresholdPct    = flags.foodEatThresholdPct,
                     foodEatOrder       = flags.foodEatOrder,
                     doubleHitChance     = boostRepo.doubleHitChance(flags),

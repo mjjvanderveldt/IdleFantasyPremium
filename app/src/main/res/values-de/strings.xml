@@ -116,6 +116,7 @@
     <string name="duration_complete">Abgeschlossen</string>
     <string name="label_session_results">Ergebnis der Aktivität</string>
     <string name="label_xp_gained">EP erworben</string>
+    <string name="label_time_elapsed">Time elapsed</string> <!-- untranslated -->
     <string name="label_items_collected">Gesammelte Gegenstände</string>
     <string name="label_level_ups">Levelaufstiege</string>
     <string name="label_requirements">Anforderungen</string>
@@ -763,7 +764,7 @@
     <string name="shop_total_amount">%1$s Münzen</string>
 
     <!-- ===== CraftingScreen ===== -->
-    <string name="crafting_no_mats">Mat. fehlt</string>
+    <string name="crafting_no_mats">Kein Material</string>
     <!-- Translator note: %1$d = total quantity, %2$s = item name -->
     <string name="crafting_produces">= %1$d %2$s</string>
     <string name="crafting_effects">Effekte</string>
@@ -1111,7 +1112,7 @@
     <string name="skilling_dungeon_copper_caverns_name">Kupferhöhlen</string>
     <string name="skilling_dungeon_copper_caverns_desc">Eine längst verlassene Mine unter den Vorbergen. Ihre Kupferadern schimmern noch immer im Dunkeln.</string>
     <string name="skilling_dungeon_dwarven_depths_name">Zwergenuntiefen</string>
-    <string name="skilling_dungeon_dwarven_depths_desc">Die tiefste Ebene einer alten Zwergenausschachtung. Reiche Adern seltener Metalle verstecken sich hinter den Knochen ihrer Erbauer.</string>
+    <string name="skilling_dungeon_dwarven_depths_desc">Die tiefste Ebene einer uralten Zwergenausschachtung. Reiche Adern seltener Metalle verstecken sich hinter den Knochen ihrer Erbauer.</string>
     <string name="skilling_dungeon_whispering_grove_name">Flüsternder Hain</string>
     <string name="skilling_dungeon_whispering_grove_desc">Ein uralter Wald, in dem die Bäume seit Jahrtausenden ungestört gewachsen sind. Zwischen den Ästen spricht etwas.</string>
     <string name="skilling_dungeon_corrupted_canopy_name">Verdorbenes Kronendach</string>
@@ -1585,18 +1586,18 @@
     <string name="town_artisans_workshop_active_bonus">%1$d%% Chance, sekundäre Herstellungsmaterialien einzusparen</string>
     <string name="town_building_chronos_spire_name">Chronos-Turm</string>
     <string name="town_building_dock_name">Dock</string>
-    <string name="town_dock_no_bonus">Upgrade to sail to new locations</string> <!-- untranslated -->
-    <string name="town_dock_t1_bonus">Unlocks sailing to the Elder Isle</string> <!-- untranslated -->
-    <string name="elder_isle_title">Ältere Insel</string>
-    <string name="elder_isle_sail_title">Segle zur Älteren Insel</string>
+    <string name="town_dock_no_bonus">Verbessert Euch, um zu neuen Landen zu segeln</string>
+    <string name="town_dock_t1_bonus">Schaltet die Segelreise zur Ältesteninsel frei</string>
+    <string name="elder_isle_title">Ältesteninsel</string>
+    <string name="elder_isle_sail_title">Segle zur Ältesteninsel</string>
     <string name="elder_isle_zone_beach">Strand &amp; Klippen</string>
-    <string name="elder_isle_zone_forest">Älterer Forst</string>
+    <string name="elder_isle_zone_forest">Uralter Forst</string>
     <string name="elder_isle_zone_volcano">Vulkanspitze</string>
     <string name="elder_isle_zone_abyss">Abyssal Depths</string> <!-- untranslated -->
     <string name="elder_isle_zone_locked">Gesperrt</string>
     <string name="elder_isle_coming_soon">Demnächst verfügbar</string>
     <string name="elder_isle_boss_sea_serpent">Seeschlange</string>
-    <string name="elder_isle_set_sail">Setze Segel zur Älteren Insel</string>
+    <string name="elder_isle_set_sail">Setze Segel zur Ältesteninsel</string>
     <string name="elder_isle_return">Kehre zum Festland zurück</string>
     <string name="elder_isle_sail_blocked_by_session">Beende deine aktive Aktivität, bevor du in See stichst.</string>
     <string name="elder_isle_sail_blocked_locked">Die Insel der ältesten wurde noch nicht freigeschaltet.</string>
@@ -1606,8 +1607,8 @@
     <string name="elder_isle_dock_unlocked_cta">Stelle dich der Seeschlange</string>
     <string name="elder_isle_dock_unlocked_later">Später</string>
     <string name="boss_masked_name">\?\?\?</string>
-    <string name="boss_last_elder_masked_desc">Etwas uraltes schlummert in den Tiefen der Insel. Vereine die ältesten um es zu stellen.</string>
-    <string name="elder_isle_welcome_title">Landfall on Elder Isle</string> <!-- untranslated -->
+    <string name="boss_last_elder_masked_desc">Etwas Uraltes schlummert in den Tiefen der Insel. Sammle das volle Ältesten Set zusammen, um dich ihm zu stellen.</string>
+    <string name="elder_isle_welcome_title">Landung an der Ältesteninsel</string>
     <string name="elder_isle_welcome_body">The salt spray fades and the fog lifts. Ahead: a bone-white shore, a jungle laced with pale runes, and further in, smoke curling from a peak that shouldn\'t be smoking. The old sailors were right. Something ancient still lives here.\n\nYour mainland skills, boosts, and gear stay on the ship. Everything you level or craft on the isle grows a separate track of its own. Elder gear will carry back to the mainland; mainland power will not carry here.\n\nStart with the Skills tab. Head to Mining or Woodcutting to gather isle materials. Then check the Quests tab for your first objective, and open the Lore Master in town whenever a new fragment unlocks.</string> <!-- untranslated -->
     <string name="elder_isle_welcome_cta">Trete an Land</string>
     <string name="elder_isle_stub_skills">Elder skills are being charted. Full skill tracks arrive in a later build.</string> <!-- untranslated -->
@@ -1626,7 +1627,7 @@
     <string name="elder_isle_combat_title">Verlies der Ältesten</string>
     <string name="elder_isle_profile_title">Insel Profil</string>
     <string name="elder_isle_dungeon_beach">Strand &amp; Klippen</string>
-    <string name="elder_isle_dungeon_forest">Älterer Forst</string>
+    <string name="elder_isle_dungeon_forest">Uralter Forst</string>
     <string name="elder_isle_dungeon_volcano">Vulkanspitze</string>
     <string name="elder_isle_dungeon_abyss">Tiefen des Abgrunds</string>
     <string name="elder_isle_dungeon_boss">Der letzte Älteste</string>
@@ -1634,11 +1635,11 @@
     <string name="elder_isle_tab_bosses">Endgegner</string>
     <string name="elder_isle_shop_title">Inselladen</string>
     <string name="elder_isle_shop_buy">Kaufe</string>
-    <string name="elder_isle_shop_soon">Coming later</string> <!-- untranslated -->
+    <string name="elder_isle_shop_soon">Kommt später</string>
     <string name="elder_isle_shop_insufficient">Nicht ausreichend Essenz der Ältesten.</string>
     <string name="elder_isle_shop_purchased">%1$s gekauft.</string>
     <string name="elder_isle_shop_button">Besuche den Inselladen</string>
-    <string name="elder_isle_armor_master_title">Älterer Rüstungsmeister</string>
+    <string name="elder_isle_armor_master_title">Ältesten Rüstungsmeister</string>
     <string name="elder_isle_lore_master_title">Lore Master</string> <!-- untranslated -->
     <string name="elder_armor_missing_mats">Nicht genug Material.</string>
     <string name="elder_armor_crafted">%1$s hergestellt.</string>
@@ -1671,8 +1672,8 @@
     <string name="item_grove_bass_name">Grove Bass</string> <!-- untranslated -->
     <string name="item_lavafin_name">Lavaflosse</string>
     <string name="item_deepwater_ray_name">Tiefseerochen</string>
-    <string name="item_elder_bone_name">Älterer Knochen</string>
-    <string name="item_elder_essence_name">Ältere Essenz</string>
+    <string name="item_elder_bone_name">Ältesten Knochen</string>
+    <string name="item_elder_essence_name">Ältesten Essenz</string>
     <string name="item_ancient_sigil_name">Uraltes Siegel</string>
     <string name="item_sacred_wood_name">Heiliges Holz</string>
 
@@ -1695,33 +1696,33 @@
     <string name="item_volcanic_platebody_name">Vulkanischer Brustpanzer</string>
     <string name="item_volcanic_platelegs_name">Vulkanische Beinschienen</string>
     <string name="item_volcanic_boots_name">Vulkanische Stiefel</string>
-    <string name="item_elder_helm_name">Elder Helm</string> <!-- untranslated -->
-    <string name="item_elder_platebody_name">Elder Platebody</string> <!-- untranslated -->
-    <string name="item_elder_platelegs_name">Elder Platelegs</string> <!-- untranslated -->
-    <string name="item_elder_boots_name">Elder Boots</string> <!-- untranslated -->
-    <string name="item_elder_cape_name">Elder Cape</string> <!-- untranslated -->
-    <string name="item_elder_shield_name">Elder Shield</string> <!-- untranslated -->
-    <string name="item_elder_signet_ring_name">Elder Signet Ring</string> <!-- untranslated -->
-    <string name="item_elder_amulet_name">Elder Amulet</string> <!-- untranslated -->
-    <string name="item_ancient_signet_name">Ancient Signet</string> <!-- untranslated -->
+    <string name="item_elder_helm_name">Ältestenhelm</string>
+    <string name="item_elder_platebody_name">Ältestenplattenpanzer</string>
+    <string name="item_elder_platelegs_name">Ältestenplattenbeinkleider</string>
+    <string name="item_elder_boots_name">Ältestenschuhe</string>
+    <string name="item_elder_cape_name">Ältestenumhang</string>
+    <string name="item_elder_shield_name">Ältestenschild</string>
+    <string name="item_elder_signet_ring_name">Ältestensiegelring</string>
+    <string name="item_elder_amulet_name">Ältestenamulett</string>
+    <string name="item_ancient_signet_name">Ältestensiegel</string>
 
     <!-- Elder Isle: sigil stones (four wired, two shipped-but-cosmetic) -->
-    <string name="item_elder_sapphire_name">Sapphire Sigil Stone</string> <!-- untranslated -->
-    <string name="item_elder_ruby_name">Ruby Sigil Stone</string> <!-- untranslated -->
-    <string name="item_elder_emerald_name">Emerald Sigil Stone</string> <!-- untranslated -->
-    <string name="item_elder_amethyst_name">Amethyst Sigil Stone</string> <!-- untranslated -->
-    <string name="item_elder_topaz_name">Topaz Sigil Stone</string> <!-- untranslated -->
-    <string name="item_elder_diamond_name">Diamond Sigil Stone</string> <!-- untranslated -->
+    <string name="item_elder_sapphire_name">Saphierblauer Siegelstein</string>
+    <string name="item_elder_ruby_name">Rubinroter Siegelstein</string>
+    <string name="item_elder_emerald_name">Smaragdgrüner Siegelstein</string>
+    <string name="item_elder_amethyst_name">Amethystfarbener Siegelstein</string>
+    <string name="item_elder_topaz_name">Topazfarbener Siegelstein</string>
+    <string name="item_elder_diamond_name">Diamantfarbener Siegelstein</string>
 
     <!-- Elder Isle: pet item entries (parallel to pet_* below; used by drop tables and inventory) -->
     <string name="item_tidal_sprite_name">Tidal Sprite</string> <!-- untranslated -->
     <string name="item_grove_fawn_name">Grove Fawn</string> <!-- untranslated -->
     <string name="item_magma_salamander_name">Magma Salamander</string> <!-- untranslated -->
     <string name="item_abyss_wisp_name">Abyss Wisp</string> <!-- untranslated -->
-    <string name="item_ancient_turtle_name">Ancient Turtle</string> <!-- untranslated -->
+    <string name="item_ancient_turtle_name">Uralte Schildkröte</string>
     <string name="item_cinder_hawk_name">Cinder Hawk</string> <!-- untranslated -->
     <string name="item_deepwater_serpent_name">Tiefwasserschlange</string>
-    <string name="item_elder_familiar_name">Elder Familiar</string> <!-- untranslated -->
+    <string name="item_elder_familiar_name">Ältestenhaustier</string>
 
     <!-- Elder Isle: ore descriptions -->
     <string name="item_mythrite_ore_desc">Silvery isle ore. Smelts into Mythrite Bars, the base metal of the Coastal armor tier.</string> <!-- untranslated -->
@@ -1961,7 +1962,7 @@
     <string name="combat_start_anyway">Trotzdem starten</string>
     <string name="combat_xp_consolation">EP (Trost)</string>
     <string name="bestiary_loot_item_header">Gegenstand</string>
-    <string name="worker_no_mats">Keine Mat.</string>
+    <string name="worker_no_mats">No materials</string> <!-- untranslated -->
     <string name="bonus_section_skills">Fähigkeits-Bonus</string>
     <string name="bonus_combat_stat_boost">Verstärkt Kampffähigkeiten</string>
     <string name="bonus_combined_xp">EP gesamt</string>
@@ -2026,7 +2027,7 @@
     <string name="title_patron_of_the_realm_name">Schirmherr des Reiches</string>
     <string name="title_patron_of_the_realm_requirement">Vollendet das Große Monument</string>
     <string name="title_isle_champion_name">Inselchampion</string>
-    <string name="title_isle_champion_requirement">Defeat the Last Elder on Elder Isle</string> <!-- untranslated -->
+    <string name="title_isle_champion_requirement">Besiege den letzten Ältesten auf der Ältesteninsel</string>
     <string name="item_gilded_full_helmet_name">Vergoldeter Vollvisierhelm</string>
     <string name="item_gilded_platebody_name">Vergoldeter Plattenpanzer</string>
     <string name="item_gilded_kiteshield_name">Vergoldeter Langspitzschild</string>
@@ -2034,6 +2035,7 @@
     <string name="boss_coin_cap_spent">Münzbeute dieses Bosses bis morgen reduziert</string>
     <string name="bestiary_coin_cap_label">Nach %1$d Kills/Tag</string>
     <string name="session_note_boss_coin_cap">Münzbeute reduziert (Tageslimit für diesen Boss)</string>
+    <string name="session_note_boss_defeated_by">Defeated by %1$s ×%2$d</string> <!-- untranslated -->
     <string name="guild_daily_button">Gildenaufgaben</string>
     <string name="guild_daily_banner_claimable">Gildenaufgabe abgeschlossen! In der Gildenhalle einlösen</string>
     <string name="guild_daily_banner_claimed">Gildenaufgabe heute eingelöst</string>
@@ -2373,7 +2375,7 @@
     <string name="pet_cinder_hawk_desc">A bird of banked embers that circles the volcano and roosts on your shoulder between fights.</string> <!-- untranslated -->
     <string name="pet_deepwater_serpent_name">Tiefwasserschlange</string>
     <string name="pet_deepwater_serpent_desc">Ein kleiner Vetter der Seeschlange, wickelt sich um dein Handgelenk wie ein lebendiger Armreif.</string>
-    <string name="pet_elder_familiar_name">Elder Familiar</string> <!-- untranslated -->
+    <string name="pet_elder_familiar_name">Ältestenhaustier</string>
     <string name="pet_elder_familiar_desc">The Last Elder\'s dying companion, bound now to whoever felled its master. Its eyes still remember.</string> <!-- untranslated -->
 
     <!-- Save slots / character manager -->
@@ -2399,7 +2401,7 @@
     <string name="save_slot_delete_body">%1$s endgültig löschen? Dies kann nicht rückgängig gemacht werden.</string>
     <string name="save_slot_delete_btn">Löschen</string>
     <string name="save_slot_switch_failed">Charakterwechsel fehlgeschlagen.</string>
-    <string name="collect_blocked_switching">Character switch in progress. Please wait and try again.</string> <!-- untranslated -->
+    <string name="collect_blocked_switching">Der Charakterwechsel läuft gerade. Warte bitte und versuche es noch einmal.</string>
 
     <!-- Ironman mode -->
     <string name="character_ironman_title">Ironman-Modus</string>

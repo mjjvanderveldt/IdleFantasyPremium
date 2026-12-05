@@ -116,6 +116,7 @@
     <string name="duration_complete">Termine</string>
     <string name="label_session_results">Risultati Sessione</string>
     <string name="label_xp_gained">XP guadagnati</string>
+    <string name="label_time_elapsed">Time elapsed</string> <!-- untranslated -->
     <string name="label_items_collected">Oggetti raccolti</string>
     <string name="label_level_ups">Aumenti di livello</string>
     <string name="label_requirements">Requisiti</string>
@@ -420,7 +421,7 @@
     <string name="settings_font_small">Piccolo</string>
     <string name="settings_font_normal">Normale</string>
     <string name="settings_font_large">Grande</string>
-    <string name="settings_font_very_large">Very Large</string>
+    <string name="settings_font_very_large">Molto Grande</string>
     <string name="settings_font_huge">Enorme</string>
     <string name="settings_import_theme">Importa temi</string>
     <string name="settings_import_theme_desc">Importa temi personalizzati da un file</string>
@@ -572,14 +573,14 @@
     <string name="combat_log_missed">manca il bersaglio</string>
     <string name="combat_log_you_missed">Hai mancato</string>
     <string name="combat_log_kill">☠ %1$s sconfitto</string>
-    <string name="combat_log_player_hit">→ Hai colpito %1$s: %2$d danno</string>
+    <string name="combat_log_player_hit">→ Hai colpito %1$s: %2$d danni</string>
     <string name="combat_log_player_double_hit">→ Combo! Colpisci %1$s due volte: %2$d danni</string>
     <string name="combat_log_player_miss">→ Hai mancato %1$s</string>
-    <string name="combat_log_enemy_hit">← %1$s ti ha colpito: %2$d danno</string>
+    <string name="combat_log_enemy_hit">← %1$s ti ha colpito: %2$d danni</string>
     <string name="combat_log_enemy_miss">← %1$s manca il bersaglio</string>
     <string name="combat_log_ally_hit">→ I mercenari attaccano %1$s: %2$d danni</string>
     <string name="combat_log_heal">✚ Hai mangiato: +%1$d PS</string>
-    <string name="combat_eat_threshold_warning">Attenzione: a bassi livelli un colpo molto forte può portare alla morte prima di avere tempo di mangiare</string>
+    <string name="combat_eat_threshold_warning">Attenzione: a bassi livelli un attacco potente può portare alla morte prima di avere tempo di mangiare</string>
     <string name="combat_rec_level">Livello di combattimento consigliato</string>
     <string name="combat_your_level">Il tuo livello di combattimento</string>
     <string name="combat_no_strength_bonus">Nessuno (nessun bonus sulla forza)</string>
@@ -763,7 +764,7 @@
     <string name="shop_total_amount">%1$s monete</string>
 
     <!-- ===== CraftingScreen ===== -->
-    <string name="crafting_no_mats">No materiale</string>
+    <string name="crafting_no_mats">No materials</string> <!-- untranslated -->
     <!-- Translator note: %1$d = total quantity, %2$s = item name -->
     <string name="crafting_produces">= %1$d %2$s</string>
     <string name="crafting_effects">Effetti</string>
@@ -1961,7 +1962,7 @@
     <string name="combat_start_anyway">Prosegui</string>
     <string name="combat_xp_consolation">XP (consolazione)</string>
     <string name="bestiary_loot_item_header">Oggetto</string>
-    <string name="worker_no_mats">Nessun mat.</string>
+    <string name="worker_no_mats">No materials</string> <!-- untranslated -->
     <string name="bonus_section_skills">Bonus da Abilità</string>
     <string name="bonus_combat_stat_boost">Potenzia statistiche combattimento</string>
     <string name="bonus_combined_xp">XP combinata</string>
@@ -2034,6 +2035,7 @@
     <string name="boss_coin_cap_spent">Riceverai meno monete fino a domani</string>
     <string name="bestiary_coin_cap_label">Dopo %1$d uccisioni/giorno</string>
     <string name="session_note_boss_coin_cap">Bottino di monete ridotto (raggiunto il limite di questo boss)</string>
+    <string name="session_note_boss_defeated_by">Defeated by %1$s ×%2$d</string> <!-- untranslated -->
     <string name="guild_daily_button">Giornaliere della gilda</string>
     <string name="guild_daily_banner_claimable">Missione giornaliera della gilda completata! Riscattala nella Sala della Gilda</string>
     <string name="guild_daily_banner_claimed">Giornaliera della gilda riscattata oggi</string>
