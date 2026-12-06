@@ -1577,7 +1577,7 @@ class PlayerRepository @Inject constructor(
     }
 
     /**
-     * Applies a collected arena session in one write: pet XP (capped at level 99), loot, coins,
+     * Applies a collected arena session in one write: pet XP (× [BASE_XP_RATE_MULTIPLIER], capped at level 99), loot, coins,
      * the win count and a newly earned badge. Returns every pet that gained XP.
      */
     suspend fun applyPetArenaResults(
@@ -1601,7 +1601,9 @@ class PlayerRepository @Inject constructor(
             hpEnd[pets[i].id]?.let { frac -> pets[i] = pets[i].copy(hpFraction = frac, hpAt = hpAt) }
         }
         for (i in pets.indices) {
-            val gain = petXp[pets[i].id] ?: continue
+            // Idle Fantasy+: the arena's pet XP is doubled here, where it is paid, like skill XP
+            // (the battle frames and arena previews keep the base amount).
+            val gain = (petXp[pets[i].id] ?: continue) * BASE_XP_RATE_MULTIPLIER
             val oldXp = pets[i].xp
             val xp = (oldXp + gain).coerceAtMost(PetBattle.MAX_XP)
             pets[i] = pets[i].copy(xp = xp)
